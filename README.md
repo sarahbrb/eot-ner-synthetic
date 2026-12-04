@@ -369,7 +369,7 @@ then run steps 1 to 5 in order. Step 1 is only needed to re-annotate: it process
 ## Limitations
 
 - **The annotations are "silver".** They inherit the errors of Daro's models and the bias of his filters. On reports where the focus section is not found, about 14% of the toxicities are missed, e.g. *radioépithélite* (never detected), *réaction cutanée*, or *sécheresse* below the 0.96 threshold. The models trained here therefore learn to imitate the real pipeline, not a gold-standard annotation.
-- **The epoch is selected on a single split** instead of Daro's 5-fold cross-validation, so the selection is somewhat noisier.
+- **Epoch selection uses a single split instead of Daro's 5-fold cross-validation.** Daro's cross-validation mainly served to compare candidate base models; here the base models are fixed (his winners), so only the number of epochs had to be chosen, and 5 folds would have multiplied the selection cost by 5. The test set, metrics, models, hyper-parameters and final-training procedure are identical, so the results remain comparable. The selected epoch is noisier, though: a few models stopped after 1–2 epochs (e.g. assertion for 5shot t0.3 and fewshot 7parmi12) and may be slightly under-trained. The expected effect (a few hundredths of F1) is much smaller than the synthetic–real gap.
 - **The NER test set is reconstructed**: 1 of the 898 entities is missing, and the gap with Daro's score is -0.005 F1.
 - **Small supports:** grade→location has only 6 test examples and tox→tox 25, so their scores are very unstable.
 - **The no-copy check** of real reports in the fewshot reports only covers real sentences containing a toxicity, not the whole real corpus.
