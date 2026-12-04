@@ -1,0 +1,74 @@
+{
+  "config": "sparcling_v3_t0.5",
+  "family": "05_sparcling_integre_v3",
+  "generation_config": "integre_v3_t0.5",
+  "task": "relation",
+  "base_model": "almanach/camembert-bio-base",
+  "n_docs": 1400,
+  "n_examples": 12935,
+  "best_epoch": 2,
+  "selection_history": [
+    {
+      "epoch": 1,
+      "positive_macro_f1": 0.6311081807399769
+    },
+    {
+      "epoch": 2,
+      "positive_macro_f1": 0.6424107404799625
+    },
+    {
+      "epoch": 3,
+      "positive_macro_f1": 0.6353387052281347
+    },
+    {
+      "epoch": 4,
+      "positive_macro_f1": 0.6385930384564674
+    },
+    {
+      "epoch": 5,
+      "positive_macro_f1": 0.6407576812859722
+    }
+  ],
+  "minutes_selection": 5.2941421667734785,
+  "minutes_final": 2.3252302169799806,
+  "test_metrics": {
+    "accuracy": 0.9043824701195219,
+    "macro_precision": 0.6080015785437193,
+    "macro_recall": 0.5875381373425805,
+    "macro_f1": 0.5910372583973518,
+    "micro_precision": 0.9043824701195219,
+    "micro_recall": 0.9043824701195219,
+    "micro_f1": 0.9043824701195219,
+    "positive_macro_precision": 0.5567671991368568,
+    "positive_macro_recall": 0.5251436999155503,
+    "positive_macro_f1": 0.5331967189042376,
+    "NONE_precision": 0.9154078549848943,
+    "NONE_recall": 0.9619047619047619,
+    "NONE_f1": 0.9380804953560371,
+    "NONE_support": 945,
+    "rel_tox_graimp_precision": 0.9634146341463414,
+    "rel_tox_graimp_recall": 0.9294117647058824,
+    "rel_tox_graimp_f1": 0.9461077844311377,
+    "rel_tox_graimp_support": 255,
+    "rel_tox_loc_precision": 0.7142857142857143,
+    "rel_tox_loc_recall": 0.8585858585858586,
+    "rel_tox_loc_f1": 0.7798165137614679,
+    "rel_tox_loc_support": 99,
+    "rel_tox_desc_precision": 0.717948717948718,
+    "rel_tox_desc_recall": 0.417910447761194,
+    "rel_tox_desc_f1": 0.5283018867924528,
+    "rel_tox_desc_support": 67,
+    "rel_tox_temp_precision": 0.944954128440367,
+    "rel_tox_temp_recall": 0.944954128440367,
+    "rel_tox_temp_f1": 0.944954128440367,
+    "rel_tox_temp_support": 109,
+    "rel_tox_tox_precision": 0.0,
+    "rel_tox_tox_recall": 0.0,
+    "rel_tox_tox_f1": 0.0,
+    "rel_tox_tox_support": 25,
+    "rel_grade_loc_precision": 0.0,
+    "rel_grade_loc_recall": 0.0,
+    "rel_grade_loc_f1": 0.0,
+    "rel_grade_loc_support": 6
+  }
+}

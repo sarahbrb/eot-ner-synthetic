@@ -1,0 +1,74 @@
+{
+  "config": "fewshot_5parmi12_noms_forme",
+  "family": "04_fewshot",
+  "generation_config": "5parmi12_noms_forme",
+  "task": "relation",
+  "base_model": "almanach/camembert-bio-base",
+  "n_docs": 1400,
+  "n_examples": 9494,
+  "best_epoch": 2,
+  "selection_history": [
+    {
+      "epoch": 1,
+      "positive_macro_f1": 0.6365687453422643
+    },
+    {
+      "epoch": 2,
+      "positive_macro_f1": 0.7619042663311334
+    },
+    {
+      "epoch": 3,
+      "positive_macro_f1": 0.728554362080264
+    },
+    {
+      "epoch": 4,
+      "positive_macro_f1": 0.7320025251863846
+    },
+    {
+      "epoch": 5,
+      "positive_macro_f1": 0.725889804219459
+    }
+  ],
+  "minutes_selection": 5.369566345214844,
+  "minutes_final": 2.315196641286214,
+  "test_metrics": {
+    "accuracy": 0.9130146082337317,
+    "macro_precision": 0.6192415139824502,
+    "macro_recall": 0.6125241352382955,
+    "macro_f1": 0.6136668133114798,
+    "micro_precision": 0.9130146082337317,
+    "micro_recall": 0.9130146082337317,
+    "micro_f1": 0.9130146082337317,
+    "positive_macro_precision": 0.569209090918431,
+    "positive_macro_recall": 0.5535885634217504,
+    "positive_macro_f1": 0.5589098718080093,
+    "NONE_precision": 0.919436052366566,
+    "NONE_recall": 0.9661375661375662,
+    "NONE_f1": 0.9422084623323014,
+    "NONE_support": 945,
+    "rel_tox_graimp_precision": 0.9829787234042553,
+    "rel_tox_graimp_recall": 0.9058823529411765,
+    "rel_tox_graimp_f1": 0.9428571428571428,
+    "rel_tox_graimp_support": 255,
+    "rel_tox_loc_precision": 0.7777777777777778,
+    "rel_tox_loc_recall": 0.8484848484848485,
+    "rel_tox_loc_f1": 0.8115942028985508,
+    "rel_tox_loc_support": 99,
+    "rel_tox_desc_precision": 0.7307692307692307,
+    "rel_tox_desc_recall": 0.5671641791044776,
+    "rel_tox_desc_f1": 0.6386554621848739,
+    "rel_tox_desc_support": 67,
+    "rel_tox_temp_precision": 0.923728813559322,
+    "rel_tox_temp_recall": 1.0,
+    "rel_tox_temp_f1": 0.960352422907489,
+    "rel_tox_temp_support": 109,
+    "rel_tox_tox_precision": 0.0,
+    "rel_tox_tox_recall": 0.0,
+    "rel_tox_tox_f1": 0.0,
+    "rel_tox_tox_support": 25,
+    "rel_grade_loc_precision": 0.0,
+    "rel_grade_loc_recall": 0.0,
+    "rel_grade_loc_f1": 0.0,
+    "rel_grade_loc_support": 6
+  }
+}

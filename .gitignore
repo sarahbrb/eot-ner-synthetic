@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# DONNÉES RÉELLES : ne jamais versionner
+# (comptes rendus de patients, annotations manuelles, jeux de test réels,
+#  sorties d'inférence sur les CR réels, modèles entraînés sur données réelles)
+# ---------------------------------------------------------------------------
+*.pdf
+*.docx
+*.doc
+models/assertion_tox/
+models/entity_ner/
+models/relation_5fold_model_comparison/
+inference_analysis_results/all_toxicity_events.jsonl
+inference_analysis_results/all_not_valid_toxicities_review.xlsx
+inference_analysis_results/inferenced_eot_inception_form/
+inference_analysis_results/eda_outputs/
+inference_analysis_results/toxicity_events.jsonl
+inference_analysis_results/hard_extract_file.txt
+annotated_data/
+bioes_splits/
+data-splitting-baseline/
+*test.bioes*.jsonl
+assertion_*.jsonl
+relation_*.jsonl
+
+# ---------------------------------------------------------------------------
+# Poids des modèles et artefacts d'entraînement (trop lourds pour git)
+# ---------------------------------------------------------------------------
+models/synthetic/*/*/model/
+models/synthetic/*/*/_tmp/
+models/synthetic/_selection_runs/
+checkpoint-*/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# ---------------------------------------------------------------------------
+# Fichiers décompressés / régénérables (les versions .gz sont versionnées)
+# ---------------------------------------------------------------------------
+inference_analysis_results/synthetic_reports/*.jsonl
+inference_analysis_results/synthetic_reports/*.csv
+inference_analysis_results/synthetic_reports/*.log
+inference_analysis_results/synthetic_reports/*_warnings.txt
+
+# ---------------------------------------------------------------------------
+# Divers
+# ---------------------------------------------------------------------------
+*.log
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.exe
+.env
+.vscode/
+.idea/
+~$*.xlsx

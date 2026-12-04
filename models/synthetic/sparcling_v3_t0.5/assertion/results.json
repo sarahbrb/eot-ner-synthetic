@@ -1,0 +1,51 @@
+{
+  "config": "sparcling_v3_t0.5",
+  "family": "05_sparcling_integre_v3",
+  "generation_config": "integre_v3_t0.5",
+  "task": "assertion",
+  "base_model": "quinten-datalab/AliBERT-7GB",
+  "n_docs": 1400,
+  "n_examples": 4928,
+  "best_epoch": 2,
+  "selection_history": [
+    {
+      "epoch": 1,
+      "macro_f1": 0.9667136175188689
+    },
+    {
+      "epoch": 2,
+      "macro_f1": 0.9897072419106318
+    },
+    {
+      "epoch": 3,
+      "macro_f1": 0.9897072419106318
+    },
+    {
+      "epoch": 4,
+      "macro_f1": 0.9829958524813837
+    },
+    {
+      "epoch": 5,
+      "macro_f1": 0.9897072419106318
+    }
+  ],
+  "minutes_selection": 2.215435989697774,
+  "minutes_final": 0.954666817188263,
+  "test_metrics": {
+    "accuracy": 0.9928909952606635,
+    "precision": 0.9973474801061007,
+    "recall": 0.9947089947089947,
+    "f1": 0.9960264900662251,
+    "macro_precision": 0.9764515178308282,
+    "macro_recall": 0.985990860990861,
+    "macro_f1": 0.9811593124488429,
+    "negated_precision": 0.9555555555555556,
+    "negated_recall": 0.9772727272727273,
+    "negated_f1": 0.9662921348314607,
+    "negated_support": 44,
+    "affirmed_precision": 0.9973474801061007,
+    "affirmed_recall": 0.9947089947089947,
+    "affirmed_f1": 0.9960264900662251,
+    "affirmed_support": 378
+  }
+}

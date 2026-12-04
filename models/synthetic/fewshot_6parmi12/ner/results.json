@@ -1,0 +1,90 @@
+{
+  "config": "fewshot_6parmi12",
+  "family": "04_fewshot",
+  "generation_config": "6parmi12",
+  "task": "ner",
+  "base_model": "Dr-BERT/DrBERT-7GB",
+  "n_docs": 1400,
+  "n_examples": 5538,
+  "best_epoch": 4,
+  "selection_history": [
+    {
+      "epoch": 1,
+      "macro_entity_f1": 0.9241124087991125
+    },
+    {
+      "epoch": 2,
+      "macro_entity_f1": 0.942136834569489
+    },
+    {
+      "epoch": 3,
+      "macro_entity_f1": 0.9372473515622396
+    },
+    {
+      "epoch": 4,
+      "macro_entity_f1": 0.9542773444618753
+    },
+    {
+      "epoch": 5,
+      "macro_entity_f1": 0.9466015132966931
+    },
+    {
+      "epoch": 6,
+      "macro_entity_f1": 0.9430197006059075
+    },
+    {
+      "epoch": 7,
+      "macro_entity_f1": 0.9481266197612032
+    }
+  ],
+  "minutes_selection": 3.434410572052002,
+  "minutes_final": 1.770833166440328,
+  "test_metrics": {
+    "precision": 0.8690614136732329,
+    "recall": 0.8361204013377926,
+    "f1": 0.8522727272727273,
+    "accuracy": 0.9178498985801217,
+    "TOX_precision": 0.9360613810741688,
+    "TOX_recall": 0.8672985781990521,
+    "TOX_f1": 0.9003690036900369,
+    "TOX_support": 422,
+    "DESC_precision": 0.6363636363636364,
+    "DESC_recall": 0.3620689655172414,
+    "DESC_f1": 0.4615384615384615,
+    "DESC_support": 58,
+    "LOC_precision": 0.5950413223140496,
+    "LOC_recall": 0.6605504587155964,
+    "LOC_f1": 0.6260869565217391,
+    "LOC_support": 109,
+    "GRADE_precision": 0.948,
+    "GRADE_recall": 0.9556451612903226,
+    "GRADE_f1": 0.9518072289156627,
+    "GRADE_support": 248,
+    "TE_precision": 0.7941176470588235,
+    "TE_recall": 0.9,
+    "TE_f1": 0.84375,
+    "TE_support": 60,
+    "macro_entity_f1": 0.75671033013318,
+    "DESC_LOC_mean_f1": 0.5438127090301003,
+    "strict_micro_precision": 0.8640552995391705,
+    "strict_micro_recall": 0.8361204013377926,
+    "strict_micro_f1": 0.8498583569405099,
+    "relaxed_micro_precision": 0.9066820276497696,
+    "relaxed_micro_recall": 0.8773690078037905,
+    "relaxed_micro_f1": 0.8917847025495752,
+    "strict_TOX_f1": 0.9003690036900369,
+    "relaxed_TOX_f1": 0.922509225092251,
+    "strict_DESC_f1": 0.4615384615384615,
+    "relaxed_DESC_f1": 0.48351648351648346,
+    "strict_LOC_f1": 0.6180257510729614,
+    "relaxed_LOC_f1": 0.8068669527896997,
+    "strict_GRADE_f1": 0.9518072289156627,
+    "relaxed_GRADE_f1": 0.9598393574297188,
+    "strict_TE_f1": 0.8307692307692307,
+    "relaxed_TE_f1": 0.8769230769230769,
+    "strict_macro_f1": 0.7525019351972706,
+    "relaxed_macro_f1": 0.8099310191502459,
+    "gold_entities": 897,
+    "pred_entities": 868
+  }
+}

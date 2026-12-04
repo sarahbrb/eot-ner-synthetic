@@ -1,0 +1,78 @@
+{
+  "config": "fewshot_7parmi12",
+  "family": "04_fewshot",
+  "generation_config": "7parmi12",
+  "task": "relation",
+  "base_model": "almanach/camembert-bio-base",
+  "n_docs": 1400,
+  "n_examples": 14965,
+  "best_epoch": 3,
+  "selection_history": [
+    {
+      "epoch": 1,
+      "positive_macro_f1": 0.7639105939571499
+    },
+    {
+      "epoch": 2,
+      "positive_macro_f1": 0.7572905227859827
+    },
+    {
+      "epoch": 3,
+      "positive_macro_f1": 0.7691673125782189
+    },
+    {
+      "epoch": 4,
+      "positive_macro_f1": 0.7587462114247092
+    },
+    {
+      "epoch": 5,
+      "positive_macro_f1": 0.7655517884510319
+    },
+    {
+      "epoch": 6,
+      "positive_macro_f1": 0.7656723799478481
+    }
+  ],
+  "minutes_selection": 7.494622639815012,
+  "minutes_final": 4.035437778631846,
+  "test_metrics": {
+    "accuracy": 0.9203187250996016,
+    "macro_precision": 0.7090087784809768,
+    "macro_recall": 0.6970864820934494,
+    "macro_f1": 0.6990435365967597,
+    "micro_precision": 0.9203187250996016,
+    "micro_recall": 0.9203187250996016,
+    "micro_f1": 0.9203187250996016,
+    "positive_macro_precision": 0.6720222690525487,
+    "positive_macro_recall": 0.6540083031830984,
+    "positive_macro_f1": 0.6583706360382561,
+    "NONE_precision": 0.9309278350515464,
+    "NONE_recall": 0.9555555555555556,
+    "NONE_f1": 0.9430809399477806,
+    "NONE_support": 945,
+    "rel_tox_graimp_precision": 0.9836734693877551,
+    "rel_tox_graimp_recall": 0.9450980392156862,
+    "rel_tox_graimp_f1": 0.964,
+    "rel_tox_graimp_support": 255,
+    "rel_tox_loc_precision": 0.875,
+    "rel_tox_loc_recall": 0.8484848484848485,
+    "rel_tox_loc_f1": 0.8615384615384616,
+    "rel_tox_loc_support": 99,
+    "rel_tox_desc_precision": 0.7916666666666666,
+    "rel_tox_desc_recall": 0.5671641791044776,
+    "rel_tox_desc_f1": 0.6608695652173913,
+    "rel_tox_desc_support": 67,
+    "rel_tox_temp_precision": 0.9130434782608695,
+    "rel_tox_temp_recall": 0.963302752293578,
+    "rel_tox_temp_f1": 0.9375,
+    "rel_tox_temp_support": 109,
+    "rel_tox_tox_precision": 0.46875,
+    "rel_tox_tox_recall": 0.6,
+    "rel_tox_tox_f1": 0.5263157894736842,
+    "rel_tox_tox_support": 25,
+    "rel_grade_loc_precision": 0.0,
+    "rel_grade_loc_recall": 0.0,
+    "rel_grade_loc_f1": 0.0,
+    "rel_grade_loc_support": 6
+  }
+}

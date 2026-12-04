@@ -1,0 +1,71 @@
+{
+  "config": "fewshot_5parmi12",
+  "family": "04_fewshot",
+  "generation_config": "5parmi12",
+  "task": "assertion",
+  "base_model": "quinten-datalab/AliBERT-7GB",
+  "n_docs": 1400,
+  "n_examples": 5718,
+  "best_epoch": 7,
+  "selection_history": [
+    {
+      "epoch": 1,
+      "macro_f1": 0.9703940686573227
+    },
+    {
+      "epoch": 2,
+      "macro_f1": 0.9703940686573227
+    },
+    {
+      "epoch": 3,
+      "macro_f1": 0.9625056273715351
+    },
+    {
+      "epoch": 4,
+      "macro_f1": 0.9711414711414712
+    },
+    {
+      "epoch": 5,
+      "macro_f1": 0.9855707355707356
+    },
+    {
+      "epoch": 6,
+      "macro_f1": 0.9855707355707356
+    },
+    {
+      "epoch": 7,
+      "macro_f1": 0.9859246740704974
+    },
+    {
+      "epoch": 8,
+      "macro_f1": 0.9625056273715351
+    },
+    {
+      "epoch": 9,
+      "macro_f1": 0.9625056273715351
+    },
+    {
+      "epoch": 10,
+      "macro_f1": 0.978079685169635
+    }
+  ],
+  "minutes_selection": 5.003169679641724,
+  "minutes_final": 3.6743348677953085,
+  "test_metrics": {
+    "accuracy": 0.9502369668246445,
+    "precision": 0.9588688946015425,
+    "recall": 0.9867724867724867,
+    "f1": 0.9726205997392438,
+    "macro_precision": 0.9036768715431955,
+    "macro_recall": 0.8115680615680616,
+    "macro_f1": 0.8499466635059856,
+    "negated_precision": 0.8484848484848485,
+    "negated_recall": 0.6363636363636364,
+    "negated_f1": 0.7272727272727273,
+    "negated_support": 44,
+    "affirmed_precision": 0.9588688946015425,
+    "affirmed_recall": 0.9867724867724867,
+    "affirmed_f1": 0.9726205997392438,
+    "affirmed_support": 378
+  }
+}

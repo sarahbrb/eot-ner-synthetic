@@ -1,0 +1,47 @@
+{
+  "config": "medgemma_5shot_0.3",
+  "family": "01_comparaison_modeles",
+  "generation_config": "medgemma27b/5shot_0.3",
+  "task": "assertion",
+  "base_model": "quinten-datalab/AliBERT-7GB",
+  "n_docs": 1400,
+  "n_examples": 7055,
+  "best_epoch": 1,
+  "selection_history": [
+    {
+      "epoch": 1,
+      "macro_f1": 1.0
+    },
+    {
+      "epoch": 2,
+      "macro_f1": 1.0
+    },
+    {
+      "epoch": 3,
+      "macro_f1": 0.9973967786051867
+    },
+    {
+      "epoch": 4,
+      "macro_f1": 1.0
+    }
+  ],
+  "minutes_selection": 2.3075751304626464,
+  "minutes_final": 0.6434876402219136,
+  "test_metrics": {
+    "accuracy": 0.9478672985781991,
+    "precision": 0.9540816326530612,
+    "recall": 0.9894179894179894,
+    "f1": 0.9714285714285714,
+    "macro_precision": 0.910374149659864,
+    "macro_recall": 0.7901635401635402,
+    "macro_f1": 0.8370656370656371,
+    "negated_precision": 0.8666666666666667,
+    "negated_recall": 0.5909090909090909,
+    "negated_f1": 0.7027027027027027,
+    "negated_support": 44,
+    "affirmed_precision": 0.9540816326530612,
+    "affirmed_recall": 0.9894179894179894,
+    "affirmed_f1": 0.9714285714285714,
+    "affirmed_support": 378
+  }
+}

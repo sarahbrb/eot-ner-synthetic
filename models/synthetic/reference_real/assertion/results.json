@@ -1,0 +1,22 @@
+{
+  "config": "reference_real",
+  "task": "assertion",
+  "model_dir": "C:\\Users\\bouaraba\\Documents\\eot_ner_portable\\models\\assertion_tox\\final_alibert_7gb_assertion_model",
+  "test_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "negated_precision": 1.0,
+    "negated_recall": 1.0,
+    "negated_f1": 1.0,
+    "negated_support": 44,
+    "affirmed_precision": 1.0,
+    "affirmed_recall": 1.0,
+    "affirmed_f1": 1.0,
+    "affirmed_support": 378
+  }
+}
