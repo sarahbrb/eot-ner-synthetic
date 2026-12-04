@@ -289,33 +289,48 @@ Support in the real test set: tox→grade 255, tox→loc 99, tox→desc 67, tox�
 
 ### Entities
 
-Share of gold entities **missed** (no overlapping prediction):
+Share of gold entities **missed** (no overlapping prediction), per entity type:
 
-| Type | Real (Daro) | fewshot 6parmi12 | 5shot t0.3 | sparcling t0.3 |
-|---|---|---|---|---|
-| TOX | 2% | 11% | 33% | 15% |
-| DESC | 26% | 53% | 78% | 71% |
-| LOC | 6% | 14% | 36% | 22% |
-| GRADE | 0.4% | 4% | 4% | 6% |
-| TE | 7% | 5% | 3% | 27% |
+| Training data | TOX | DESC | LOC | GRADE | TE |
+|---|---|---|---|---|---|
+| ***Real (Daro)*** | *2.1%* | *25.9%* | *6.4%* | *0.4%* | *6.7%* |
+| 5shot t0.3 | 33.2% | 77.6% | 35.8% | 4.4% | 3.3% |
+| 5shot t0.5 | 23.5% | 53.4% | 12.8% | 3.6% | 3.3% |
+| fewshot 5parmi12 | 11.8% | 55.2% | 18.3% | 3.6% | 5.0% |
+| fewshot 5parmi12_noms | 13.0% | 53.4% | 13.8% | 2.8% | 5.0% |
+| fewshot 5parmi12_noms_forme | 12.1% | 55.2% | 18.3% | 4.4% | 3.3% |
+| fewshot 6parmi12 | 10.7% | 53.4% | 13.8% | 3.6% | 5.0% |
+| fewshot 7parmi12 | 11.1% | 58.6% | 11.0% | 3.6% | 3.3% |
+| sparcling t0.3 | 15.4% | 70.7% | 22.0% | 6.0% | 26.7% |
+| sparcling t0.5 | 15.4% | 74.1% | 19.3% | 6.5% | 28.3% |
+
+Partial matches, wrong labels and spurious entities per configuration are in the summary workbook (`ner_error_types`, `ner_boundary_errors`, `ner_label_confusion`, `ner_spurious`).
 
 - **Most missed entities never occur, with the same label, in the training annotations.** Depending on the configuration, this holds for 60–80% of missed toxicities and over 85% of missed descriptors. The models do not fail on known words; they meet vocabulary the synthetic texts do not cover.
 - **Descriptors:** the missed ones are mostly intensity and nuance qualifiers (*un peu*, *à peine*, *simple*, *début*, *non exsudative*), which LLM-generated reports rarely use.
 - **Grade:** almost perfect, except **grades written in words** (*OMS zéro*). They are missed by every configuration: the word is rare in the synthetic reports and never annotated as a grade.
 - **Location:** organ-system adjectives (*digestive*, *respiratoire*) and *ailleurs* are missed everywhere. Partial matches are also more frequent than for the real model (about 22% vs 15%), mostly on multi-word locations (*sillon sous-mammaire*, *quadrant supéro-interne*).
 - **Toxicity:** misses concentrate on general or functional symptoms (*symptomatologie fonctionnelle*, *lassitude*), psychological symptoms, and some terms absent from the synthetic texts (*odynophagie*, *radioépithélite*, *bouffées de chaleur*).
-- **Temporal expressions of sparcling t0.3:** in *En fin de traitement*, the model tags only *fin* (18 cases). The expressions are found, but with wrong boundaries, which explains the 0.20 strict F1. This probably comes from the silver annotations of this configuration (not checked yet).
+- **Temporal expressions of sparcling:** both temperatures miss about 27% of them. On top of that, in t0.3, 47% are found with wrong boundaries: in *En fin de traitement*, the model tags only *fin* (18 cases). Only 27% are exact, hence the 0.20 strict F1. This probably comes from the silver annotations of this configuration (not checked yet).
 
 ### Assertion
 
 Recall on negations written with *pas de* (28 cases in the test set), against the number of negated training examples using that cue:
 
-| | sparcling | fewshot 5parmi12_noms | fewshot 6parmi12 | 5shot t0.3 |
-|---|---|---|---|---|
-| Recall on *pas de* | 1.00 | 0.96 | 0.89 | 0.57 |
-| Training negations with *pas de* | ≈ 600 | 34 | 21 | 4 |
+| Training data | Recall on *pas de* | Training negations with *pas de* |
+|---|---|---|
+| ***Real (Daro)*** | *1.00* | *real data* |
+| 5shot t0.3 | 0.57 | 4 |
+| 5shot t0.5 | 0.68 | 3 |
+| fewshot 5parmi12 | 0.57 | 32 |
+| fewshot 5parmi12_noms | 0.96 | 34 |
+| fewshot 5parmi12_noms_forme | 0.96 | 89 |
+| fewshot 6parmi12 | 0.89 | 21 |
+| fewshot 7parmi12 | 0.82 | 16 |
+| sparcling t0.3 | 1.00 | 587 |
+| sparcling t0.5 | 1.00 | 619 |
 
-The sparcling reports are the only ones that use *pas de* a lot, which explains their best assertion score. MedGemma mostly writes *absence de* or *disparition*. The false *negated* predictions are **scope errors**: a negation elsewhere in the sentence is applied to an affirmed toxicity (e.g. a pain "not requiring analgesics").
+The sparcling reports use *pas de* far more than the others (about 600 training negations), which explains their best assertion score. MedGemma 5shot mostly writes *absence de* or *disparition* and has the lowest recall. Among the fewshot configurations the link is weaker: 5parmi12 has 32 examples but only 0.57 recall, so the number of examples is not the only factor. Recall per cue (*absence de*, *sans*, *aucun*…) is in the `assertion_negation_cues` sheet. The false *negated* predictions are **scope errors**: a negation elsewhere in the sentence is applied to an affirmed toxicity (e.g. a pain "not requiring analgesics").
 
 ### Relations
 
