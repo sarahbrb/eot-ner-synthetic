@@ -73,18 +73,27 @@ Tous les détails (précision, rappel, F1 et effectif par entité, par classe et
 Comptes rendus synthétiques (9 configurations x 1 400 CR)
    synthetic_reports/<famille>/<configuration>/{metabric,seer}.jsonl
         |
-        |  annotate_synthetic_reports.py
-        |  = modèles de Daro entraînés sur données réelles + filtres du notebook 5
+        |  [1] scripts/1_annotate_synthetic_reports.py
+        |      = modèles de Daro entraînés sur données réelles + filtres du notebook 5
         v
 Annotations "silver" au format graphe (entités, assertions, relations)
    inference_analysis_results/synthetic_reports/synthetic_annotations_graph.jsonl.gz
         |
-        |  train_synthetic_models.py --config <configuration>
-        |  = DrBERT / AliBERT / CamemBERT-bio de base, ré-entraînés sur une configuration
+        |  [4] scripts/4_train_and_evaluate.py --config <configuration>
+        |      = DrBERT / AliBERT / CamemBERT-bio de base, ré-entraînés sur une configuration
         v
 3 modèles par configuration  ──>  évaluation sur le test réel de Daro (150 docs)
+                                    ([2] test NER reconstruit, [3] référence Daro ré-évaluée)
                                     models/synthetic/<configuration>/<tâche>/results.json
-                                    models/synthetic/results_real_test.xlsx
+        |
+        |  [5] scripts/5_build_results_table.py
+        v
+models/synthetic/results_real_test.xlsx
+```
+
+Chaque script est décrit en détail dans [`scripts/README.md`](scripts/README.md) : rôle, entrées, sorties, données nécessaires, durée.
+
+```
 ```
 
 ---
@@ -101,8 +110,8 @@ Annotations "silver" au format graphe (entités, assertions, relations)
 | Tableau une ligne par toxicité (onglets summary / filtered / raw) | `…/synthetic_toxicity_table.xlsx` et `.csv.gz` | |
 | Toxicités retirées par les filtres, par rapport | `…/synthetic_removed_toxicities.tsv` | |
 | Métriques sur le test réel (métriques uniquement, aucun texte) | `models/synthetic/*/*/results.json`, `models/synthetic/results_real_test.xlsx` | |
-| Notebooks de Daro, **sans aucune sortie** | `1.` à `7.*.ipynb` | |
-| Scripts de ce travail | `annotate_synthetic_reports.py`, `train_synthetic_models.py`, `reconstruct_ner_test.py` | |
+| Notebooks de Daro, **sans aucune sortie** | `notebooks/` | |
+| Scripts de ce travail, numérotés par étape | `scripts/` (voir [`scripts/README.md`](scripts/README.md)) | |
 
 Les gros fichiers JSONL et CSV sont compressés en `.gz`. Le script d'entraînement lit directement la version compressée. Pour les ouvrir à la main :
 
@@ -141,7 +150,7 @@ Les rapports fewshot sont générés à partir d'exemples réels anonymisés. Av
 
 ## Annotation automatique des comptes rendus synthétiques
 
-`annotate_synthetic_reports.py` **exécute directement le code du notebook 5** de Daro, sans le recopier, pour garantir exactement le même comportement :
+`scripts/1_annotate_synthetic_reports.py` **exécute directement le code du notebook 5** de Daro, sans le recopier, pour garantir exactement le même comportement :
 
 - extraction de la section « tolérance / fin de traitement » (`extract_focus`), avec le CR complet en secours ;
 - normalisation des mentions OMS ;
@@ -187,7 +196,7 @@ Le protocole reprend celui des notebooks de Daro, pour que les scores soient com
 | Modèle final | ré-entraîné sur 100 % de la configuration pendant le nombre d'epochs retenu |
 | Test | le **test réel de Daro** (150 documents), avec ses fonctions de calcul des métriques : seqeval, appariement strict / relaxed (notebook 2), métriques d'assertion (notebook 3) et de relations (notebook 4) |
 
-**Jeu de test NER :** le fichier `test.bioes.jsonl` de Daro n'était pas disponible. `reconstruct_ner_test.py` le **reconstruit** à partir des fichiers de test d'assertion et de relations, construits sur les mêmes 150 documents. Le résultat compte 257 phrases et 897 entités sur 898 (une expression temporelle manque). Contrôle : le modèle NER de Daro obtient **0,918** en F1 seqeval sur le test reconstruit, contre **0,9235** dans ses résultats. La ligne « Réel (Daro) » des tableaux est ré-évaluée de la même façon (`--reference`).
+**Jeu de test NER :** le fichier `test.bioes.jsonl` de Daro n'était pas disponible. `scripts/2_reconstruct_real_ner_test.py` le **reconstruit** à partir des fichiers de test d'assertion et de relations, construits sur les mêmes 150 documents. Le résultat compte 257 phrases et 897 entités sur 898 (une expression temporelle manque). Contrôle : le modèle NER de Daro obtient **0,918** en F1 seqeval sur le test reconstruit, contre **0,9235** dans ses résultats. La ligne « Réel (Daro) » des tableaux est ré-évaluée de la même façon (`scripts/3_evaluate_daro_reference.py`).
 
 Durées sur une RTX 4000 Ada (20 Go) : environ 20 à 60 min par configuration pour les trois tâches, soit environ 5 h pour les 9 configurations.
 
@@ -277,49 +286,40 @@ conda activate ner-env
 
 Le tokenizer de DrBERT ne se charge pas avec `AutoTokenizer` dans les versions récentes de transformers. Le script reprend le contournement de Daro : il reconstruit un `PreTrainedTokenizerFast` à partir de `tokenizer.json`. Le message `[warning] AutoTokenizer failed for Dr-BERT/DrBERT-7GB` est donc normal.
 
-### 2. Entraîner sur les données synthétiques (possible sans données réelles)
+### 2. Les scripts, dans l'ordre
 
-Les modèles de base sont téléchargés automatiquement depuis le Hugging Face Hub.
+Tous les scripts se lancent **depuis la racine du dépôt**. Le détail de chacun est dans [`scripts/README.md`](scripts/README.md).
 
-```bash
-python train_synthetic_models.py --config fewshot_6parmi12   # une configuration
-python train_synthetic_models.py --config all                # les 9 configurations
-```
+| Étape | Commande | Rôle | Données réelles ? |
+|---|---|---|---|
+| 1 | `python scripts/1_annotate_synthetic_reports.py` | annoter les CR synthétiques (annotations silver) | oui (modèles de Daro) |
+| 2 | `python scripts/2_reconstruct_real_ner_test.py` | reconstruire le test NER réel | oui |
+| 3 | `python scripts/3_evaluate_daro_reference.py` | ré-évaluer les modèles de Daro (référence) | oui |
+| 4 | `python scripts/4_train_and_evaluate.py --config <config\|all>` | entraîner sur une configuration et évaluer sur le test réel | non pour l'entraînement, oui pour l'évaluation |
+| 5 | `python scripts/5_build_results_table.py` | régénérer `results_real_test.xlsx` | non |
 
-Les modèles sont écrits dans `models/synthetic/<configuration>/<tâche>/model/`. Si le jeu de test réel est absent, l'évaluation est simplement sautée et un message l'indique. Une configuration déjà traitée (`results.json` présent) est ignorée, ce qui permet de reprendre après une interruption.
-
-### 3. Évaluer sur le test réel (accès aux données réelles nécessaire)
-
-Placez les fichiers de Daro aux emplacements attendus :
-
-```
-models/assertion_tox/assertion_test.jsonl
-models/relation_5fold_model_comparison/relation_test_holdout.jsonl
-models/entity_ner/ner_ft_final_DrBERT/                          # pour --reference et la reconstruction
-models/assertion_tox/final_alibert_7gb_assertion_model/          # pour --reference
-models/relation_5fold_model_comparison/final_model/camembert_bio/   # pour --reference
-```
-
-puis :
+**Sans les données réelles**, avec ce dépôt seul, les annotations de l'étape 1 sont déjà fournies. On peut entraîner (étape 4), et l'évaluation sur le test réel est alors simplement sautée avec un message :
 
 ```bash
-python reconstruct_ner_test.py                    # reconstruit le test NER réel
-python train_synthetic_models.py --reference      # ré-évalue les modèles de Daro (ligne de référence)
-python train_synthetic_models.py --config all     # entraînement + évaluation
-python train_synthetic_models.py --summary        # régénère results_real_test.xlsx
+python scripts/4_train_and_evaluate.py --config fewshot_6parmi12   # une configuration
+python scripts/4_train_and_evaluate.py --config all                # les 9 configurations
 ```
 
-### 4. Ré-annoter les comptes rendus synthétiques (modèles de Daro nécessaires)
+Les modèles de base sont téléchargés automatiquement depuis le Hugging Face Hub. Les modèles entraînés sont écrits dans `models/synthetic/<configuration>/<tâche>/model/`. Une tâche déjà terminée (`results.json` présent) est ignorée, ce qui permet de reprendre après une interruption.
 
-```bash
-python annotate_synthetic_reports.py              # tout (reprend là où il s'est arrêté)
-python annotate_synthetic_reports.py --limit 20   # test rapide
-python annotate_synthetic_reports.py --tables-only
+**Avec les données réelles**, placez les fichiers de Daro aux emplacements attendus :
+
+```
+models/assertion_tox/assertion_test.jsonl                           # test réel (assertion)
+models/relation_5fold_model_comparison/relation_test_holdout.jsonl  # test réel (relations)
+models/entity_ner/ner_ft_final_DrBERT/                              # modèle NER de Daro
+models/assertion_tox/final_alibert_7gb_assertion_model/             # modèle d'assertion de Daro
+models/relation_5fold_model_comparison/final_model/camembert_bio/   # modèle de relations de Daro
 ```
 
-Seules les familles `01_comparaison_modeles`, `04_fewshot` et `05_sparcling_integre_v3` sont annotées (constante `FAMILIES`).
+puis lancez les étapes 1 à 5 dans l'ordre. L'étape 1 n'est nécessaire que pour ré-annoter : elle ne traite que les familles de la constante `FAMILIES` et reprend là où elle s'est arrêtée. Les options `--limit 20` (test rapide) et `--tables-only` sont disponibles.
 
-> Ce script et `train_synthetic_models.py` relisent les mêmes fichiers d'annotations. Ne lancez pas une annotation pendant un entraînement : l'entraînement pourrait lire un fichier en cours d'écriture.
+> Les étapes 1 et 4 utilisent le même fichier d'annotations. Ne lancez pas une annotation pendant un entraînement : l'entraînement pourrait lire un fichier en cours d'écriture.
 
 ---
 
@@ -329,17 +329,24 @@ Seules les familles `01_comparaison_modeles`, `04_fewshot` et `05_sparcling_inte
 .
 ├── README.md
 ├── environment.yml                         # environnement conda ner-env
-├── annotate_synthetic_reports.py           # annotation silver des CR synthétiques (code du notebook 5)
-├── train_synthetic_models.py               # entraînement par configuration + évaluation sur le test réel
-├── reconstruct_ner_test.py                 # reconstruction du test NER réel de Daro
-├── 1.bioes-tag-prep-for-NER-and-stats.ipynb               # Daro : préparation BIOES, statistiques
-├── 2.eot_entity_ner_models.ipynb                          # Daro : comparaison de modèles NER, validation croisée, test
-├── 2.eot_entity_ner_models_gliner_per_model_labels.ipynb  # Daro : variante GLiNER
-├── 3.tox_property_prediction_model.ipynb                  # Daro : assertion affirmée / niée
-├── 4.relation_5fold_model_comparison_logging_style.ipynb  # Daro : relations
-├── 5.inference_toxicity_event_extraction_portable.ipynb   # Daro : inférence + filtres
-├── 6.tox_event_to_inception_viewer.ipynb                  # Daro : export INCEpTION
-├── 7.EDA_extracted_entities.ipynb                         # Daro : analyse des extractions
+├── scripts/                                # scripts de ce travail, numérotés par étape
+│   ├── README.md                           # rôle, entrées et sorties de chaque script
+│   ├── 1_annotate_synthetic_reports.py     # étape 1 : annotation silver des CR synthétiques
+│   ├── 2_reconstruct_real_ner_test.py      # étape 2 : reconstruction du test NER réel
+│   ├── 3_evaluate_daro_reference.py        # étape 3 : ré-évaluation des modèles de Daro
+│   ├── 4_train_and_evaluate.py             # étape 4 : entraînement par configuration + test réel
+│   ├── 5_build_results_table.py            # étape 5 : tableau récapitulatif
+│   ├── _notebook5.py                       # partagé : charge le code du notebook 5
+│   └── _training.py                        # partagé : construction des exemples, entraînement, métriques
+├── notebooks/                              # notebooks de Daro (sans sorties)
+│   ├── 1.bioes-tag-prep-for-NER-and-stats.ipynb               # préparation BIOES, statistiques
+│   ├── 2.eot_entity_ner_models.ipynb                          # comparaison de modèles NER, validation croisée, test
+│   ├── 2.eot_entity_ner_models_gliner_per_model_labels.ipynb  # variante GLiNER
+│   ├── 3.tox_property_prediction_model.ipynb                  # assertion affirmée / niée
+│   ├── 4.relation_5fold_model_comparison_logging_style.ipynb  # relations
+│   ├── 5.inference_toxicity_event_extraction_portable.ipynb   # inférence + filtres (utilisé par les scripts)
+│   ├── 6.tox_event_to_inception_viewer.ipynb                  # export INCEpTION
+│   └── 7.EDA_extracted_entities.ipynb                         # analyse des extractions
 ├── synthetic_reports/                      # CR synthétiques (9 configurations) + fiche de données
 ├── inference_analysis_results/
 │   └── synthetic_reports/                  # annotations silver (.jsonl.gz), tableaux

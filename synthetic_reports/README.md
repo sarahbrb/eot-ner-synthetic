@@ -1,6 +1,6 @@
 # Comptes rendus synthétiques de fin de radiothérapie
 
-Ce dossier contient 12 600 comptes rendus (CR) de fin de radiothérapie du sein, **entièrement générés par LLM**, répartis en 9 configurations de 1 400 CR. Ce sont les données d'entrée de `annotate_synthetic_reports.py`.
+Ce dossier contient 12 600 comptes rendus (CR) de fin de radiothérapie du sein, **entièrement générés par LLM**, répartis en 9 configurations de 1 400 CR. Ce sont les données d'entrée de `scripts/1_annotate_synthetic_reports.py`.
 
 Ce n'est qu'une partie de l'ensemble des CR générés. Les familles `02_rag` et `03_finetuning`, ainsi que les autres modèles de `01_comparaison_modeles`, ne sont pas incluses.
 
