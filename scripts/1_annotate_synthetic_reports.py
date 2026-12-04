@@ -1,37 +1,38 @@
-"""ÉTAPE 1 - Annoter automatiquement les comptes rendus synthétiques.
+"""STEP 1 - Automatically annotate the synthetic reports ("silver" annotations).
 
-Entrée  : synthetic_reports/<famille>/<configuration>/{metabric,seer}.jsonl
-          (champ ``cr_text``), familles listées dans FAMILIES.
-Modèles : les modèles de Daro entraînés sur données réelles
-          (models/entity_ner/, models/assertion_tox/,
-          models/relation_5fold_model_comparison/), non fournis dans ce dépôt.
-Sorties : inference_analysis_results/synthetic_reports/
-          - synthetic_annotations_graph.jsonl       -> données d'entraînement (étape 4)
+Input   : synthetic_reports/<family>/<configuration>/{metabric,seer}.jsonl
+          (``cr_text`` field), for the families listed in FAMILIES.
+Models  : Daro's models trained on real data (models/entity_ner/,
+          models/assertion_tox/, models/relation_5fold_model_comparison/),
+          not included in this repository.
+Outputs : inference_analysis_results/synthetic_reports/
+          - synthetic_annotations_graph.jsonl       -> training data (step 4)
           - synthetic_toxicity_events_filtered.jsonl / _raw.jsonl
-          - synthetic_toxicity_table.xlsx (+ CSV)  -> une ligne par toxicité
-          - synthetic_removed_toxicities.tsv        -> toxicités retirées par les filtres
+          - synthetic_toxicity_table.xlsx (+ CSV)  -> one row per toxicity
+          - synthetic_removed_toxicities.tsv        -> toxicities removed by the filters
 
-Le code des modèles et des filtres n'est PAS recopié : il est exécuté depuis
-le notebook 5 (voir _notebook5.py), donc le comportement est identique.
-Seules l'entrée (JSONL au lieu de PDF/DOCX) et la forme des sorties changent.
+The model and filtering code is NOT copied here: it is executed from notebook 5
+(see _notebook5.py), so the behaviour is identical. Only the input (JSONL
+instead of PDF/DOCX) and the shape of the outputs differ.
 
-Deux versions par compte rendu :
-- ``filtered`` : le pipeline exact du notebook 5 (section ciblée,
-  normalisation OMS, listes valid_tox / invalid_tox, règle des 25 premiers
-  tokens). C'est elle qui alimente le fichier graphe d'entraînement.
-- ``raw`` : les modèles seuls sur le compte rendu entier, sans filtres (les
-  post-traitements cosmétiques - fusion des localisations / expressions
-  temporelles fragmentées, dédoublonnage tox-tox - sont conservés).
-Contrairement au notebook 5, les comptes rendus sans toxicité sont gardés
+Two versions per report:
+- ``filtered``: the exact notebook-5 pipeline (focus-section extraction, OMS
+  normalisation, valid_tox / invalid_tox lists, first-25-token rule). This is
+  the version used to build the training graph file.
+- ``raw``: the models alone on the whole report, no filters (the cosmetic
+  post-processing - merging fragmented locations / temporal expressions,
+  de-duplicating reciprocal tox-tox links - is kept).
+Unlike notebook 5, reports without any toxicity are kept
 (``toxicity_events: []``).
 
-Usage (depuis la racine du dépôt, environnement ner-env) :
-    python scripts/1_annotate_synthetic_reports.py                 # tout
-    python scripts/1_annotate_synthetic_reports.py --limit 20      # test rapide
-    python scripts/1_annotate_synthetic_reports.py --tables-only   # tableaux seulement
+Usage (from the repository root, ner-env environment):
+    python scripts/1_annotate_synthetic_reports.py                 # everything
+    python scripts/1_annotate_synthetic_reports.py --limit 20      # quick test
+    python scripts/1_annotate_synthetic_reports.py --tables-only   # tables only
 
-Reprise possible après interruption : les comptes rendus déjà écrits sont
-ignorés. Les fichiers .jsonl.gz du dépôt sont décompressés automatiquement.
+The run can be interrupted and restarted: reports already written are
+skipped. The .jsonl.gz files shipped with the repository are unpacked
+automatically.
 """
 
 import argparse
@@ -54,7 +55,7 @@ FILTERED_JSONL = OUTPUT_DIR / "synthetic_toxicity_events_filtered.jsonl"
 GRAPH_JSONL = OUTPUT_DIR / "synthetic_annotations_graph.jsonl"
 GRAPH_WARNINGS = OUTPUT_DIR / "synthetic_annotations_graph_warnings.txt"
 
-# Seules ces familles de génération sont annotées.
+# Only these generation families are annotated.
 FAMILIES = ("01_comparaison_modeles", "04_fewshot", "05_sparcling_integre_v3")
 REMOVED_TSV = OUTPUT_DIR / "synthetic_removed_toxicities.tsv"
 EXCEL_PATH = OUTPUT_DIR / "synthetic_toxicity_table.xlsx"
@@ -65,11 +66,11 @@ TEXT_FIELD = "cr_text"
 
 
 def unpack_gzipped_outputs() -> None:
-    """Décompresse les sorties livrées en .jsonl.gz si la version .jsonl manque."""
+    """Unpack the outputs shipped as .jsonl.gz when the .jsonl version is missing."""
     for path in (RAW_JSONL, FILTERED_JSONL, GRAPH_JSONL):
         gz_path = path.with_name(path.name + ".gz")
         if not path.exists() and gz_path.exists():
-            print(f"Décompression de {gz_path.name}")
+            print(f"Unpacking {gz_path.name}")
             with gzip.open(gz_path, "rb") as src, open(path, "wb") as dst:
                 shutil.copyfileobj(src, dst)
 

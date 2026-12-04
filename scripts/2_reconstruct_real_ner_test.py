@@ -1,31 +1,30 @@
-"""ÉTAPE 2 - Reconstruire le jeu de test NER réel de Daro.
+"""STEP 2 - Reconstruct Daro's real NER test set.
 
-Pourquoi : le fichier bioes_splits/test.bioes.jsonl de Daro n'est pas
-disponible. Les fichiers de test d'assertion et de relations ont été construits
-sur les mêmes 150 documents (les notebooks 3 et 4 lisent leurs identifiants de
-test dans test.bioes.jsonl), on peut donc reconstruire le test NER à partir
-d'eux :
+Why: Daro's bioes_splits/test.bioes.jsonl is not available. The assertion and
+relation test files were built from the same 150 documents (notebooks 3 and 4
+read their test doc ids from test.bioes.jsonl), so the NER test set can be
+rebuilt from them:
 
-- toxicités        <- models/assertion_tox/assertion_test.jsonl (toutes)
-- autres entités   <- models/relation_5fold_model_comparison/relation_test_holdout.jsonl
-                      (toute entité qui partage une phrase avec une toxicité)
+- toxicities     <- models/assertion_tox/assertion_test.jsonl (all of them)
+- other entities <- models/relation_5fold_model_comparison/relation_test_holdout.jsonl
+                    (every entity sharing a sentence with a toxicity)
 
-Les phrases sans toxicité sont absentes du fichier d'assertion ; celles qui
-contiennent une paire grade-localisation sont récupérées depuis le fichier de
-relations. Écart connu : 1 phrase / 1 expression temporelle sur les 898
-entités du test de Daro.
+Sentences without any toxicity are absent from the assertion file; the ones
+holding a grade-location pair are recovered from the relation file. Known
+gap: 1 sentence / 1 temporal expression out of the 898 entities of Daro's
+test set.
 
-Tokenisation et étiquetage BIOES : tokenizer du notebook 1 (copié dans le
-notebook 5). Le script évalue ensuite le DrBERT fine-tuné de Daro sur le test
-reconstruit (alignement + seqeval du notebook 2) pour contrôler la
-reconstruction : F1 0,918 contre 0,9235 dans ses résultats.
+Tokenisation and BIOES tagging reuse the notebook-1 tokenizer (copied in
+notebook 5). The script then evaluates Daro's fine-tuned DrBERT on the
+reconstructed set (notebook-2 alignment + seqeval) to check the
+reconstruction: F1 0.918 vs 0.9235 in his results.
 
-Entrées : données RÉELLES de Daro (non fournies dans ce dépôt).
-Sorties : models/entity_ner/test_reconstructed/
-          - test.bioes.reconstructed.jsonl            -> utilisé aux étapes 3 et 4
-          - drbert_metrics_on_reconstructed_test.json -> contrôle
+Inputs  : Daro's REAL data (not included in this repository).
+Outputs : models/entity_ner/test_reconstructed/
+          - test.bioes.reconstructed.jsonl            -> used by steps 3 and 4
+          - drbert_metrics_on_reconstructed_test.json -> sanity check
 
-Usage (depuis la racine du dépôt, environnement ner-env) :
+Usage (from the repository root, ner-env environment):
     python scripts/2_reconstruct_real_ner_test.py
 """
 
@@ -65,7 +64,7 @@ def read_jsonl(path):
 
 
 def load_tokenizer_fn():
-    """tokenize_with_offsets du notebook 5 (identique au notebook 1)."""
+    """tokenize_with_offsets from notebook 5 (same as notebook 1)."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _notebook5 import load_notebook_namespace
     return load_notebook_namespace()["tokenize_with_offsets"]

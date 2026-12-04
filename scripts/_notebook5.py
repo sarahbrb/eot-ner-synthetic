@@ -1,21 +1,21 @@
-"""Module partagé (ne se lance pas directement).
+"""Shared module (not meant to be run directly).
 
-Charge le code du notebook 5 de Daro
-(``notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb``, appelé
-``5.inference_toxicity_event_extraction_portable.ipynb`` dans le dossier de
-Daro à la clinique) sans le recopier, pour que les scripts utilisent exactement le même comportement :
+Loads the code of Daro's notebook 5
+(``notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb``, named
+``5.inference_toxicity_event_extraction_portable.ipynb`` in Daro's folder at
+the clinic) without copying it, so the scripts behave exactly the same:
 
-- ``ToxicityEventExtractor`` : les trois modèles (NER, assertion, relations),
-  le découpage en phrases et la tokenisation (``split_sentences_with_offsets``,
-  ``tokenize_with_offsets``), l'extraction de la section ciblée (``extract_focus``) ;
-- ``valid_tox`` / ``invalid_tox`` : les listes établies par les annotateurs ;
-- les filtres et post-traitements de la cellule 7 (normalisation OMS, règle
-  des 25 premiers tokens, fusion des localisations, dédoublonnage tox-tox).
+- ``ToxicityEventExtractor``: the three models (NER, assertion, relation),
+  sentence splitting and tokenisation (``split_sentences_with_offsets``,
+  ``tokenize_with_offsets``), focus-section extraction (``extract_focus``);
+- ``valid_tox`` / ``invalid_tox``: the lists curated by the annotators;
+- the filters and post-processing of cell 7 (OMS normalisation, first-25-token
+  rule, location merging, tox-tox de-duplication).
 
-Utilisé par :
-    1_annotate_synthetic_reports.py   (tout le pipeline d'inférence)
+Used by:
+    1_annotate_synthetic_reports.py   (the whole inference pipeline)
     2_reconstruct_real_ner_test.py    (tokenisation)
-    _training.py                      (découpage en phrases + tokenisation)
+    _training.py                      (sentence splitting + tokenisation)
 """
 
 import json
@@ -24,15 +24,15 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_PATH = PROJECT_ROOT / "notebooks" / "5.inference_pdf_docx_reports_to_toxicity_events.ipynb"
 
-# Partie de la cellule 7 qui contient les filtres / post-traitements : tout ce
-# qui se trouve entre ces deux marqueurs (la sélection Tkinter avant et la
-# boucle sur les PDF/DOCX après sont ignorées).
+# Part of notebook cell 7 holding the filter / post-processing definitions:
+# everything between these two markers (the Tkinter selection before and the
+# PDF/DOCX loop after are skipped).
 CELL7_START = "def normalize_toxicity(text):"
 CELL7_END = 'print(f"Found {len(document_paths)} reports.")'
 
 
 def load_notebook_namespace() -> dict:
-    """Exécute les cellules utiles du notebook 5 et renvoie leur espace de noms."""
+    """Execute the relevant cells of notebook 5 and return their namespace."""
     notebook = json.loads(NOTEBOOK_PATH.read_text(encoding="utf-8"))
     code_cells = [
         "".join(cell["source"])

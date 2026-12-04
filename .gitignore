@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
-# DONNÉES RÉELLES : ne jamais versionner
-# (comptes rendus de patients, annotations manuelles, jeux de test réels,
-#  sorties d'inférence sur les CR réels, modèles entraînés sur données réelles)
+# REAL DATA: never commit
+# (patient reports, manual annotations, real test sets,
+#  inference outputs on real reports, models trained on real data)
 # ---------------------------------------------------------------------------
 *.pdf
 *.docx
@@ -23,7 +23,7 @@ assertion_*.jsonl
 relation_*.jsonl
 
 # ---------------------------------------------------------------------------
-# Poids des modèles et artefacts d'entraînement (trop lourds pour git)
+# Model weights and training artefacts (too large for git)
 # ---------------------------------------------------------------------------
 models/synthetic/*/*/model/
 models/synthetic/*/*/_tmp/
@@ -35,7 +35,7 @@ checkpoint-*/
 *.ckpt
 
 # ---------------------------------------------------------------------------
-# Fichiers décompressés / régénérables (les versions .gz sont versionnées)
+# Unpacked / regenerable files (the .gz versions are committed)
 # ---------------------------------------------------------------------------
 inference_analysis_results/synthetic_reports/*.jsonl
 inference_analysis_results/synthetic_reports/*.csv
@@ -43,7 +43,7 @@ inference_analysis_results/synthetic_reports/*.log
 inference_analysis_results/synthetic_reports/*_warnings.txt
 
 # ---------------------------------------------------------------------------
-# Divers
+# Misc
 # ---------------------------------------------------------------------------
 *.log
 __pycache__/

@@ -1,20 +1,20 @@
-"""ÉTAPE 3 - Ré-évaluer les modèles de Daro (entraînés sur données réelles).
+"""STEP 3 - Re-evaluate Daro's models (trained on real data).
 
-Pourquoi : produire la ligne de référence « Réel (Daro) » des tableaux, en
-évaluant ses trois modèles exactement comme les nôtres (même test réel, même
-code de métriques). Ses propres scores restent dans ses fichiers xlsx.
+Why: produce the "Real (Daro)" reference row of the result tables, by
+evaluating his three models exactly like ours (same real test set, same
+metric code). His own scores remain in his xlsx files.
 
-Entrées : données RÉELLES de Daro (non fournies dans ce dépôt)
+Inputs  : Daro's REAL data (not included in this repository)
           - models/entity_ner/ner_ft_final_DrBERT/
           - models/assertion_tox/final_alibert_7gb_assertion_model/
           - models/relation_5fold_model_comparison/final_model/camembert_bio/
-          - le test réel : models/entity_ner/test_reconstructed/ (étape 2),
+          - the real test set: models/entity_ner/test_reconstructed/ (step 2),
             models/assertion_tox/assertion_test.jsonl,
             models/relation_5fold_model_comparison/relation_test_holdout.jsonl
-Sorties : models/synthetic/reference_real/<tâche>/results.json
-          puis regénère models/synthetic/results_real_test.xlsx
+Outputs : models/synthetic/reference_real/<task>/results.json
+          then rebuilds models/synthetic/results_real_test.xlsx
 
-Usage (depuis la racine du dépôt, environnement ner-env) :
+Usage (from the repository root, ner-env environment):
     python scripts/3_evaluate_daro_reference.py
 """
 

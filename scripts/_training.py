@@ -1,30 +1,28 @@
-"""Module partagé (ne se lance pas directement) : entraînement et évaluation.
+"""Shared module (not meant to be run directly): training and evaluation.
 
-Contient toute la logique utilisée par les étapes 3, 4 et 5 :
-- CONFIGS : les 9 configurations synthétiques ;
-- construction des exemples NER / assertion / relations à partir du fichier
-  graphe des annotations silver ;
-- entraînement (Hugging Face Trainer) et choix du nombre d'epochs ;
-- évaluation sur le test réel de Daro (``evaluate_on_real``) ;
-- ``run_config`` (étape 4), ``run_reference`` (étape 3), ``summary`` (étape 5).
+Holds all the logic used by steps 3, 4 and 5:
+- CONFIGS: the 9 synthetic configurations;
+- NER / assertion / relation example construction from the silver-annotation
+  graph file;
+- training (Hugging Face Trainer) and choice of the number of epochs;
+- evaluation on Daro's real test set (``evaluate_on_real``);
+- ``run_config`` (step 4), ``run_reference`` (step 3), ``summary`` (step 5).
 
-Tout ce qui compte pour la comparabilité vient des notebooks de Daro :
-- modèles de base : DrBERT-7GB (NER), AliBERT-7GB (assertion),
-  CamemBERT-bio (relations) -- les modèles *de base*, pas les fine-tunés ;
-- construction des exemples : notebook 1 (BIOES, phrases avec entités
-  seulement), notebook 3 (balises <tox>), notebook 4 (balises <e1_x>/<e2_x>,
-  paires NONE, NONE ramené à 2 fois le nombre de paires positives) ;
-- hyperparamètres : lr 2e-5, batch 8, weight decay 0,01, perte pondérée par
-  classe (assertion, relations), early stopping de patience 3, même métrique
-  de sélection (macro_entity_f1 / macro_f1 / positive_macro_f1), mêmes
-  nombres maximaux d'epochs ;
-- protocole : epochs choisies sur des données de validation avec early
-  stopping, puis modèle final entraîné sur toutes les données pendant ce
-  nombre d'epochs. Daro utilisait 5 folds et l'epoch médiane ; ici un seul
-  split 90/10 groupé par patiente synthétique ;
-- métriques de test : seqeval + appariement strict / relaxed de Daro
-  (notebook 2), compute_assertion_metrics (notebook 3),
-  compute_relation_metrics (notebook 4).
+Everything that matters for comparability is taken from Daro's notebooks:
+- base checkpoints: DrBERT-7GB (NER), AliBERT-7GB (assertion),
+  CamemBERT-bio (relation) -- the *base* models, not the fine-tuned ones;
+- example construction: notebook 1 (BIOES, sentences with entities only),
+  notebook 3 (<tox> markers), notebook 4 (<e1_x>/<e2_x> markers, NONE pairs,
+  NONE down-sampled to 2x the positives);
+- hyper-parameters: lr 2e-5, batch 8, weight decay 0.01, class-weighted loss
+  for assertion / relation, early stopping patience 3, same model-selection
+  metric (macro_entity_f1 / macro_f1 / positive_macro_f1), same max epochs;
+- protocol: epochs selected on validation data with early stopping, then a
+  final model trained on all the data for that number of epochs. Daro used
+  5 CV folds and the median best epoch; here one 90/10 split grouped by
+  synthetic patient is used;
+- test metrics: seqeval + Daro's strict / relaxed entity matching (notebook 2),
+  compute_assertion_metrics (notebook 3), compute_relation_metrics (notebook 4).
 """
 
 import gc
@@ -143,8 +141,8 @@ def notebook_tokenizer():
 
 
 def init_tokenizers():
-    """Charge le découpage en phrases / la tokenisation du notebook 5 (nécessaire
-    avant de construire des exemples, donc avant run_config)."""
+    """Load notebook 5's sentence splitter / tokenizer (needed before building
+    examples, i.e. before run_config)."""
     global SPLIT_SENTENCES, TOKENIZE_WITH_OFFSETS
     SPLIT_SENTENCES, TOKENIZE_WITH_OFFSETS = notebook_tokenizer()
 

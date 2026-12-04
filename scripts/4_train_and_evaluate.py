@@ -1,28 +1,29 @@
-"""ÉTAPE 4 - Entraîner les 3 modèles sur une configuration synthétique, puis
-les évaluer sur le test réel.
+"""STEP 4 - Train the 3 models on one synthetic configuration, then evaluate
+them on the real test set.
 
-Pour chaque configuration et chaque tâche (NER, assertion, relations) :
-  1. split 90/10 groupé par patiente synthétique, entraînement avec early
-     stopping pour choisir le nombre d'epochs ;
-  2. modèle final entraîné sur 100 % de la configuration pendant ce nombre
-     d'epochs, à partir du modèle de base (DrBERT / AliBERT / CamemBERT-bio) ;
-  3. évaluation sur le test réel de Daro. Si ce test est absent (cas de ce
-     dépôt sans les données réelles), l'évaluation est sautée avec un message.
+For each configuration and each task (NER, assertion, relation):
+  1. 90/10 split grouped by synthetic patient, training with early stopping
+     to choose the number of epochs;
+  2. final model trained on 100% of the configuration for that number of
+     epochs, starting from the base model (DrBERT / AliBERT / CamemBERT-bio);
+  3. evaluation on Daro's real test set. If that test set is absent (as in
+     this repository, without the real data), evaluation is skipped with a
+     message.
 
-Entrées : inference_analysis_results/synthetic_reports/synthetic_annotations_graph.jsonl(.gz)
-          (fourni) ; modèles de base téléchargés depuis le Hugging Face Hub.
-Sorties : models/synthetic/<configuration>/<tâche>/model/        (poids, non versionnés)
-          models/synthetic/<configuration>/<tâche>/results.json  (métriques, epoch retenue)
-          puis regénère models/synthetic/results_real_test.xlsx
+Inputs  : inference_analysis_results/synthetic_reports/synthetic_annotations_graph.jsonl(.gz)
+          (included); base models downloaded from the Hugging Face Hub.
+Outputs : models/synthetic/<configuration>/<task>/model/        (weights, not versioned)
+          models/synthetic/<configuration>/<task>/results.json  (metrics, selected epoch)
+          then rebuilds models/synthetic/results_real_test.xlsx
 
-Une tâche déjà terminée (results.json présent) est ignorée : on peut relancer
-après une interruption.
+A task that is already done (results.json present) is skipped, so the script
+can be restarted after an interruption.
 
-Configurations : medgemma_5shot_0.3, medgemma_5shot_0.5, fewshot_5parmi12,
+Configurations: medgemma_5shot_0.3, medgemma_5shot_0.5, fewshot_5parmi12,
 fewshot_5parmi12_noms, fewshot_5parmi12_noms_forme, fewshot_6parmi12,
 fewshot_7parmi12, sparcling_v3_t0.3, sparcling_v3_t0.5
 
-Usage (depuis la racine du dépôt, environnement ner-env) :
+Usage (from the repository root, ner-env environment):
     python scripts/4_train_and_evaluate.py --config fewshot_6parmi12
     python scripts/4_train_and_evaluate.py --config all
     python scripts/4_train_and_evaluate.py --config all --tasks ner,assertion
@@ -39,17 +40,17 @@ import _training  # noqa: E402
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(
-        description="Entraîne et évalue les modèles sur une ou toutes les configurations synthétiques.")
+        description="Train and evaluate the models on one or all synthetic configurations.")
     parser.add_argument("--config", required=True,
-                        help="configuration ou 'all' : " + ", ".join(_training.CONFIGS))
+                        help="configuration or 'all': " + ", ".join(_training.CONFIGS))
     parser.add_argument("--tasks", default="ner,assertion,relation",
-                        help="tâches à traiter, séparées par des virgules (défaut : les trois)")
+                        help="comma-separated tasks to run (default: all three)")
     args = parser.parse_args()
 
     slugs = list(_training.CONFIGS) if args.config == "all" else [args.config]
     unknown = [s for s in slugs if s not in _training.CONFIGS]
     if unknown:
-        parser.error(f"configuration inconnue : {unknown[0]}")
+        parser.error(f"unknown configuration: {unknown[0]}")
     tasks = [t for t in args.tasks.split(",") if t]
 
     _training.init_tokenizers()

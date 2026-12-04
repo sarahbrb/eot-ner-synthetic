@@ -1,48 +1,48 @@
 # Scripts
 
-Les scripts sont **numérotés dans l'ordre d'exécution**. Les fichiers qui commencent par `_` sont des modules partagés : ils ne se lancent pas directement.
+The scripts are **numbered in execution order**. Files starting with `_` are shared modules and are not meant to be run directly.
 
-Tous les scripts se lancent **depuis la racine du dépôt**, dans l'environnement `ner-env` :
+All scripts are run **from the repository root**, in the `ner-env` environment:
 
 ```bash
 conda activate ner-env
 python scripts/<script>.py
 ```
 
-## Vue d'ensemble
+## Overview
 
-| Étape | Script | Ce qu'il fait | Données réelles nécessaires ? | GPU | Durée |
+| Step | Script | What it does | Real data needed? | GPU | Runtime |
 |---|---|---|---|---|---|
-| 1 | [`1_annotate_synthetic_reports.py`](1_annotate_synthetic_reports.py) | Annote les CR synthétiques avec les modèles de Daro et les filtres du notebook 5 (annotations « silver ») | **oui** (modèles de Daro) | oui | ≈ 20 min / 1 400 CR |
-| 2 | [`2_reconstruct_real_ner_test.py`](2_reconstruct_real_ner_test.py) | Reconstruit le jeu de test NER réel de Daro et contrôle la reconstruction | **oui** | oui | ≈ 1 min |
-| 3 | [`3_evaluate_daro_reference.py`](3_evaluate_daro_reference.py) | Ré-évalue les modèles de Daro sur le test réel (ligne de référence) | **oui** | oui | ≈ 1 min |
-| 4 | [`4_train_and_evaluate.py`](4_train_and_evaluate.py) | Entraîne DrBERT / AliBERT / CamemBERT-bio sur une configuration synthétique, puis les évalue sur le test réel | non pour l'entraînement, oui pour l'évaluation | oui | 20 à 60 min / configuration |
-| 5 | [`5_build_results_table.py`](5_build_results_table.py) | Rassemble tous les résultats dans `results_real_test.xlsx` | non | non | quelques secondes |
+| 1 | [`1_annotate_synthetic_reports.py`](1_annotate_synthetic_reports.py) | Annotates the synthetic reports with Daro's models and notebook-5 filters ("silver" annotations) | **yes** (Daro's models) | yes | ≈ 20 min / 1,400 reports |
+| 2 | [`2_reconstruct_real_ner_test.py`](2_reconstruct_real_ner_test.py) | Rebuilds Daro's real NER test set and checks the reconstruction | **yes** | yes | ≈ 1 min |
+| 3 | [`3_evaluate_daro_reference.py`](3_evaluate_daro_reference.py) | Re-evaluates Daro's models on the real test set (reference row) | **yes** | yes | ≈ 1 min |
+| 4 | [`4_train_and_evaluate.py`](4_train_and_evaluate.py) | Trains DrBERT / AliBERT / CamemBERT-bio on one synthetic configuration, then evaluates them on the real test set | no for training, yes for evaluation | yes | 20–60 min / configuration |
+| 5 | [`5_build_results_table.py`](5_build_results_table.py) | Collects all results into `results_real_test.xlsx` | no | no | a few seconds |
 
-| Module partagé | Contenu |
+| Shared module | Content |
 |---|---|
-| [`_notebook5.py`](_notebook5.py) | Charge le code du notebook 5 de Daro, `notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb` (appelé `5.inference_toxicity_event_extraction_portable.ipynb` dans son dossier à la clinique) : modèles, tokenisation, filtres, sans les recopier. Utilisé par les étapes 1, 2 et 4 |
-| [`_training.py`](_training.py) | Toute la logique d'entraînement et d'évaluation : les 9 configurations, la construction des exemples, l'entraînement, les métriques, le tableau. Utilisé par les étapes 3, 4 et 5 |
+| [`_notebook5.py`](_notebook5.py) | Loads the code of Daro's notebook 5, `notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb` (named `5.inference_toxicity_event_extraction_portable.ipynb` in his folder at the clinic): models, tokenisation, filters, without copying them. Used by steps 1, 2 and 4 |
+| [`_training.py`](_training.py) | All the training and evaluation logic: the 9 configurations, example construction, training, metrics, results table. Used by steps 3, 4 and 5 |
 
-**Sans les données réelles**, avec ce dépôt seul, on peut lancer l'étape 4 (entraînement seul, l'évaluation est sautée) et l'étape 5. Les annotations de l'étape 1 sont déjà fournies.
+**Without the real data** (this repository alone), you can run step 4 (training only, evaluation is skipped) and step 5. The step-1 annotations are already provided.
 
-## Comment les étapes s'enchaînent
+## How the steps fit together
 
 ```
             synthetic_reports/*.jsonl
                      │
-   [1] 1_annotate_synthetic_reports.py      (modèles de Daro, réels)
+   [1] 1_annotate_synthetic_reports.py      (Daro's models, real)
                      │
                      ▼
    inference_analysis_results/synthetic_reports/synthetic_annotations_graph.jsonl(.gz)
                      │
-   [4] 4_train_and_evaluate.py ◄──────────── test réel ◄── [2] 2_reconstruct_real_ner_test.py
+   [4] 4_train_and_evaluate.py ◄──────────── real test set ◄── [2] 2_reconstruct_real_ner_test.py
                      │                          │
                      ▼                          ▼
-   models/synthetic/<config>/<tâche>/     [3] 3_evaluate_daro_reference.py
+   models/synthetic/<config>/<task>/      [3] 3_evaluate_daro_reference.py
         results.json                            │
                      │                          ▼
-                     │                models/synthetic/reference_real/<tâche>/results.json
+                     │                models/synthetic/reference_real/<task>/results.json
                      ▼                          │
    [5] 5_build_results_table.py ◄───────────────┘
                      │
@@ -50,75 +50,75 @@ python scripts/<script>.py
    models/synthetic/results_real_test.xlsx
 ```
 
-## Détail de chaque script
+## Each script in detail
 
-### 1. `1_annotate_synthetic_reports.py` : annoter les CR synthétiques
+### 1. `1_annotate_synthetic_reports.py`: annotate the synthetic reports
 
-- **Entrée :** `synthetic_reports/<famille>/<configuration>/{metabric,seer}.jsonl` (champ `cr_text`), pour les familles listées dans `FAMILIES`.
-- **Modèles :** les trois modèles de Daro entraînés sur données réelles, attendus dans `models/entity_ner/`, `models/assertion_tox/` et `models/relation_5fold_model_comparison/`.
-- **Sorties**, dans `inference_analysis_results/synthetic_reports/` :
-  - `synthetic_annotations_graph.jsonl` : **les données d'entraînement de l'étape 4** (format graphe : entités, assertions, relations, confiances) ;
-  - `synthetic_toxicity_events_filtered.jsonl` / `_raw.jsonl` : événements de toxicité au format `all_toxicity_events.jsonl`, avec et sans les filtres de Daro ;
-  - `synthetic_toxicity_table.xlsx` et ses CSV : une ligne par toxicité (grade, localisation, assertion…) ;
-  - `synthetic_removed_toxicities.tsv` : toxicités retirées par les filtres, par rapport.
-- **Options :**
-  - `--limit 20` : test rapide sur 20 rapports ;
-  - `--tables-only` : régénère seulement les tableaux à partir des JSONL.
-- **Reprise :** les rapports déjà annotés sont ignorés. Les `.jsonl.gz` fournis sont décompressés automatiquement.
+- **Input:** `synthetic_reports/<family>/<configuration>/{metabric,seer}.jsonl` (`cr_text` field), for the families listed in `FAMILIES`.
+- **Models:** Daro's three models trained on real data, expected in `models/entity_ner/`, `models/assertion_tox/` and `models/relation_5fold_model_comparison/`.
+- **Outputs**, in `inference_analysis_results/synthetic_reports/`:
+  - `synthetic_annotations_graph.jsonl`: **the training data of step 4** (graph format: entities, assertions, relations, confidences);
+  - `synthetic_toxicity_events_filtered.jsonl` / `_raw.jsonl`: toxicity events in the `all_toxicity_events.jsonl` format, with and without Daro's filters;
+  - `synthetic_toxicity_table.xlsx` and its CSVs: one row per toxicity (grade, location, assertion…);
+  - `synthetic_removed_toxicities.tsv`: toxicities removed by the filters, per report.
+- **Options:**
+  - `--limit 20`: quick test on 20 reports;
+  - `--tables-only`: only rebuild the tables from the JSONL files.
+- **Resuming:** reports already annotated are skipped. The `.jsonl.gz` files shipped with the repository are unpacked automatically.
 
-### 2. `2_reconstruct_real_ner_test.py` : reconstruire le test NER réel
+### 2. `2_reconstruct_real_ner_test.py`: rebuild the real NER test set
 
-Le fichier `test.bioes.jsonl` de Daro n'est pas disponible. Le script le reconstruit à partir de `assertion_test.jsonl` (les toxicités) et de `relation_test_holdout.jsonl` (les autres entités), qui couvrent les mêmes 150 documents.
+Daro's `test.bioes.jsonl` is not available. The script rebuilds it from `assertion_test.jsonl` (the toxicities) and `relation_test_holdout.jsonl` (the other entities), which cover the same 150 documents.
 
-- **Sortie :** `models/entity_ner/test_reconstructed/test.bioes.reconstructed.jsonl`, qui sert aux étapes 3 et 4.
-- **Contrôle :** le DrBERT de Daro obtient 0,918 en F1 sur le test reconstruit, contre 0,9235 dans ses résultats. Il manque 1 entité sur 898.
+- **Output:** `models/entity_ner/test_reconstructed/test.bioes.reconstructed.jsonl`, used by steps 3 and 4.
+- **Check:** Daro's DrBERT reaches 0.918 F1 on the reconstructed set, vs 0.9235 in his results. 1 of the 898 entities is missing.
 
-### 3. `3_evaluate_daro_reference.py` : référence « Réel (Daro) »
+### 3. `3_evaluate_daro_reference.py`: "Real (Daro)" reference
 
-Évalue les trois modèles de Daro sur le test réel, avec exactement le même code que pour les modèles synthétiques, pour que la comparaison soit juste.
+Evaluates Daro's three models on the real test set with exactly the same code as the synthetic models, so the comparison is fair.
 
-- **Sortie :** `models/synthetic/reference_real/<tâche>/results.json`, puis le tableau de l'étape 5.
+- **Output:** `models/synthetic/reference_real/<task>/results.json`, then the step-5 table.
 
-### 4. `4_train_and_evaluate.py` : entraîner sur une configuration synthétique
+### 4. `4_train_and_evaluate.py`: train on a synthetic configuration
 
 ```bash
-python scripts/4_train_and_evaluate.py --config fewshot_6parmi12           # une configuration
-python scripts/4_train_and_evaluate.py --config all                        # les 9
-python scripts/4_train_and_evaluate.py --config all --tasks ner,assertion  # certaines tâches seulement
+python scripts/4_train_and_evaluate.py --config fewshot_6parmi12           # one configuration
+python scripts/4_train_and_evaluate.py --config all                        # all 9
+python scripts/4_train_and_evaluate.py --config all --tasks ner,assertion  # only some tasks
 ```
 
-Pour chaque tâche :
-1. choix du nombre d'epochs avec early stopping, sur un split 90/10 groupé par patiente synthétique ;
-2. modèle final entraîné sur 100 % de la configuration, à partir du modèle de base ;
-3. évaluation sur le test réel, sautée avec un message si les fichiers réels sont absents.
+For each task:
+1. choice of the number of epochs with early stopping, on a 90/10 split grouped by synthetic patient;
+2. final model trained on 100% of the configuration, starting from the base model;
+3. evaluation on the real test set, skipped with a message if the real files are absent.
 
-- **Sorties :**
-  - `models/synthetic/<configuration>/<tâche>/model/` : les poids (environ 1 Go, non versionnés) ;
-  - `results.json` : métriques, epoch retenue, historique de validation, durées.
-- **Reprise :** une tâche déjà terminée (`results.json` présent) est ignorée.
-- **Configurations :** `medgemma_5shot_0.3`, `medgemma_5shot_0.5`, `fewshot_5parmi12`, `fewshot_5parmi12_noms`, `fewshot_5parmi12_noms_forme`, `fewshot_6parmi12`, `fewshot_7parmi12`, `sparcling_v3_t0.3`, `sparcling_v3_t0.5`.
+- **Outputs:**
+  - `models/synthetic/<configuration>/<task>/model/`: the weights (about 1 GB, not versioned);
+  - `results.json`: metrics, selected epoch, validation history, runtimes.
+- **Resuming:** a task that is already done (`results.json` present) is skipped.
+- **Configurations:** `medgemma_5shot_0.3`, `medgemma_5shot_0.5`, `fewshot_5parmi12`, `fewshot_5parmi12_noms`, `fewshot_5parmi12_noms_forme`, `fewshot_6parmi12`, `fewshot_7parmi12`, `sparcling_v3_t0.3`, `sparcling_v3_t0.5`.
 
-> Ne lancez pas l'étape 1 pendant une étape 4 : les deux utilisent le même fichier d'annotations, et l'entraînement pourrait lire un fichier en cours d'écriture.
+> Do not run step 1 during a step-4 run: both use the same annotation file, and the training could read a file that is being written.
 
-### 5. `5_build_results_table.py` : tableau récapitulatif
+### 5. `5_build_results_table.py`: results summary table
 
-Ne recalcule rien : il lit les `results.json` et écrit `models/synthetic/results_real_test.xlsx`, avec 4 onglets :
+Recomputes nothing: it reads the `results.json` files and writes `models/synthetic/results_real_test.xlsx`, with 4 sheets:
 
-| Onglet | Contenu |
+| Sheet | Content |
 |---|---|
-| `summary` | F1 strict et relaxed par type d'entité, micro / macro, assertion, relations |
-| `entities_detail` | précision, rappel, F1 (seqeval, strict, relaxed), effectif, par entité |
-| `assertion_detail` | précision, rappel, F1, effectif, par classe (niée / affirmée) |
-| `relations_detail` | précision, rappel, F1, effectif, par relation ; macro sur 6 types et sur 4 types |
+| `summary` | strict and relaxed F1 per entity type, micro / macro, assertion, relations |
+| `entities_detail` | precision, recall, F1 (seqeval, strict, relaxed), support, per entity type |
+| `assertion_detail` | precision, recall, F1, support, per class (negated / affirmed) |
+| `relations_detail` | precision, recall, F1, support, per relation; macro over 6 types and over 4 types |
 
-Les étapes 3 et 4 le lancent déjà à la fin. On peut aussi le relancer à tout moment, même pendant un entraînement. Fermez le fichier dans Excel avant de le lancer.
+Steps 3 and 4 already run it at the end. It can also be run at any time, even during a training run. Close the file in Excel before running it.
 
-## Reproduire tout depuis zéro (avec les données réelles)
+## Reproducing everything from scratch (with the real data)
 
 ```bash
-python scripts/1_annotate_synthetic_reports.py        # ≈ 3 h 30 pour 12 600 CR
+python scripts/1_annotate_synthetic_reports.py        # ≈ 3 h 30 for 12,600 reports
 python scripts/2_reconstruct_real_ner_test.py
 python scripts/3_evaluate_daro_reference.py
 python scripts/4_train_and_evaluate.py --config all   # ≈ 5 h
-python scripts/5_build_results_table.py               # déjà fait à la fin des étapes 3 et 4
+python scripts/5_build_results_table.py               # already done at the end of steps 3 and 4
 ```
