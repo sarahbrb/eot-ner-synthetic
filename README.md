@@ -75,6 +75,7 @@ Comptes rendus synthétiques (9 configurations x 1 400 CR)
         |
         |  [1] scripts/1_annotate_synthetic_reports.py
         |      = modèles de Daro entraînés sur données réelles + filtres du notebook 5
+        |      (notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb)
         v
 Annotations "silver" au format graphe (entités, assertions, relations)
    inference_analysis_results/synthetic_reports/synthetic_annotations_graph.jsonl.gz
@@ -132,6 +133,15 @@ python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('inference_analysis_
 Le `.gitignore` bloque tous ces chemins, pour éviter de les ajouter par erreur.
 
 **Nettoyage des notebooks :** toutes les sorties de cellules ont été supprimées, car elles contenaient des extraits du corpus réel. L'unique phrase réelle présente dans le code (cellule 9 du notebook 4) a été remplacée par une phrase neutre : le nom du médecin, la date et le poids ont été retirés, et les positions des entités sont conservées. Les chemins d'origine (`C:\Users\sim\...`) ont été laissés tels quels : il faut les adapter pour relancer ces notebooks.
+
+**Correspondance avec les fichiers de Daro (dossier de la clinique) :** les notebooks ont les mêmes noms et les mêmes numéros que chez Daro. Seul le notebook 5 a été renommé, pour que son nom dise ce qu'il fait :
+
+| Dans ce dépôt | Chez Daro (clinique) | Rôle |
+|---|---|---|
+| `notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb` | `5.inference_toxicity_event_extraction_portable.ipynb` (**notebook 5**) | inférence : CR PDF/DOCX → 3 modèles + filtres → `toxicity_events.jsonl` |
+| les autres notebooks (1, 2, 3, 4, 6, 7) | même nom | inchangés (sorties supprimées) |
+
+Le contenu du notebook 5 est identique à celui de Daro (seules les sorties ont été retirées), ce qui permet de comparer directement avec ce qu'il a fait sur les CR de la clinique.
 
 ### Les 9 configurations synthétiques
 
@@ -344,7 +354,7 @@ puis lancez les étapes 1 à 5 dans l'ordre. L'étape 1 n'est nécessaire que po
 │   ├── 2.eot_entity_ner_models_gliner_per_model_labels.ipynb  # variante GLiNER
 │   ├── 3.tox_property_prediction_model.ipynb                  # assertion affirmée / niée
 │   ├── 4.relation_5fold_model_comparison_logging_style.ipynb  # relations
-│   ├── 5.inference_pdf_docx_reports_to_toxicity_events.ipynb   # inférence : CR PDF/DOCX -> 3 modèles + filtres -> toxicity_events.jsonl (utilisé par les scripts)
+│   ├── 5.inference_pdf_docx_reports_to_toxicity_events.ipynb   # (notebook 5 de Daro) inférence : CR PDF/DOCX -> 3 modèles + filtres -> toxicity_events.jsonl
 │   ├── 6.tox_event_to_inception_viewer.ipynb                  # export INCEpTION
 │   └── 7.EDA_extracted_entities.ipynb                         # analyse des extractions
 ├── synthetic_reports/                      # CR synthétiques (9 configurations) + fiche de données

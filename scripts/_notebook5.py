@@ -1,8 +1,9 @@
 """Module partagé (ne se lance pas directement).
 
 Charge le code du notebook 5 de Daro
-(``notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb``) sans le
-recopier, pour que les scripts utilisent exactement le même comportement :
+(``notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb``, appelé
+``5.inference_toxicity_event_extraction_portable.ipynb`` dans le dossier de
+Daro à la clinique) sans le recopier, pour que les scripts utilisent exactement le même comportement :
 
 - ``ToxicityEventExtractor`` : les trois modèles (NER, assertion, relations),
   le découpage en phrases et la tokenisation (``split_sentences_with_offsets``,

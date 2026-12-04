@@ -21,7 +21,7 @@ python scripts/<script>.py
 
 | Module partagé | Contenu |
 |---|---|
-| [`_notebook5.py`](_notebook5.py) | Charge le code du notebook 5 de Daro (modèles, tokenisation, filtres) sans le recopier. Utilisé par les étapes 1, 2 et 4 |
+| [`_notebook5.py`](_notebook5.py) | Charge le code du notebook 5 de Daro, `notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb` (appelé `5.inference_toxicity_event_extraction_portable.ipynb` dans son dossier à la clinique) : modèles, tokenisation, filtres, sans les recopier. Utilisé par les étapes 1, 2 et 4 |
 | [`_training.py`](_training.py) | Toute la logique d'entraînement et d'évaluation : les 9 configurations, la construction des exemples, l'entraînement, les métriques, le tableau. Utilisé par les étapes 3, 4 et 5 |
 
 **Sans les données réelles**, avec ce dépôt seul, on peut lancer l'étape 4 (entraînement seul, l'évaluation est sautée) et l'étape 5. Les annotations de l'étape 1 sont déjà fournies.
