@@ -344,7 +344,7 @@ puis lancez les étapes 1 à 5 dans l'ordre. L'étape 1 n'est nécessaire que po
 │   ├── 2.eot_entity_ner_models_gliner_per_model_labels.ipynb  # variante GLiNER
 │   ├── 3.tox_property_prediction_model.ipynb                  # assertion affirmée / niée
 │   ├── 4.relation_5fold_model_comparison_logging_style.ipynb  # relations
-│   ├── 5.inference_toxicity_event_extraction_portable.ipynb   # inférence + filtres (utilisé par les scripts)
+│   ├── 5.extract_toxicity_events_from_pdf_docx_reports.ipynb  # CR PDF/DOCX -> 3 modèles + filtres -> toxicity_events.jsonl (utilisé par les scripts)
 │   ├── 6.tox_event_to_inception_viewer.ipynb                  # export INCEpTION
 │   └── 7.EDA_extracted_entities.ipynb                         # analyse des extractions
 ├── synthetic_reports/                      # CR synthétiques (9 configurations) + fiche de données

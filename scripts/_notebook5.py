@@ -1,7 +1,7 @@
 """Module partagé (ne se lance pas directement).
 
 Charge le code du notebook 5 de Daro
-(``notebooks/5.inference_toxicity_event_extraction_portable.ipynb``) sans le
+(``notebooks/5.extract_toxicity_events_from_pdf_docx_reports.ipynb``) sans le
 recopier, pour que les scripts utilisent exactement le même comportement :
 
 - ``ToxicityEventExtractor`` : les trois modèles (NER, assertion, relations),
@@ -21,7 +21,7 @@ import json
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_PATH = PROJECT_ROOT / "notebooks" / "5.inference_toxicity_event_extraction_portable.ipynb"
+NOTEBOOK_PATH = PROJECT_ROOT / "notebooks" / "5.extract_toxicity_events_from_pdf_docx_reports.ipynb"
 
 # Partie de la cellule 7 qui contient les filtres / post-traitements : tout ce
 # qui se trouve entre ces deux marqueurs (la sélection Tkinter avant et la
