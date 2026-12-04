@@ -18,11 +18,12 @@ python scripts/<script>.py
 | 3 | [`3_evaluate_daro_reference.py`](3_evaluate_daro_reference.py) | Re-evaluates Daro's models on the real test set (reference row) | **yes** | yes | ≈ 1 min |
 | 4 | [`4_train_and_evaluate.py`](4_train_and_evaluate.py) | Trains DrBERT / AliBERT / CamemBERT-bio on one synthetic configuration, then evaluates them on the real test set | no for training, yes for evaluation | yes | 20–60 min / configuration |
 | 5 | [`5_build_results_table.py`](5_build_results_table.py) | Collects all results into `results_real_test.xlsx` | no | no | a few seconds |
+| 6 | [`6_error_analysis_real_test.py`](6_error_analysis_real_test.py) | Error analysis on the real test set: error types, missed entities vs training vocabulary, negation cues, relation confusions | **yes** | yes | ≈ 10 min (seconds once cached) |
 
 | Shared module | Content |
 |---|---|
 | [`_notebook5.py`](_notebook5.py) | Loads the code of Daro's notebook 5, `notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb` (named `5.inference_toxicity_event_extraction_portable.ipynb` in his folder at the clinic): models, tokenisation, filters, without copying them. Used by steps 1, 2 and 4 |
-| [`_training.py`](_training.py) | All the training and evaluation logic: the 9 configurations, example construction, training, metrics, results table. Used by steps 3, 4 and 5 |
+| [`_training.py`](_training.py) | All the training and evaluation logic: the 9 configurations, example construction, training, metrics, results table. Used by steps 3 to 6 |
 
 **Without the real data** (this repository alone), you can run step 4 (training only, evaluation is skipped) and step 5. The step-1 annotations are already provided.
 
@@ -113,6 +114,18 @@ Recomputes nothing: it reads the `results.json` files and writes `models/synthet
 
 Steps 3 and 4 already run it at the end. It can also be run at any time, even during a training run. Close the file in Excel before running it.
 
+### 6. `6_error_analysis_real_test.py`: error analysis on the real test set
+
+Predicts every item of the real test set with Daro's models and the 9 configurations, and keeps each prediction.
+
+- **NER:** each gold entity is classified as exact, partial (same label), wrong label or missed, with the same matching as the strict / relaxed metrics. Each missed entity is looked up, with the same label, in the silver annotations of the configuration.
+- **Assertion:** the negation cue of each sentence (*absence de*, *pas de*, *sans*…), recall per cue, and how often each cue occurs among the negated training examples.
+- **Relations:** gold vs predicted confusion matrix.
+- **Outputs:**
+  - `models/synthetic/error_analysis_summary.xlsx`: counts only, versioned;
+  - `models/synthetic/error_analysis/`: per-item predictions (CSV) and the full 13-sheet workbook. They contain **real text**: the folder is git-ignored and must stay at the clinic.
+- **Cache:** predictions are saved in `error_analysis/_predictions_cache.pkl`. Delete it after retraining a model.
+
 ## Reproducing everything from scratch (with the real data)
 
 ```bash
@@ -121,4 +134,5 @@ python scripts/2_reconstruct_real_ner_test.py
 python scripts/3_evaluate_daro_reference.py
 python scripts/4_train_and_evaluate.py --config all   # ≈ 5 h
 python scripts/5_build_results_table.py               # already done at the end of steps 3 and 4
+python scripts/6_error_analysis_real_test.py          # ≈ 10 min
 ```

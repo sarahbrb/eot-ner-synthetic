@@ -28,6 +28,7 @@ The approach:
 - [Automatic annotation of the synthetic reports](#automatic-annotation-of-the-synthetic-reports)
 - [Training and evaluation protocol](#training-and-evaluation-protocol)
 - [Detailed results](#detailed-results)
+- [Error analysis](#error-analysis)
 - [Reproducing](#reproducing)
 - [Repository structure](#repository-structure)
 - [Limitations](#limitations)
@@ -107,7 +108,7 @@ Each script is documented in [`scripts/README.md`](scripts/README.md): purpose, 
 | Toxicity events, filtered and raw versions (`all_toxicity_events.jsonl` format) | `…/synthetic_toxicity_events_{filtered,raw}.jsonl.gz` | |
 | One row per toxicity (summary / filtered / raw sheets) | `…/synthetic_toxicity_table.xlsx` and `.csv.gz` | |
 | Toxicities removed by the filters, per report | `…/synthetic_removed_toxicities.tsv` | |
-| Metrics on the real test set (metrics only, no text) | `models/synthetic/*/*/results.json`, `models/synthetic/results_real_test.xlsx` | |
+| Metrics on the real test set (metrics only, no text) | `models/synthetic/*/*/results.json`, `models/synthetic/results_real_test.xlsx`, `models/synthetic/error_analysis_summary.xlsx` | |
 | Daro's notebooks, **with all outputs removed** | `notebooks/` | |
 | Scripts of this work, numbered by step | `scripts/` (see [`scripts/README.md`](scripts/README.md)) | |
 
@@ -276,7 +277,61 @@ Support in the real test set: tox→grade 255, tox→loc 99, tox→desc 67, tox�
 
 `results_real_test.xlsx` also gives precision, recall and support for each relation.
 
-**To be checked:** the temporal expression score of *sparcling t0.3* is only 0.20 strict F1, vs 0.70 for t0.5 and about 0.80 elsewhere. This may come from a date format specific to these reports, or from the silver annotations of this configuration.
+**Temporal expressions of *sparcling t0.3*** (0.20 strict F1, vs about 0.80 elsewhere): a boundary problem, not a detection problem. See the [error analysis](#error-analysis).
+
+---
+
+## Error analysis
+
+`scripts/6_error_analysis_real_test.py` keeps every prediction on the real test set (not only the metrics), for Daro's models and the 9 configurations. It then checks whether each missed entity appears, with the same label, in the silver annotations the configuration was trained on. It also counts the negation cues in the negated training examples. The counts (no text) are in [`models/synthetic/error_analysis_summary.xlsx`](models/synthetic/error_analysis_summary.xlsx). The per-item outputs contain real text and stay at the clinic.
+
+**Overall, the gap with the real model comes from missed entities and missed relations.** Label confusions are rare: at most 10 per configuration, out of 897 entities.
+
+### Entities
+
+Share of gold entities **missed** (no overlapping prediction):
+
+| Type | Real (Daro) | fewshot 6parmi12 | 5shot t0.3 | sparcling t0.3 |
+|---|---|---|---|---|
+| TOX | 2% | 11% | 33% | 15% |
+| DESC | 26% | 53% | 78% | 71% |
+| LOC | 6% | 14% | 36% | 22% |
+| GRADE | 0.4% | 4% | 4% | 6% |
+| TE | 7% | 5% | 3% | 27% |
+
+- **Most missed entities never occur, with the same label, in the training annotations.** Depending on the configuration, this holds for 60–80% of missed toxicities and over 85% of missed descriptors. The models do not fail on known words; they meet vocabulary the synthetic texts do not cover.
+- **Descriptors:** the missed ones are mostly intensity and nuance qualifiers (*un peu*, *à peine*, *simple*, *début*, *non exsudative*), which LLM-generated reports rarely use.
+- **Grade:** almost perfect, except **grades written in words** (*OMS zéro*). They are missed by every configuration: the word is rare in the synthetic reports and never annotated as a grade.
+- **Location:** organ-system adjectives (*digestive*, *respiratoire*) and *ailleurs* are missed everywhere. Partial matches are also more frequent than for the real model (about 22% vs 15%), mostly on multi-word locations (*sillon sous-mammaire*, *quadrant supéro-interne*).
+- **Toxicity:** misses concentrate on general or functional symptoms (*symptomatologie fonctionnelle*, *lassitude*), psychological symptoms, and some terms absent from the synthetic texts (*odynophagie*, *radioépithélite*, *bouffées de chaleur*).
+- **Temporal expressions of sparcling t0.3:** in *En fin de traitement*, the model tags only *fin* (18 cases). The expressions are found, but with wrong boundaries, which explains the 0.20 strict F1. This probably comes from the silver annotations of this configuration (not checked yet).
+
+### Assertion
+
+Recall on negations written with *pas de* (28 cases in the test set), against the number of negated training examples using that cue:
+
+| | sparcling | fewshot 5parmi12_noms | fewshot 6parmi12 | 5shot t0.3 |
+|---|---|---|---|---|
+| Recall on *pas de* | 1.00 | 0.96 | 0.89 | 0.57 |
+| Training negations with *pas de* | ≈ 600 | 34 | 21 | 4 |
+
+The sparcling reports are the only ones that use *pas de* a lot, which explains their best assertion score. MedGemma mostly writes *absence de* or *disparition*. The false *negated* predictions are **scope errors**: a negation elsewhere in the sentence is applied to an affirmed toxicity (e.g. a pain "not requiring analgesics").
+
+### Relations
+
+Recall per relation type:
+
+| | Real (Daro) | Synthetic configurations |
+|---|---|---|
+| tox→grade | 1.00 | 0.91–0.96 |
+| tox→loc | 0.95 | 0.79–0.87 |
+| tox→desc | 0.93 | 0.42–0.69 |
+| tox→tox | 0.88 | 0 for 5 configurations, 0.64 at best |
+| grade→loc (6 cases) | 0.67 | 0–0.17 |
+
+The main error is predicting **NONE**, i.e. missing the relation, rather than confusing relation types. tox→desc inherits the low descriptor recall, and tox→tox / grade→loc are nearly absent from the training data.
+
+**Implications:** each configuration has its own vocabulary gaps, and their strengths complement each other (sparcling for assertion, fewshot for entities). This points to targeted generation (varied qualifiers, grades written in words, *pas de* negations, *pas de symptomatologie digestive*…) and to training on several configurations combined.
 
 ---
 
@@ -304,6 +359,7 @@ All scripts are run **from the repository root**. Each one is documented in [`sc
 | 3 | `python scripts/3_evaluate_daro_reference.py` | re-evaluate Daro's models (reference row) | yes |
 | 4 | `python scripts/4_train_and_evaluate.py --config <config\|all>` | train on one configuration, evaluate on the real test set | no for training, yes for evaluation |
 | 5 | `python scripts/5_build_results_table.py` | rebuild `results_real_test.xlsx` | no |
+| 6 | `python scripts/6_error_analysis_real_test.py` | error analysis on the real test set | yes |
 
 **Without the real data** (this repository alone), the step-1 annotations are already provided. You can train (step 4); the evaluation on the real test set is then skipped with a message:
 
@@ -324,7 +380,7 @@ models/assertion_tox/final_alibert_7gb_assertion_model/             # Daro's ass
 models/relation_5fold_model_comparison/final_model/camembert_bio/   # Daro's relation model
 ```
 
-then run steps 1 to 5 in order. Step 1 is only needed to re-annotate: it processes the families listed in the `FAMILIES` constant and resumes where it stopped. Options `--limit 20` (quick test) and `--tables-only` are available.
+then run steps 1 to 6 in order. Step 1 is only needed to re-annotate: it processes the families listed in the `FAMILIES` constant and resumes where it stopped. Options `--limit 20` (quick test) and `--tables-only` are available.
 
 > Steps 1 and 4 use the same annotation file. Do not run an annotation during a training run: the training could read a file that is being written.
 
@@ -343,6 +399,7 @@ then run steps 1 to 5 in order. Step 1 is only needed to re-annotate: it process
 │   ├── 3_evaluate_daro_reference.py        # step 3: re-evaluation of Daro's models
 │   ├── 4_train_and_evaluate.py             # step 4: training per configuration + real test
 │   ├── 5_build_results_table.py            # step 5: results summary table
+│   ├── 6_error_analysis_real_test.py       # step 6: error analysis on the real test set
 │   ├── _notebook5.py                       # shared: loads the code of notebook 5
 │   └── _training.py                        # shared: example construction, training, metrics
 ├── notebooks/                              # Daro's notebooks (outputs removed)
@@ -360,6 +417,7 @@ then run steps 1 to 5 in order. Step 1 is only needed to re-annotate: it process
 └── models/
     └── synthetic/
         ├── results_real_test.xlsx          # summary table + detail sheets
+        ├── error_analysis_summary.xlsx     # error analysis, counts only
         ├── reference_real/<task>/results.json      # Daro's models, re-evaluated
         └── <configuration>/<task>/results.json     # metrics, selected epoch, history
 ```
@@ -374,7 +432,7 @@ then run steps 1 to 5 in order. Step 1 is only needed to re-annotate: it process
 - **Small supports:** grade→location has only 6 test examples and tox→tox 25, so their scores are very unstable.
 - **The no-copy check** of real reports in the fewshot reports only covers real sentences containing a toxicity, not the whole real corpus.
 
-Possible next steps: rule-based correction of the annotations, training on real + synthetic data, training on several configurations combined, and error analysis (locations, descriptors, tox→tox).
+Possible next steps: rule-based correction of the annotations, training on real + synthetic data, training on several configurations combined, and targeted generation to fill the vocabulary gaps found by the [error analysis](#error-analysis).
 
 ---
 

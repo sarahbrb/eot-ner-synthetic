@@ -21,6 +21,7 @@ data-splitting-baseline/
 *test.bioes*.jsonl
 assertion_*.jsonl
 relation_*.jsonl
+models/synthetic/error_analysis/
 
 # ---------------------------------------------------------------------------
 # Model weights and training artefacts (too large for git)
