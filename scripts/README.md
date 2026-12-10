@@ -19,13 +19,18 @@ python scripts/<script>.py
 | 4 | [`4_train_and_evaluate.py`](4_train_and_evaluate.py) | Trains DrBERT / AliBERT / CamemBERT-bio on one synthetic configuration, then evaluates them on the real test set | no for training, yes for evaluation | yes | 20–60 min / configuration |
 | 5 | [`5_build_results_table.py`](5_build_results_table.py) | Collects all results into `results_real_test.xlsx` | no | no | a few seconds |
 | 6 | [`6_error_analysis_real_test.py`](6_error_analysis_real_test.py) | Error analysis on the real test set: error types, missed entities vs training vocabulary, negation cues, relation confusions | **yes** | yes | ≈ 10 min (seconds once cached) |
+| 7 | [`7_train_daro_protocol.py`](7_train_daro_protocol.py) | Trains one configuration with Daro's exact epoch selection (5-fold CV, median best epoch), then evaluates on the real test set | no for training, yes for evaluation | yes | ≈ 3 h / configuration |
+| 8 | [`8_te_repair_variant.py`](8_te_repair_variant.py) | Variant (not retained): silver annotation with a TE-only BIOES repair, then step 7 | **yes** (Daro's models) | yes | ≈ 3 h 15 / configuration |
+| 9 | [`9_seed_check_ner.py`](9_seed_check_ner.py) | Retrains the final NER model with 5 seeds (robustness check) | no for training, yes for evaluation | yes | ≈ 5 min / model |
+| 10 | [`10_diag_te_fragments.py`](10_diag_te_fragments.py) | TE diagnostic on `sparcling_cas_tol`: ablation of the reports with fragmented *en fin de traitement*, with a random control | no for training, yes for evaluation | yes | ≈ 30 min |
+| 11 | [`11_build_additional_tables.py`](11_build_additional_tables.py) | Collects the results of steps 7 to 10 into `models/results_additional_experiments.xlsx` | no | no | a few seconds |
 
 | Shared module | Content |
 |---|---|
 | [`_notebook5.py`](_notebook5.py) | Loads the code of Daro's notebook 5, `notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb` (named `5.inference_toxicity_event_extraction_portable.ipynb` in his folder at the clinic): models, tokenisation, filters, without copying them. Used by steps 1, 2 and 4 |
-| [`_training.py`](_training.py) | All the training and evaluation logic: the 9 configurations, example construction, training, metrics, results table. Used by steps 3 to 6 |
+| [`_training.py`](_training.py) | All the training and evaluation logic: the 11 configurations, example construction, training, metrics, results table. Used by steps 3 to 11 |
 
-**Without the real data** (this repository alone), you can run step 4 (training only, evaluation is skipped) and step 5. The step-1 annotations are already provided.
+**Without the real data** (this repository alone), you can run steps 4, 7, 9 and 10 (training only, evaluation is skipped) and steps 5 and 11. The step-1 annotations are already provided.
 
 ## How the steps fit together
 
@@ -84,7 +89,7 @@ Evaluates Daro's three models on the real test set with exactly the same code as
 
 ```bash
 python scripts/4_train_and_evaluate.py --config fewshot_6parmi12           # one configuration
-python scripts/4_train_and_evaluate.py --config all                        # all 9
+python scripts/4_train_and_evaluate.py --config all                        # all 11
 python scripts/4_train_and_evaluate.py --config all --tasks ner,assertion  # only some tasks
 ```
 
@@ -97,7 +102,7 @@ For each task:
   - `models/synthetic/<configuration>/<task>/model/`: the weights (about 1 GB, not versioned);
   - `results.json`: metrics, selected epoch, validation history, runtimes.
 - **Resuming:** a task that is already done (`results.json` present) is skipped.
-- **Configurations:** `medgemma_5shot_0.3`, `medgemma_5shot_0.5`, `fewshot_5parmi12`, `fewshot_5parmi12_noms`, `fewshot_5parmi12_noms_forme`, `fewshot_6parmi12`, `fewshot_7parmi12`, `sparcling_v3_t0.3`, `sparcling_v3_t0.5`.
+- **Configurations:** `medgemma_5shot_0.3`, `medgemma_5shot_0.5`, `fewshot_5parmi12`, `fewshot_5parmi12_noms`, `fewshot_5parmi12_noms_forme`, `fewshot_6parmi12`, `fewshot_7parmi12`, `sparcling_v3_t0.3`, `sparcling_v3_t0.5`, `sparcling_cas_tol`, `sparcling_cas_tol_v3`.
 
 > Do not run step 1 during a step-4 run: both use the same annotation file, and the training could read a file that is being written.
 
@@ -116,7 +121,7 @@ Steps 3 and 4 already run it at the end. It can also be run at any time, even du
 
 ### 6. `6_error_analysis_real_test.py`: error analysis on the real test set
 
-Predicts every item of the real test set with Daro's models and the 9 configurations, and keeps each prediction.
+Predicts every item of the real test set with Daro's models and the configurations trained with step 4, and keeps each prediction.
 
 - **NER:** each gold entity is classified as exact, partial (same label), wrong label or missed, with the same matching as the strict / relaxed metrics. Each missed entity is looked up, with the same label, in the silver annotations of the configuration.
 - **Assertion:** the negation cue of each sentence (*absence de*, *pas de*, *sans*…), recall per cue, and how often each cue occurs among the negated training examples.
@@ -126,13 +131,77 @@ Predicts every item of the real test set with Daro's models and the 9 configurat
   - `models/synthetic/error_analysis/`: per-item predictions (CSV) and the full 13-sheet workbook. They contain **real text**: the folder is git-ignored and must stay at the clinic.
 - **Cache:** predictions are saved in `error_analysis/_predictions_cache.pkl`. Delete it after retraining a model.
 
+### 7. `7_train_daro_protocol.py`: Daro's exact protocol
+
+```bash
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v3
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v3 --tasks ner
+```
+
+For each task:
+1. 5-fold cross-validation with early stopping (patience 3), seed 42 + fold id. NER folds: `MultilabelStratifiedKFold` over documents (notebook 2, needs `iterative-stratification`). Assertion and relation folds: `StratifiedGroupKFold` grouped by document (notebooks 3 and 4);
+2. final number of epochs = rounded median of the 5 best epochs;
+3. final model on 100% of the data, seed 42, then evaluation on the real test set.
+
+- **Input:** the unmodified silver annotations of step 1.
+- **Outputs:** `models/synthetic_cv5/<configuration>/<task>/results.json` (best epoch and validation history of each fold, final epochs, metrics) and `model/` (weights, not versioned).
+- **Resuming:** a task that is already done is skipped.
+
+### 8. `8_te_repair_variant.py`: TE-repair variant (not retained)
+
+On the synthetic title *Bilan de fin de traitement*, Daro's NER produces temporal-expression spans without a B- tag, which notebook 5 decodes as one-token fragments. This script rewrites such orphan TE runs into well-formed spans **before** decoding, for temporal expressions only, then runs step 7.
+
+```bash
+python scripts/8_te_repair_variant.py --selftest                       # toy cases
+python scripts/8_te_repair_variant.py --config sparcling_cas_tol_v3
+```
+
+- **Outputs:** `inference_analysis_results/synthetic_reports_te_repair/` (silver, not versioned) and `models/synthetic_cv5_te_repair/<configuration>/<task>/results.json`.
+- On `sparcling_cas_tol_v3` it brought no gain, so the published results use the unmodified silver.
+
+### 9. `9_seed_check_ner.py`: seed sensitivity
+
+Retrains the final NER model on 100% of the silver data with the number of epochs of step 7, for seeds 42 to 46. Seed 42 reproduces the step-7 model exactly.
+
+```bash
+python scripts/9_seed_check_ner.py                                          # cas_tol (10 epochs), cas_tol_v3 (9 epochs)
+python scripts/9_seed_check_ner.py --config sparcling_cas_tol_v3 --epochs 9
+```
+
+- **Outputs:** `models/synthetic_seed_check/<configuration>/seed<N>/results.json`.
+
+### 10. `10_diag_te_fragments.py`: TE diagnostic
+
+Tests whether the 14 `sparcling_cas_tol` reports where a body occurrence of *en fin de traitement* is annotated as fragments explain its low temporal-expression score. Two arms, 3 seeds each, 10 NER epochs:
+- **test:** without these 14 reports;
+- **control:** without 14 random reports that do not have the problem.
+
+- **Outputs:** `models/synthetic_diag_te/removed_docs.json` (synthetic report ids) and `models/synthetic_diag_te/<arm>/seed<N>/results.json`.
+
+### 11. `11_build_additional_tables.py`: table of the additional experiments
+
+Reads the `results.json` files of steps 3 and 7 to 10 and writes `models/results_additional_experiments.xlsx`:
+
+| Sheet | Content |
+|---|---|
+| `daro_protocol` | Daro's models vs step-7 (and step-8) models: F1 per entity, assertion, relation, macros, final and per-fold epochs |
+| `daro_protocol_rel` | precision, recall, F1 and support per relation |
+| `seed_check` | NER F1 per seed, mean and standard deviation |
+| `te_ablation` | NER F1 of the two diagnostic arms |
+
 ## Reproducing everything from scratch (with the real data)
 
 ```bash
-python scripts/1_annotate_synthetic_reports.py        # ≈ 3 h 30 for 12,600 reports
+python scripts/1_annotate_synthetic_reports.py        # ≈ 4 h 15 for 15,400 reports
 python scripts/2_reconstruct_real_ner_test.py
 python scripts/3_evaluate_daro_reference.py
 python scripts/4_train_and_evaluate.py --config all   # ≈ 5 h
 python scripts/5_build_results_table.py               # already done at the end of steps 3 and 4
 python scripts/6_error_analysis_real_test.py          # ≈ 10 min
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol      # ≈ 3 h
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v3   # ≈ 3 h
+python scripts/8_te_repair_variant.py --config sparcling_cas_tol_v3     # ≈ 3 h 15 (optional)
+python scripts/9_seed_check_ner.py                    # ≈ 50 min
+python scripts/10_diag_te_fragments.py                # ≈ 30 min
+python scripts/11_build_additional_tables.py
 ```

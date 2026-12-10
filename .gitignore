@@ -55,3 +55,11 @@ __pycache__/
 .vscode/
 .idea/
 ~$*.xlsx
+
+# ---------------------------------------------------------------------------
+# Additional experiments (steps 7-10): weights and fold runs, too large
+# ---------------------------------------------------------------------------
+models/synthetic_*/**/model/
+models/synthetic_*/**/_tmp/
+models/synthetic_*/_cv_runs/
+inference_analysis_results/synthetic_reports_te_repair/

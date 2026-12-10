@@ -12,9 +12,11 @@ The starting point is Daro SIM's pipeline (internship at GHM-IDH, 2026), trained
 
 The approach:
 
-1. **Automatically annotate** 12,600 synthetic reports with Daro's models trained on real data. These are "silver" annotations: produced by models, not reviewed by hand.
-2. **Retrain the three base models** on these synthetic annotations only, separately for each of the 9 generation configurations, starting from the non-fine-tuned DrBERT, AliBERT and CamemBERT-bio and following Daro's protocol.
+1. **Automatically annotate** 15,400 synthetic reports with Daro's models trained on real data. These are "silver" annotations: produced by models, not reviewed by hand.
+2. **Retrain the three base models** on these synthetic annotations only, separately for each of the 11 generation configurations, starting from the non-fine-tuned DrBERT, AliBERT and CamemBERT-bio and following Daro's protocol.
 3. **Evaluate** every model on **Daro's real test set** (150 manually annotated documents), the same one used for his models, so the results are directly comparable.
+
+The two most recent configurations (`sparcling_cas_tol` and its revision `sparcling_cas_tol_v3`) were also trained with **Daro's exact 5-fold protocol**, and checked for seed sensitivity. See [Daro's exact protocol and additional experiments](#daros-exact-protocol-and-additional-experiments).
 
 > **No real data is included in this repository**: no reports, no manual annotations, no real test set, no models trained on real data. The [Data](#data) section lists exactly what is and is not included.
 
@@ -29,6 +31,7 @@ The approach:
 - [Training and evaluation protocol](#training-and-evaluation-protocol)
 - [Detailed results](#detailed-results)
 - [Error analysis](#error-analysis)
+- [Daro's exact protocol and additional experiments](#daros-exact-protocol-and-additional-experiments)
 - [Reproducing](#reproducing)
 - [Repository structure](#repository-structure)
 - [Limitations](#limitations)
@@ -38,7 +41,23 @@ The approach:
 
 ## Main results
 
-All scores are measured on the **same real test set**. The first row is Daro's models, trained on real data. In each column, **bold** marks the best synthetic configuration.
+All scores are measured on the **same real test set**. The first row is Daro's models, trained on real data.
+
+### Daro's exact protocol (recommended configuration)
+
+`sparcling_cas_tol_v3` is the recommended configuration. It was trained with Daro's full protocol: 5-fold cross-validation to choose the number of epochs, final model on all the data (step 7).
+
+| Training data | Entities micro F1 (strict) | Entities macro F1 (strict) | Descriptor (strict) | Temporal expr. (strict) | Assertion macro F1 | Relations macro F1 (6 types) | Relations macro F1 (4 types) |
+|---|---|---|---|---|---|---|---|
+| ***Real (Daro)*** | ***0.912*** | ***0.851*** | ***0.734*** | ***0.848*** | ***1.000*** | ***0.860*** | ***0.957*** |
+| sparcling_cas_tol | 0.785 | 0.611 | 0.360 | 0.194 | 0.958 | **0.736** | **0.866** |
+| **sparcling_cas_tol_v3** | **0.861** | **0.768** | **0.484** | **0.815** | **1.000** | 0.703 | **0.866** |
+
+Over 5 seeds (NER only), `sparcling_cas_tol_v3` reaches **0.858 ± 0.007** entity micro F1, vs 0.809 ± 0.016 for `sparcling_cas_tol`. Its gains on descriptors and temporal expressions hold for every seed. Details and tables are in [Daro's exact protocol and additional experiments](#daros-exact-protocol-and-additional-experiments).
+
+### All configurations (single-split epoch selection, step 4)
+
+In each column, **bold** marks the best synthetic configuration. `sparcling_cas_tol_v3` was only trained with Daro's protocol (table above).
 
 | Training data | Entities micro F1 (strict) | Entities macro F1 (strict) | Assertion macro F1 | Relations macro F1 (6 types) | Relations macro F1 (4 types) |
 |---|---|---|---|---|---|
@@ -52,26 +71,29 @@ All scores are measured on the **same real test set**. The first row is Daro's m
 | fewshot 7parmi12 | 0.833 | 0.722 | 0.940 | 0.658 | **0.857** |
 | sparcling v3 t0.3 | 0.748 | 0.547 | **0.981** | 0.517 | 0.778 |
 | sparcling v3 t0.5 | 0.788 | 0.645 | **0.981** | 0.533 | 0.797 |
+| sparcling cas_tol | 0.785 | 0.611 | 0.958 | 0.545 | 0.817 |
 
 *Strict: the predicted entity must have exactly the same boundaries as the gold entity. Relations over 4 types: tox→grade, tox→location, tox→descriptor and tox→time, i.e. without tox→tox and grade→location, which almost never occur in the synthetic texts. Configuration names are kept as in the data: `5parmi12` means "5 examples out of 12", `noms` = varied names, `forme` = varied report layout.*
 
 **Key takeaways:**
 
-- **No synthetic configuration reaches the real model**, but the **fewshot** family gets close: about 0.85 entity micro F1, vs 0.91.
+- **No synthetic configuration reaches the real model.** The closest are **sparcling_cas_tol_v3** (0.861 entity micro F1, 1.000 assertion, Daro's protocol) and the **fewshot** family (about 0.85 entity micro F1), vs 0.91 for the real model.
+- **Revising the generation prompt for descriptors works:** from `sparcling_cas_tol` to `sparcling_cas_tol_v3`, descriptor F1 rises from 0.36 to 0.48 (0.385 → 0.495 averaged over 5 seeds), with no change to the annotation pipeline.
+- **Single-split epoch selection under-trained some relation models.** With Daro's 5-fold protocol, the relations of `sparcling_cas_tol` go from 0.545 to 0.736 (tox→tox: 0 → 0.727). Entities and assertion are unchanged (same number of epochs).
 - **fewshot_6parmi12** has the best entities and relations. **fewshot_5parmi12_noms** is the most balanced across the three tasks.
 - **Grade (F1 ≈ 0.95) and toxicity (≈ 0.89) are learned well.** The gap with the real model comes mostly from **location** (0.30–0.62 vs 0.74) and **descriptors** (0.25–0.50 vs 0.73). For both, the main problem is **low recall**.
-- **tox→tox and grade→location relations are almost never learned**, because these patterns are nearly absent from the synthetic texts. For example, two different grades in the same sentence occur in 0.1–0.3% of synthetic sentences, vs 9.6% of real ones. This accounts for most of the gap on the relation macro F1.
+- **grade→location relations are almost never learned** (and tox→tox with single-split selection), because these patterns are nearly absent from the synthetic texts, even when the prompt explicitly asks for them. For example, two different grades in the same sentence occur in 0.1–0.3% of synthetic sentences, vs 9.6% of real ones. This accounts for most of the gap on the relation macro F1.
 - **Assertion depends on how negations are written** in the synthetic texts. Depending on the configuration, recall on negated toxicities ranges from 0.59 to 0.98.
 - **Temperature 0.5 gives better results than 0.3**, for both 5shot and sparcling.
 
-All the details (precision, recall, F1 and support per entity, class and relation) are in [`models/synthetic/results_real_test.xlsx`](models/synthetic/results_real_test.xlsx). The [Detailed results](#detailed-results) section summarises them.
+All the details (precision, recall, F1 and support per entity, class and relation) are in [`models/synthetic/results_real_test.xlsx`](models/synthetic/results_real_test.xlsx) (step 4) and [`models/results_additional_experiments.xlsx`](models/results_additional_experiments.xlsx) (Daro's protocol, seeds, diagnostics). The [Detailed results](#detailed-results) section summarises them.
 
 ---
 
 ## Pipeline
 
 ```
-Synthetic reports (9 configurations x 1,400 reports)
+Synthetic reports (11 configurations x 1,400 reports)
    synthetic_reports/<family>/<configuration>/{metabric,seer}.jsonl
         |
         |  [1] scripts/1_annotate_synthetic_reports.py
@@ -93,6 +115,20 @@ Synthetic reports (9 configurations x 1,400 reports)
 models/synthetic/results_real_test.xlsx
 ```
 
+Additional experiments, on the same silver annotations:
+
+```
+[7]  scripts/7_train_daro_protocol.py --config <configuration>   Daro's 5-fold epoch selection
+                                                                 -> models/synthetic_cv5/
+[8]  scripts/8_te_repair_variant.py --config <configuration>     variant: TE-only BIOES repair + [7]
+                                                                 -> models/synthetic_cv5_te_repair/
+[9]  scripts/9_seed_check_ner.py                                 final NER model, 5 seeds
+                                                                 -> models/synthetic_seed_check/
+[10] scripts/10_diag_te_fragments.py                             TE diagnostic (ablation + control)
+                                                                 -> models/synthetic_diag_te/
+[11] scripts/11_build_additional_tables.py                       -> models/results_additional_experiments.xlsx
+```
+
 Each script is documented in [`scripts/README.md`](scripts/README.md): purpose, inputs, outputs, required data, runtime.
 
 ---
@@ -103,12 +139,13 @@ Each script is documented in [`scripts/README.md`](scripts/README.md): purpose, 
 
 | Content | Location | Size |
 |---|---|---|
-| Synthetic reports of the 9 configurations (12,600 reports, in French) | `synthetic_reports/` | ≈ 55 MB |
-| Silver annotations in graph format (training data) | `inference_analysis_results/synthetic_reports/synthetic_annotations_graph.jsonl.gz` | 45 MB unpacked |
+| Synthetic reports of the 11 configurations (15,400 reports, in French) | `synthetic_reports/` | ≈ 77 MB |
+| Silver annotations in graph format (training data) | `inference_analysis_results/synthetic_reports/synthetic_annotations_graph.jsonl.gz` | 55 MB unpacked |
 | Toxicity events, filtered and raw versions (`all_toxicity_events.jsonl` format) | `…/synthetic_toxicity_events_{filtered,raw}.jsonl.gz` | |
 | One row per toxicity (summary / filtered / raw sheets) | `…/synthetic_toxicity_table.xlsx` and `.csv.gz` | |
 | Toxicities removed by the filters, per report | `…/synthetic_removed_toxicities.tsv` | |
 | Metrics on the real test set (metrics only, no text) | `models/synthetic/*/*/results.json`, `models/synthetic/results_real_test.xlsx`, `models/synthetic/error_analysis_summary.xlsx` | |
+| Metrics of the additional experiments (metrics only, no text) | `models/synthetic_cv5/`, `models/synthetic_cv5_te_repair/`, `models/synthetic_seed_check/`, `models/synthetic_diag_te/` (`results.json`), `models/results_additional_experiments.xlsx` | |
 | Daro's notebooks, **with all outputs removed** | `notebooks/` | |
 | Scripts of this work, numbered by step | `scripts/` (see [`scripts/README.md`](scripts/README.md)) | |
 
@@ -125,7 +162,8 @@ python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('inference_analysis_
 | Real reports, manual annotations, BIOES splits | patient data |
 | Real test sets (`assertion_test.jsonl`, `relation_test_holdout.jsonl`, reconstructed NER test) | patient data |
 | Daro's fine-tuned models (`models/entity_ner/`, `models/assertion_tox/`, `models/relation_5fold_model_comparison/`) | trained on real data, and large |
-| Weights of the models trained on synthetic data (`models/synthetic/*/*/model/`) | ≈ 1 GB per model, 27 models |
+| Weights of the models trained on synthetic data (`models/synthetic/*/*/model/`, `models/synthetic_*/**/model/`) | ≈ 1 GB per model |
+| Silver annotations of the TE-repair variant (`inference_analysis_results/synthetic_reports_te_repair/`) | variant not retained, regenerable with step 8 |
 | Inference outputs on the real reports (`all_toxicity_events.jsonl`, INCEpTION export, EDA) | patient data |
 
 The `.gitignore` blocks all these paths so they cannot be added by mistake.
@@ -141,7 +179,7 @@ The `.gitignore` blocks all these paths so they cannot be added by mistake.
 
 The content of notebook 5 is identical to Daro's (only the outputs were removed), so results can be compared directly with what he obtained on the clinic's reports.
 
-### The 9 synthetic configurations
+### The 11 synthetic configurations
 
 Each configuration holds 1,400 reports: 700 generated from patient profiles of the public **METABRIC** dataset and 700 from **SEER**. Names, dates and institutions are fictitious. The data card [`synthetic_reports/README.md`](synthetic_reports/README.md) describes the data in detail.
 
@@ -151,6 +189,8 @@ Each configuration holds 1,400 reports: 700 generated from patient profiles of t
 | `04_fewshot` | `5parmi12`, `6parmi12`, `7parmi12` | MedGemma-27B, 5, 6 or 7 examples drawn from 12 anonymised real reports |
 | `04_fewshot` | `5parmi12_noms`, `5parmi12_noms_forme` | same with 5 examples, varying the names (and the report layout for `_forme`) |
 | `05_sparcling_integre_v3` | `integre_v3_t0.3`, `integre_v3_t0.5` | integrated SPARCLING corpus v3 (pool of INCa sections), temperature 0.3 or 0.5 |
+| `sparcling_cas_tol` | (no sub-folder) | SPARCLING generation (MedGemma-27B, temperature 0.5) with planned **tolerance cases** per report (`cas_tolerance` field): location + descriptor, grades per site, associated toxicities |
+| `sparcling_cas_tol_v3` | (no sub-folder) | revision of `sparcling_cas_tol` targeting **descriptors**: a dedicated descriptor line with a form drawn among adverb + adjective, negation, intensity or evolution, and simple adjective; descriptors outside the location + descriptor case; final instruction against generic "no other significant toxicity" sentences |
 
 The fewshot reports are generated from anonymised real examples. Before release, we checked that **none of the ~290,000 synthetic sentences is a verbatim copy of any of the 950 real sentences available** (sentences of at least 40 characters containing a toxicity, from the training, validation and test files). This check only covers real sentences that contain a toxicity, not the whole real corpus.
 
@@ -182,8 +222,10 @@ Only the input (the JSONL `cr_text` field instead of PDF or DOCX) and the output
 | fewshot 7parmi12 | 100% | 5,791 | 10,015 | 17,371 | 7,892 |
 | sparcling v3 t0.3 | 90% | 4,895 | 7,791 | 13,874 | 6,023 |
 | sparcling v3 t0.5 | 90% | 4,928 | 7,860 | 13,738 | 5,993 |
+| sparcling cas_tol | 90% | 6,209 | 9,213 | 16,752 | 6,898 |
+| sparcling cas_tol_v3 | 90% | 6,304 | 8,984 | 17,137 | 7,671 |
 
-Over all configurations: 12,600 reports, no failures, 50,756 toxicities in the filtered version and 82,015 in the raw one. When the focus section is not found, only toxicities from the `valid_tox` list are kept. On a sample of such reports, about 86% of the toxicities are still detected.
+Over all configurations: 15,400 reports, no failures, 63,269 toxicities in the filtered version and 100,212 in the raw one. When the focus section is not found, only toxicities from the `valid_tox` list are kept. On a sample of such reports, about 86% of the toxicities are still detected.
 
 The graph file follows the format of Daro's annotations (`doc_id`, `text`, `entities`, `relations`, `meta`), plus the model confidences.
 
@@ -200,13 +242,15 @@ The protocol follows Daro's notebooks so the scores are comparable:
 | Hyper-parameters | lr 2e-5, batch 8, weight decay 0.01, class-weighted loss (assertion and relations), early stopping with patience 3 |
 | Maximum epochs | NER 30, assertion 20, relations 20 |
 | Selection metric | `macro_entity_f1` (NER), `macro_f1` (assertion), `positive_macro_f1` (relations) |
-| Choice of the number of epochs | **different**: a single 90/10 split grouped by synthetic patient, instead of 5 cross-validation folds with the median best epoch |
+| Choice of the number of epochs | step 4: **different**, a single 90/10 split grouped by synthetic patient, instead of 5 cross-validation folds with the median best epoch. Step 7: **same as Daro** (5 folds, median best epoch), used for `sparcling_cas_tol` and `sparcling_cas_tol_v3` |
 | Final model | retrained on 100% of the configuration for the selected number of epochs |
 | Test | **Daro's real test set** (150 documents), with his metric code: seqeval, strict / relaxed matching (notebook 2), assertion metrics (notebook 3) and relation metrics (notebook 4) |
 
 **NER test set:** Daro's `test.bioes.jsonl` file was not available. `scripts/2_reconstruct_real_ner_test.py` **rebuilds** it from the assertion and relation test files, which were built from the same 150 documents. The result has 257 sentences and 897 of the 898 entities (one temporal expression is missing). Sanity check: Daro's NER model reaches **0.918** seqeval F1 on the reconstructed set, vs **0.9235** in his results. The "Real (Daro)" row of the tables is re-evaluated the same way (`scripts/3_evaluate_daro_reference.py`).
 
-Runtime on an RTX 4000 Ada (20 GB): about 20 to 60 min per configuration for the three tasks, i.e. about 5 h for all 9 configurations.
+Runtime on an RTX 4000 Ada (20 GB): about 20 to 60 min per configuration for the three tasks with step 4, i.e. about 5 h for the first 9 configurations; about 3 h per configuration with step 7.
+
+Step 4 (single split):
 
 | Configuration | NER: examples / selected epoch | Assertion: examples / selected epoch | Relations: examples / selected epoch |
 |---|---|---|---|
@@ -219,6 +263,15 @@ Runtime on an RTX 4000 Ada (20 GB): about 20 to 60 min per configuration for the
 | fewshot 7parmi12 | 5,519 / 13 | 5,791 / 1 | 14,965 / 3 |
 | sparcling v3 t0.3 | 4,555 / 10 | 4,895 / 6 | 13,111 / 2 |
 | sparcling v3 t0.5 | 4,566 / 11 | 4,928 / 2 | 12,935 / 2 |
+| sparcling cas_tol | 5,362 / 10 | 6,209 / 4 | 19,414 / 2 |
+
+Step 7 (Daro's protocol): best epoch of each fold → final number of epochs.
+
+| Configuration | NER | Assertion | Relations |
+|---|---|---|---|
+| ***Real (Daro)*** | *[5, 3, 11, 9, 9] → 9* | *[6, 4, 9, 3, 4] → 4* | *→ 11* |
+| sparcling cas_tol | [8, 3, 11, 18, 10] → 10 | [4, 2, 4, 10, 7] → 4 | [11, 12, 6, 8, 12] → 11 |
+| sparcling cas_tol_v3 | [12, 8, 15, 9, 5] → 9 | [4, 3, 4, 2, 8] → 4 | [17, 11, 3, 3, 7] → 7 |
 
 ---
 
@@ -234,12 +287,13 @@ Support in the real test set: TOX 422, GRADE 248, LOC 109, DESC 58, TE 61.
 | 5shot t0.3 | 0.759 / 0.776 | 0.947 / 0.963 | 0.303 / 0.664 | 0.247 / 0.272 | **0.857** / 0.872 |
 | 5shot t0.5 | 0.811 / 0.835 | 0.954 / 0.962 | 0.592 / 0.798 | 0.447 / 0.485 | 0.780 / 0.823 |
 | fewshot 5parmi12 | 0.889 / 0.912 | 0.958 / 0.962 | 0.563 / 0.771 | 0.427 / 0.485 | 0.821 / 0.851 |
-| fewshot 5parmi12_noms | 0.888 / 0.911 | **0.966 / 0.974** | 0.612 / **0.810** | **0.505 / 0.525** | 0.812 / 0.857 |
+| fewshot 5parmi12_noms | 0.888 / 0.911 | **0.966 / 0.974** | 0.612 / 0.810 | **0.505 / 0.525** | 0.812 / 0.857 |
 | fewshot 5parmi12_noms_forme | 0.891 / 0.918 | 0.957 / 0.965 | 0.558 / 0.779 | 0.500 / 0.521 | 0.809 / 0.853 |
-| fewshot 6parmi12 | **0.900 / 0.923** | 0.952 / 0.960 | **0.618** / 0.807 | 0.462 / 0.484 | 0.831 / **0.877** |
+| fewshot 6parmi12 | 0.900 / 0.923 | 0.952 / 0.960 | 0.618 / 0.807 | 0.462 / 0.484 | 0.831 / **0.877** |
 | fewshot 7parmi12 | 0.891 / 0.916 | 0.960 / 0.964 | 0.589 / 0.805 | 0.440 / 0.462 | 0.731 / 0.800 |
 | sparcling t0.3 | 0.877 / 0.903 | 0.948 / 0.961 | 0.398 / 0.760 | 0.312 / 0.390 | 0.199 / 0.547 |
 | sparcling t0.5 | 0.875 / 0.900 | 0.950 / 0.963 | 0.367 / 0.725 | 0.333 / 0.359 | 0.702 / 0.754 |
+| sparcling cas_tol | **0.902 / 0.926** | 0.963 / 0.971 | **0.635 / 0.815** | 0.360 / 0.427 | 0.194 / 0.570 |
 
 ### Assertion
 
@@ -257,6 +311,7 @@ Support in the real test set: 44 negated toxicities, 378 affirmed.
 | fewshot 7parmi12 | 0.949 | 0.841 | 0.892 | 0.988 | 0.940 |
 | sparcling t0.3 | **0.956** | **0.977** | **0.966** | **0.996** | **0.981** |
 | sparcling t0.5 | **0.956** | **0.977** | **0.966** | **0.996** | **0.981** |
+| sparcling cas_tol | 0.878 | **0.977** | 0.925 | 0.991 | 0.958 |
 
 ### Relations: F1 per type
 
@@ -274,16 +329,17 @@ Support in the real test set: tox→grade 255, tox→loc 99, tox→desc 67, tox�
 | fewshot 7parmi12 | 0.96 | **0.86** | 0.66 | 0.94 | 0.53 | 0.00 | 0.66 | **0.86** |
 | sparcling t0.3 | 0.94 | 0.80 | 0.55 | 0.81 | 0.00 | 0.00 | 0.52 | 0.78 |
 | sparcling t0.5 | 0.95 | 0.78 | 0.53 | 0.94 | 0.00 | 0.00 | 0.53 | 0.80 |
+| sparcling cas_tol | 0.93 | 0.82 | 0.63 | 0.89 | 0.00 | 0.00 | 0.54 | 0.82 |
 
-`results_real_test.xlsx` also gives precision, recall and support for each relation.
+`results_real_test.xlsx` also gives precision, recall and support for each relation. With Daro's 5-fold protocol, the relation scores change markedly (e.g. tox→tox 0.00 → 0.73 for sparcling cas_tol): see [Daro's exact protocol and additional experiments](#daros-exact-protocol-and-additional-experiments).
 
-**Temporal expressions of *sparcling t0.3*** (0.20 strict F1, vs about 0.80 elsewhere): a boundary problem, not a detection problem. See the [error analysis](#error-analysis).
+**Temporal expressions of *sparcling t0.3* and *cas_tol*** (about 0.20 strict F1, vs about 0.80 elsewhere): a boundary problem, not a detection problem. See the [error analysis](#error-analysis).
 
 ---
 
 ## Error analysis
 
-`scripts/6_error_analysis_real_test.py` keeps every prediction on the real test set (not only the metrics), for Daro's models and the 9 configurations. It then checks whether each missed entity appears, with the same label, in the silver annotations the configuration was trained on. It also counts the negation cues in the negated training examples. The counts (no text) are in [`models/synthetic/error_analysis_summary.xlsx`](models/synthetic/error_analysis_summary.xlsx). The per-item outputs contain real text and stay at the clinic.
+`scripts/6_error_analysis_real_test.py` keeps every prediction on the real test set (not only the metrics), for Daro's models and the 10 configurations trained with step 4. It then checks whether each missed entity appears, with the same label, in the silver annotations the configuration was trained on. It also counts the negation cues in the negated training examples. The counts (no text) are in [`models/synthetic/error_analysis_summary.xlsx`](models/synthetic/error_analysis_summary.xlsx). The per-item outputs contain real text and stay at the clinic.
 
 **Overall, the gap with the real model comes from missed entities and missed relations.** Label confusions are rare: at most 10 per configuration, out of 897 entities.
 
@@ -303,6 +359,7 @@ Share of gold entities **missed** (no overlapping prediction), per entity type:
 | fewshot 7parmi12 | 11.1% | 58.6% | 11.0% | 3.6% | 3.3% |
 | sparcling t0.3 | 15.4% | 70.7% | 22.0% | 6.0% | 26.7% |
 | sparcling t0.5 | 15.4% | 74.1% | 19.3% | 6.5% | 28.3% |
+| sparcling cas_tol | 9.5% | 63.8% | 12.8% | 4.8% | 11.7% |
 
 Partial matches, wrong labels and spurious entities per configuration are in the summary workbook (`ner_error_types`, `ner_boundary_errors`, `ner_label_confusion`, `ner_spurious`).
 
@@ -311,7 +368,7 @@ Partial matches, wrong labels and spurious entities per configuration are in the
 - **Grade:** almost perfect, except **grades written in words** (*OMS zéro*). They are missed by every configuration: the word is rare in the synthetic reports and never annotated as a grade.
 - **Location:** organ-system adjectives (*digestive*, *respiratoire*) and *ailleurs* are missed everywhere. Partial matches are also more frequent than for the real model (about 22% vs 15%), mostly on multi-word locations (*sillon sous-mammaire*, *quadrant supéro-interne*).
 - **Toxicity:** misses concentrate on general or functional symptoms (*symptomatologie fonctionnelle*, *lassitude*), psychological symptoms, and some terms absent from the synthetic texts (*odynophagie*, *radioépithélite*, *bouffées de chaleur*).
-- **Temporal expressions of sparcling:** both temperatures miss about 27% of them. On top of that, in t0.3, 47% are found with wrong boundaries: in *En fin de traitement*, the model tags only *fin* (18 cases). Only 27% are exact, hence the 0.20 strict F1. This probably comes from the silver annotations of this configuration (not checked yet).
+- **Temporal expressions of sparcling:** both v3 temperatures miss about 27% of them. On top of that, in t0.3, 47% are found with wrong boundaries: in *En fin de traitement*, the model tags only *fin* (18 cases). Only 27% are exact, hence the 0.20 strict F1. *cas_tol* shows the same pattern: 58% of the temporal expressions are found with wrong boundaries and only 30% are exact. For *cas_tol*, this was traced to the silver annotations: on the section title *Bilan de fin de traitement*, Daro's NER produces spans without a B- tag, which notebook 5 decodes as one-token fragments (*de*, *traitement*, *fin*). See [Temporal expressions](#temporal-expressions-a-silver-artefact-that-makes-the-score-unstable).
 
 ### Assertion
 
@@ -329,6 +386,7 @@ Recall on negations written with *pas de* (28 cases in the test set), against th
 | fewshot 7parmi12 | 0.82 | 16 |
 | sparcling t0.3 | 1.00 | 587 |
 | sparcling t0.5 | 1.00 | 619 |
+| sparcling cas_tol | 1.00 | 513 |
 
 The sparcling reports use *pas de* far more than the others (about 600 training negations), which explains their best assertion score. MedGemma 5shot mostly writes *absence de* or *disparition* and has the lowest recall. Among the fewshot configurations the link is weaker: 5parmi12 has 32 examples but only 0.57 recall, so the number of examples is not the only factor. Recall per cue (*absence de*, *sans*, *aucun*…) is in the `assertion_negation_cues` sheet. The false *negated* predictions are **scope errors**: a negation elsewhere in the sentence is applied to an affirmed toxicity (e.g. a pain "not requiring analgesics").
 
@@ -338,15 +396,122 @@ Recall per relation type:
 
 | | Real (Daro) | Synthetic configurations |
 |---|---|---|
-| tox→grade | 1.00 | 0.91–0.96 |
+| tox→grade | 1.00 | 0.90–0.96 |
 | tox→loc | 0.95 | 0.79–0.87 |
 | tox→desc | 0.93 | 0.42–0.69 |
-| tox→tox | 0.88 | 0 for 5 configurations, 0.64 at best |
+| tox→tox | 0.88 | 0 for 6 configurations, 0.64 at best |
 | grade→loc (6 cases) | 0.67 | 0–0.17 |
+
+*Step-4 models. With Daro's protocol, tox→tox recall reaches 0.64 (cas_tol) and 0.68 (cas_tol_v3).*
 
 The main error is predicting **NONE**, i.e. missing the relation, rather than confusing relation types. tox→desc inherits the low descriptor recall, and tox→tox / grade→loc are nearly absent from the training data.
 
 **Implications:** each configuration has its own vocabulary gaps, and their strengths complement each other (sparcling for assertion, fewshot for entities). This points to targeted generation (varied qualifiers, grades written in words, *pas de* negations, *pas de symptomatologie digestive*…) and to training on several configurations combined.
+
+---
+
+## Daro's exact protocol and additional experiments
+
+For the two most recent configurations, the full pipeline is **Daro's, without any change**: notebook-5 silver annotations as they are (step 1) and Daro's epoch selection (step 7: 5-fold cross-validation, median best epoch, final model on all the data). The results are therefore directly comparable with Daro's "Model A". All tables in this section come from [`models/results_additional_experiments.xlsx`](models/results_additional_experiments.xlsx).
+
+### Results with Daro's protocol (step 7)
+
+| Real test set (support) | Real (Daro) | sparcling cas_tol | **sparcling cas_tol_v3** |
+|---|---|---|---|
+| Toxicity (422), strict / relaxed | 0.953 / 0.974 | 0.902 / 0.926 | **0.912 / 0.934** |
+| Grade (248) | 0.980 / 0.988 | **0.963 / 0.971** | 0.955 / 0.967 |
+| Location (109) | 0.738 / 0.876 | 0.635 / 0.815 | **0.675 / 0.837** |
+| Descriptor (58) | 0.734 / 0.752 | 0.360 / 0.427 | **0.484 / 0.568** |
+| Temporal expression (60) | 0.848 / 0.896 | 0.194 / 0.570 | **0.815 / 0.831** |
+| **Entities, micro** | 0.912 / 0.946 | 0.785 / 0.863 | **0.861 / 0.903** |
+| Entities, macro | 0.851 / 0.897 | 0.611 / 0.742 | **0.768 / 0.828** |
+| **Assertion, macro** | 1.000 | 0.958 | **1.000** |
+| tox→grade (255) | 1.000 | 0.968 | **0.970** |
+| tox→location (99) | 0.931 | 0.832 | **0.862** |
+| tox→descriptor (67) | 0.925 | **0.741** | 0.703 |
+| tox→time (109) | 0.972 | 0.923 | **0.928** |
+| tox→tox (25) | 0.800 | 0.727 | **0.756** |
+| grade→location (6) | 0.533 | **0.222** | 0.000 |
+| **Relations, macro (6 types)** | 0.860 | **0.736** | 0.703 |
+| **Relations, macro (4 types)** | 0.957 | **0.866** | **0.866** |
+
+Precision and recall per relation are in the `daro_protocol_rel` sheet.
+
+- **Step-4 entity and assertion results are confirmed.** For `sparcling_cas_tol`, Daro's protocol selects the same numbers of epochs as step 4 (NER 10, assertion 4), hence exactly the same models and scores.
+- **Step-4 relations were under-trained.** The single split stopped the relation model of `sparcling_cas_tol` after 2 epochs; Daro's protocol selects 11, as for his own model. Macro F1 goes from 0.545 to 0.736, and tox→tox from 0 to 0.727 (Daro: 0.800). A control run with 7 fixed epochs already gave 0.591 on tox→tox: the zero was due to training length, not to the data.
+- **`sparcling_cas_tol_v3` improves entities** (micro 0.785 → 0.861), mainly descriptors (0.360 → 0.484) and temporal expressions (0.194 → 0.815), and reaches 1.000 on assertion. The four main relations are unchanged (macro 0.866). grade→location drops to 0: see [below](#gradelocation).
+
+### What changed in the silver annotations between cas_tol and cas_tol_v3
+
+Same pipeline, new generation with a revised descriptor prompt.
+
+| Silver annotations | cas_tol | cas_tol_v3 |
+|---|---|---|
+| Entities / relations | 16,752 / 6,898 | 17,137 / 7,671 |
+| Descriptors | 2,461 | 2,866 |
+| Distinct descriptor forms | 116 | 135 |
+| Share of the 10 most frequent descriptor forms | 78.2% | 74.9% |
+| Test descriptors whose form occurs in the silver | 16 / 58 | 18 / 58 |
+| Temporal expressions | 1,097 | 1,065 |
+| tox→tox / grade→location relations | 60 / 18 | 180 / 5 |
+
+The descriptors are more numerous and more varied, but they still cover few of the real test descriptors (*un peu*, *à peine*, *non exsudative*…). The gain comes from better generalisation rather than from new vocabulary.
+
+### Seed sensitivity (step 9)
+
+The final NER model was retrained with 5 seeds (42 to 46), with the same data and number of epochs. Seed 42 reproduces the step-7 model exactly.
+
+| Strict F1, mean ± std (min–max) | sparcling cas_tol | sparcling cas_tol_v3 |
+|---|---|---|
+| Entities, micro | 0.809 ± 0.016 | **0.858 ± 0.007** |
+| Entities, macro | 0.643 ± 0.027 | **0.765 ± 0.012** |
+| Toxicity | 0.905 ± 0.005 | 0.909 ± 0.003 |
+| Grade | 0.964 ± 0.002 | 0.955 ± 0.003 |
+| Location | 0.653 ± 0.014 | 0.657 ± 0.029 |
+| Descriptor | 0.385 ± 0.029 (0.36–0.42) | **0.495 ± 0.036** (0.44–0.53) |
+| Temporal expression | 0.310 ± 0.122 (0.19–0.51) | **0.809 ± 0.023** (0.78–0.84) |
+
+- The gains of `cas_tol_v3` on descriptors and temporal expressions are **not seed effects**: the ranges do not overlap.
+- Seed 42 was the worst of the five for `cas_tol` on temporal expressions: its published 0.194 underestimates the average (0.310).
+- Toxicity, grade and location are stable across seeds and versions.
+
+### Temporal expressions: a silver artefact that makes the score unstable
+
+**The artefact.** Many synthetic reports have a section title *Bilan de fin de traitement*, which never occurs in Daro's annotated real reports. On this title, Daro's NER often outputs spans without a B- tag (e.g. *fin*/I-TE *de*/I-TE *traitement*/E-TE). Notebook 5 decodes each orphan tag as a separate one-token entity. In the `cas_tol` silver, *traitement* alone is a temporal expression 436 times and *de* 326 times, vs 72 complete *en fin de traitement*.
+
+**The artefact is identical in both versions:**
+
+| *fin de traitement* in the silver | cas_tol | cas_tol_v3 |
+|---|---|---|
+| In the title *Bilan de fin de traitement :* | 407 | 414 |
+| → annotated as fragments / not annotated / complete | 85% / 15% / 0% | 87% / 13% / 0% |
+| *en fin de traitement* in the body: complete | 72 | 83 |
+| *en fin de traitement* in the body: fragments | 14 | 7 |
+
+**Why it matters on the real test set:** 41 of the 60 test temporal expressions are *en fin de traitement*, 27 of them at the start of a sentence followed by a colon, a title-like context. The model must choose between "title → fragments" and "expression → one entity". The `cas_tol` model mostly outputs fragments (*de* 36, *traitement* 35, *fin* 32 predictions). The `cas_tol_v3` model outputs the complete expression (57 predictions).
+
+**Diagnostic (step 10).** Removing the 14 `cas_tol` reports where the body expression is fragmented does not restore the score:
+
+| Strict F1, temporal expressions | Seed 42 | Seed 43 | Seed 44 | Mean |
+|---|---|---|---|---|
+| cas_tol, all reports | 0.194 | 0.229 | 0.507 | 0.310 |
+| cas_tol without the 14 reports (test) | 0.288 | 0.280 | 0.561 | 0.376 ± 0.160 |
+| cas_tol without 14 random reports (control) | 0.308 | 0.175 | 0.253 | 0.245 ± 0.066 |
+| cas_tol_v3 | 0.815 | 0.797 | 0.819 | 0.809 |
+
+**Conclusion.** With an identical pipeline and protocol, the gap between the two generations is robust to the seed, so it comes from the training data. It comes neither from the title (annotated the same way in both versions) nor from the few body fragments (ablation with control). The silver artefact makes the recognition of temporal expressions fragile. Which side the model settles on depends on the overall distribution of the generated texts, with no single isolable cause.
+
+### TE-repair variant (step 8, not retained)
+
+Step 8 tests a correction of the artefact. Before notebook-5 decoding, any orphan run of TE tags is rewritten into a well-formed span. Only temporal expressions are affected; all other labels, models, thresholds and filters are unchanged.
+
+On `sparcling_cas_tol_v3` it brings **no gain**: temporal expressions 0.812 vs 0.815, entities micro 0.856 vs 0.861, relations macro 0.701 vs 0.703 (`daro_protocol` sheet). The published results therefore use the unmodified silver, which keeps the pipeline strictly identical to Daro's.
+
+### grade→location
+
+The `cas_tol_v3` relation model **never predicts** grade→location: the 6 test relations are all classified NONE. This relation occurs only **5 times** in its training data (0.02% of the relation examples), vs 18 for `cas_tol`. With 6 test relations, a single correct prediction changes the F1 by about 0.2 (0.222 for `cas_tol` = 1 correct prediction).
+
+The cause is the generation. grade→location requires sentences giving several grades at several sites. Such sentences are frequent in real reports: 26.3% of the real sentences with a grade contain at least two, vs 3.2% in `cas_tol`. The generator rarely writes them, even when asked: of the 166 `cas_tol` reports planned with "grades per site", only 24 contain a sentence with at least two grades, and 9 have a grade→location relation in the silver. This is also the hardest relation for Daro's model (0.533). The **macro F1 over 4 relation types** is therefore the most reliable summary of relation extraction.
 
 ---
 
@@ -375,12 +540,18 @@ All scripts are run **from the repository root**. Each one is documented in [`sc
 | 4 | `python scripts/4_train_and_evaluate.py --config <config\|all>` | train on one configuration, evaluate on the real test set | no for training, yes for evaluation |
 | 5 | `python scripts/5_build_results_table.py` | rebuild `results_real_test.xlsx` | no |
 | 6 | `python scripts/6_error_analysis_real_test.py` | error analysis on the real test set | yes |
+| 7 | `python scripts/7_train_daro_protocol.py --config <config>` | train with Daro's 5-fold epoch selection, evaluate on the real test set | no for training, yes for evaluation |
+| 8 | `python scripts/8_te_repair_variant.py --config <config>` | variant: silver annotation with the TE repair, then step 7 | yes (Daro's models) |
+| 9 | `python scripts/9_seed_check_ner.py` | final NER model with 5 seeds | no for training, yes for evaluation |
+| 10 | `python scripts/10_diag_te_fragments.py` | TE diagnostic: ablation and control | no for training, yes for evaluation |
+| 11 | `python scripts/11_build_additional_tables.py` | rebuild `results_additional_experiments.xlsx` | no |
 
 **Without the real data** (this repository alone), the step-1 annotations are already provided. You can train (step 4); the evaluation on the real test set is then skipped with a message:
 
 ```bash
 python scripts/4_train_and_evaluate.py --config fewshot_6parmi12   # one configuration
-python scripts/4_train_and_evaluate.py --config all                # all 9 configurations
+python scripts/4_train_and_evaluate.py --config all                # all 11 configurations
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v3   # Daro's protocol
 ```
 
 The base models are downloaded automatically from the Hugging Face Hub. The trained models are written to `models/synthetic/<configuration>/<task>/model/`. A task that is already done (`results.json` present) is skipped, so a run can be resumed after an interruption.
@@ -395,7 +566,7 @@ models/assertion_tox/final_alibert_7gb_assertion_model/             # Daro's ass
 models/relation_5fold_model_comparison/final_model/camembert_bio/   # Daro's relation model
 ```
 
-then run steps 1 to 6 in order. Step 1 is only needed to re-annotate: it processes the families listed in the `FAMILIES` constant and resumes where it stopped. Options `--limit 20` (quick test) and `--tables-only` are available.
+then run steps 1 to 6 in order, and steps 7 to 11 for the additional experiments. Step 1 is only needed to re-annotate: it processes the families listed in the `FAMILIES` constant and resumes where it stopped. Options `--limit 20` (quick test) and `--tables-only` are available.
 
 > Steps 1 and 4 use the same annotation file. Do not run an annotation during a training run: the training could read a file that is being written.
 
@@ -415,6 +586,11 @@ then run steps 1 to 6 in order. Step 1 is only needed to re-annotate: it process
 │   ├── 4_train_and_evaluate.py             # step 4: training per configuration + real test
 │   ├── 5_build_results_table.py            # step 5: results summary table
 │   ├── 6_error_analysis_real_test.py       # step 6: error analysis on the real test set
+│   ├── 7_train_daro_protocol.py            # step 7: Daro's 5-fold epoch selection + real test
+│   ├── 8_te_repair_variant.py              # step 8: variant with TE-only BIOES repair (not retained)
+│   ├── 9_seed_check_ner.py                 # step 9: seed sensitivity of the final NER model
+│   ├── 10_diag_te_fragments.py             # step 10: TE diagnostic (ablation + control)
+│   ├── 11_build_additional_tables.py       # step 11: table of steps 7-10
 │   ├── _notebook5.py                       # shared: loads the code of notebook 5
 │   └── _training.py                        # shared: example construction, training, metrics
 ├── notebooks/                              # Daro's notebooks (outputs removed)
@@ -426,15 +602,22 @@ then run steps 1 to 6 in order. Step 1 is only needed to re-annotate: it process
 │   ├── 5.inference_pdf_docx_reports_to_toxicity_events.ipynb  # (Daro's notebook 5) inference: PDF/DOCX reports -> 3 models + filters -> toxicity_events.jsonl
 │   ├── 6.tox_event_to_inception_viewer.ipynb                  # INCEpTION export
 │   └── 7.EDA_extracted_entities.ipynb                         # analysis of the extractions
-├── synthetic_reports/                      # synthetic reports (9 configurations) + data card
+├── synthetic_reports/                      # synthetic reports (11 configurations) + data card
 ├── inference_analysis_results/
 │   └── synthetic_reports/                  # silver annotations (.jsonl.gz), tables
 └── models/
-    └── synthetic/
-        ├── results_real_test.xlsx          # summary table + detail sheets
-        ├── error_analysis_summary.xlsx     # error analysis, counts only
-        ├── reference_real/<task>/results.json      # Daro's models, re-evaluated
-        └── <configuration>/<task>/results.json     # metrics, selected epoch, history
+    ├── results_additional_experiments.xlsx # steps 7-10: Daro's protocol, seeds, TE diagnostic
+    ├── synthetic/
+    │   ├── results_real_test.xlsx          # summary table + detail sheets (step 4)
+    │   ├── error_analysis_summary.xlsx     # error analysis, counts only
+    │   ├── reference_real/<task>/results.json      # Daro's models, re-evaluated
+    │   └── <configuration>/<task>/results.json     # metrics, selected epoch, history
+    ├── synthetic_cv5/<configuration>/<task>/results.json            # step 7: folds, final epochs, metrics
+    ├── synthetic_cv5_te_repair/<configuration>/<task>/results.json  # step 8
+    ├── synthetic_seed_check/<configuration>/seed<N>/results.json    # step 9
+    └── synthetic_diag_te/                                           # step 10
+        ├── removed_docs.json                                        # synthetic report ids of both arms
+        └── {test,control}/seed<N>/results.json
 ```
 
 ---
@@ -442,12 +625,14 @@ then run steps 1 to 6 in order. Step 1 is only needed to re-annotate: it process
 ## Limitations
 
 - **The annotations are "silver".** They inherit the errors of Daro's models and the bias of his filters. On reports where the focus section is not found, about 14% of the toxicities are missed, e.g. *radioépithélite* (never detected), *réaction cutanée*, or *sécheresse* below the 0.96 threshold. The models trained here therefore learn to imitate the real pipeline, not a gold-standard annotation.
-- **Epoch selection uses a single split instead of Daro's 5-fold cross-validation.** Daro's cross-validation mainly served to compare candidate base models; here the base models are fixed (his winners), so only the number of epochs had to be chosen, and 5 folds would have multiplied the selection cost by 5. The test set, metrics, models, hyper-parameters and final-training procedure are identical, so the results remain comparable. The selected epoch is noisier, though: a few models stopped after 1–2 epochs (e.g. assertion for 5shot t0.3 and fewshot 7parmi12) and may be slightly under-trained. The expected effect (a few hundredths of F1) is much smaller than the synthetic–real gap.
+- **Step 4 selects the number of epochs on a single split instead of Daro's 5-fold cross-validation.** This was meant to save time: the base models are fixed (his winners), so only the number of epochs had to be chosen. The test set, metrics, models, hyper-parameters and final-training procedure are identical. However, the selected epoch is noisy, and **the effect can be large for relations**. For `sparcling_cas_tol`, step 4 stopped the relation model after 2 epochs, whereas Daro's protocol (step 7) selects 11: macro F1 0.545 → 0.736, tox→tox 0 → 0.727. Entities and assertion were unchanged (same epochs). Step-4 relation scores, especially the zeros on tox→tox, may therefore underestimate what the data allows. The configurations with 1–2 selected epochs (relations of the sparcling v3 and 5parmi12_noms_forme configurations, assertion of 5shot t0.3 and fewshot 7parmi12) are the most likely to be affected. Only `sparcling_cas_tol` and `sparcling_cas_tol_v3` were trained with step 7.
+- **Single training run per model**, as in Daro's work. For classes with few or very concentrated test examples, part of the differences between configurations can be seed effects. For temporal expressions, the strict F1 of `sparcling_cas_tol` ranges from 0.19 to 0.51 across 5 seeds (step 9).
+- **Temporal expressions depend on a silver artefact.** On the synthetic title *Bilan de fin de traitement*, notebook 5 splits temporal expressions into one-token fragments. The recognition of *en fin de traitement* in real reports is therefore fragile and varies with the generated texts. A TE-only repair of the decoding brought no gain on `sparcling_cas_tol_v3` and was not retained.
 - **The NER test set is reconstructed**: 1 of the 898 entities is missing, and the gap with Daro's score is -0.005 F1.
-- **Small supports:** grade→location has only 6 test examples and tox→tox 25, so their scores are very unstable.
+- **Small supports:** grade→location has only 6 test examples and tox→tox 25, so their scores are very unstable. grade→location also depends on sentence structures (several grades at several sites) that the generator rarely writes, even when the prompt asks for them.
 - **The no-copy check** of real reports in the fewshot reports only covers real sentences containing a toxicity, not the whole real corpus.
 
-Possible next steps: rule-based correction of the annotations, training on real + synthetic data, training on several configurations combined, and targeted generation to fill the vocabulary gaps found by the [error analysis](#error-analysis).
+Possible next steps: rule-based correction of the annotations, training on real + synthetic data, training on several configurations combined, targeted generation to fill the vocabulary gaps found by the [error analysis](#error-analysis) (descriptor nuances, grades per site), checking the generated texts before annotation, and running step 7 for the other configurations.
 
 ---
 

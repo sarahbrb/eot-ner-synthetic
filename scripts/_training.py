@@ -1,7 +1,7 @@
 """Shared module (not meant to be run directly): training and evaluation.
 
 Holds all the logic used by steps 3, 4 and 5:
-- CONFIGS: the 9 synthetic configurations;
+- CONFIGS: the 11 synthetic configurations;
 - NER / assertion / relation example construction from the silver-annotation
   graph file;
 - training (Hugging Face Trainer) and choice of the number of epochs;
@@ -60,6 +60,8 @@ CONFIGS = {
     "fewshot_7parmi12": ("04_fewshot", "7parmi12"),
     "sparcling_v3_t0.3": ("05_sparcling_integre_v3", "integre_v3_t0.3"),
     "sparcling_v3_t0.5": ("05_sparcling_integre_v3", "integre_v3_t0.5"),
+    "sparcling_cas_tol": ("sparcling_cas_tol", ""),        # no configuration sub-folder
+    "sparcling_cas_tol_v3": ("sparcling_cas_tol_v3", ""),  # no configuration sub-folder
 }
 
 BASE_MODELS = {

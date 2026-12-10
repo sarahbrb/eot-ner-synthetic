@@ -1,6 +1,6 @@
 """STEP 6 - Error analysis on the REAL test set (run at the clinic only).
 
-For Daro's reference models and the 9 synthetic configurations, predict every
+For Daro's reference models and the synthetic configurations, predict every
 item of the real test set and keep each prediction (not only the metrics):
 
 - NER: entity-level matching with the same logic as strict_relaxed_metrics

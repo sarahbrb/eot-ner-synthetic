@@ -1,7 +1,7 @@
 """STEP 5 - Build the results summary table.
 
-Collects every models/synthetic/*/<task>/results.json (Daro's reference + the
-9 configurations) into a single Excel file. Recomputes nothing and needs
+Collects every models/synthetic/*/<task>/results.json (Daro's reference + all
+synthetic configurations) into a single Excel file. Recomputes nothing and needs
 neither a GPU nor the real data: it can be run at any time, even during a
 training run.
 

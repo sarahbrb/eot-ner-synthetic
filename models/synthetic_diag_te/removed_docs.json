@@ -1,0 +1,34 @@
+{
+  "test": [
+    "sparcling_cas_tol/metabric/119",
+    "sparcling_cas_tol/metabric/128",
+    "sparcling_cas_tol/metabric/314",
+    "sparcling_cas_tol/metabric/325",
+    "sparcling_cas_tol/metabric/329",
+    "sparcling_cas_tol/metabric/382",
+    "sparcling_cas_tol/metabric/52",
+    "sparcling_cas_tol/seer/12",
+    "sparcling_cas_tol/seer/149",
+    "sparcling_cas_tol/seer/19",
+    "sparcling_cas_tol/seer/191",
+    "sparcling_cas_tol/seer/347",
+    "sparcling_cas_tol/seer/406",
+    "sparcling_cas_tol/seer/621"
+  ],
+  "control": [
+    "sparcling_cas_tol/metabric/174",
+    "sparcling_cas_tol/metabric/36",
+    "sparcling_cas_tol/metabric/506",
+    "sparcling_cas_tol/metabric/582",
+    "sparcling_cas_tol/metabric/664",
+    "sparcling_cas_tol/seer/135",
+    "sparcling_cas_tol/seer/186",
+    "sparcling_cas_tol/seer/224",
+    "sparcling_cas_tol/seer/253",
+    "sparcling_cas_tol/seer/358",
+    "sparcling_cas_tol/seer/375",
+    "sparcling_cas_tol/seer/41",
+    "sparcling_cas_tol/seer/422",
+    "sparcling_cas_tol/seer/555"
+  ]
+}
