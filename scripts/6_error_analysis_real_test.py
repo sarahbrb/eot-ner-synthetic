@@ -22,13 +22,20 @@ Outputs:
 - models/synthetic/error_analysis_summary.xlsx : counts only (no text from the
   real reports), versioned.
 
+With --cv5, the same analysis is run on the models trained with Daro's
+protocol (step 7, models/synthetic_cv5/<configuration>/), and the outputs go to
+models/synthetic_cv5/error_analysis/ (real text, git-ignored) and
+models/synthetic_cv5/error_analysis_summary.xlsx (counts only, versioned).
+
 Predictions are cached in error_analysis/_predictions_cache.pkl: delete it to
 predict again (about 10 min on GPU for the 10 model sets).
 
 Usage (from the repository root, ner-env environment):
-    python scripts/6_error_analysis_real_test.py
+    python scripts/6_error_analysis_real_test.py          # step-4 models
+    python scripts/6_error_analysis_real_test.py --cv5    # step-7 models
 """
 
+import argparse
 import json
 import re
 import sys
@@ -71,8 +78,20 @@ def negation_cue(sentence):
     return "(none found)"
 
 
+MODEL_ROOT = T.OUT_ROOT
+
+
 def model_dir(slug, task):
-    return T.REFERENCE_MODELS[task] if slug == "reference_real" else T.OUT_ROOT / slug / task / "model"
+    return T.REFERENCE_MODELS[task] if slug == "reference_real" else MODEL_ROOT / slug / task / "model"
+
+
+def use_cv5_models():
+    """Switch inputs and outputs to the step-7 models (models/synthetic_cv5/)."""
+    global MODEL_ROOT, OUT_DIR, SUMMARY_XLSX, SLUGS
+    MODEL_ROOT = T.PROJECT_ROOT / "models" / "synthetic_cv5"
+    OUT_DIR = MODEL_ROOT / "error_analysis"
+    SUMMARY_XLSX = MODEL_ROOT / "error_analysis_summary.xlsx"
+    SLUGS = ["reference_real"] + [s for s in T.CONFIGS if (MODEL_ROOT / s / "ner" / "model").exists()]
 
 
 # ----------------------------------------------------------------------------
@@ -203,6 +222,11 @@ def training_vocab():
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cv5", action="store_true", help="analyse the step-7 models (models/synthetic_cv5/)")
+    if parser.parse_args().cv5:
+        use_cv5_models()
+    print(f"configurations: {', '.join(SLUGS)}", flush=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ner_records = T.read_jsonl(T.REAL_NER_TEST)
     assertion_rows = T.read_jsonl(T.REAL_ASSERTION_TEST)

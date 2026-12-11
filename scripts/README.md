@@ -18,12 +18,13 @@ python scripts/<script>.py
 | 3 | [`3_evaluate_daro_reference.py`](3_evaluate_daro_reference.py) | Re-evaluates Daro's models on the real test set (reference row) | **yes** | yes | ≈ 1 min |
 | 4 | [`4_train_and_evaluate.py`](4_train_and_evaluate.py) | Trains DrBERT / AliBERT / CamemBERT-bio on one synthetic configuration, then evaluates them on the real test set | no for training, yes for evaluation | yes | 20–60 min / configuration |
 | 5 | [`5_build_results_table.py`](5_build_results_table.py) | Collects all results into `results_real_test.xlsx` | no | no | a few seconds |
-| 6 | [`6_error_analysis_real_test.py`](6_error_analysis_real_test.py) | Error analysis on the real test set: error types, missed entities vs training vocabulary, negation cues, relation confusions | **yes** | yes | ≈ 10 min (seconds once cached) |
+| 6 | [`6_error_analysis_real_test.py`](6_error_analysis_real_test.py) | Error analysis on the real test set: error types, missed entities vs training vocabulary, negation cues, relation confusions. `--cv5`: same on the step-7 models | **yes** | yes | ≈ 10 min (seconds once cached) |
 | 7 | [`7_train_daro_protocol.py`](7_train_daro_protocol.py) | Trains one configuration with Daro's exact epoch selection (5-fold CV, median best epoch), then evaluates on the real test set | no for training, yes for evaluation | yes | ≈ 3 h / configuration |
 | 8 | [`8_te_repair_variant.py`](8_te_repair_variant.py) | Variant (not retained): silver annotation with a TE-only BIOES repair, then step 7 | **yes** (Daro's models) | yes | ≈ 3 h 15 / configuration |
 | 9 | [`9_seed_check_ner.py`](9_seed_check_ner.py) | Retrains the final NER model with 5 seeds (robustness check) | no for training, yes for evaluation | yes | ≈ 5 min / model |
 | 10 | [`10_diag_te_fragments.py`](10_diag_te_fragments.py) | TE diagnostic on `sparcling_cas_tol`: ablation of the reports with fragmented *en fin de traitement*, with a random control | no for training, yes for evaluation | yes | ≈ 30 min |
 | 11 | [`11_build_additional_tables.py`](11_build_additional_tables.py) | Collects the results of steps 7 to 10 into `models/results_additional_experiments.xlsx` | no | no | a few seconds |
+| 12 | [`12_plan_table_stats.py`](12_plan_table_stats.py) | Generation-plan statistics: tolerance cases per report in the real corpus, the real test set and the silver of each step-7 configuration, into `models/plan_table_stats.xlsx` | **yes** for the real columns | no | ≈ 1 min |
 
 | Shared module | Content |
 |---|---|
@@ -191,6 +192,14 @@ Reads the `results.json` files of steps 3 and 7 to 10 and writes `models/results
 | `te_ablation` | NER F1 of the two diagnostic arms |
 | `silver_counts` | silver entities and relations of each step-7 configuration (counts and % of the total), read from the graph file |
 
+### 12. `12_plan_table_stats.py`: generation-plan statistics
+
+Counts, per report, the tolerance cases targeted by the generation plan: LD (a toxicity with a location and a descriptor), GS (grade → location), ASSOC (tox → tox), their combinations with and without a temporal expression, temporal-expression types (moment, duration, shared reference), descriptor forms and descriptors without a location.
+
+- **Inputs:** Daro's relation files (train + dev + test, 745 reports; test, 150 reports) for the real columns; the silver graph file for the step-7 configurations. Without the real files, only the silver columns are computed.
+- **Output:** `models/plan_table_stats.xlsx` (counts and %, no text).
+- Moment / duration and the descriptor forms use word lists built from the real vocabulary, so they are only computed for the real data. The forms of the 19 real reports with grades per site come from a manual reading and are written as constants.
+
 ## Reproducing everything from scratch (with the real data)
 
 ```bash
@@ -200,6 +209,7 @@ python scripts/3_evaluate_daro_reference.py
 python scripts/4_train_and_evaluate.py --config all   # ≈ 20-60 min per configuration
 python scripts/5_build_results_table.py               # already done at the end of steps 3 and 4
 python scripts/6_error_analysis_real_test.py          # ≈ 10 min
+python scripts/6_error_analysis_real_test.py --cv5    # ≈ 10 min, step-7 models
 python scripts/7_train_daro_protocol.py --config sparcling_cas_tol      # ≈ 3 h
 python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v3   # ≈ 3 h
 python scripts/7_train_daro_protocol.py --config sparcling_v3_t0.5      # ≈ 3 h
@@ -211,4 +221,5 @@ python scripts/8_te_repair_variant.py --config sparcling_cas_tol_v3     # ≈ 3 
 python scripts/9_seed_check_ner.py                    # ≈ 50 min
 python scripts/10_diag_te_fragments.py                # ≈ 30 min
 python scripts/11_build_additional_tables.py
+python scripts/12_plan_table_stats.py
 ```

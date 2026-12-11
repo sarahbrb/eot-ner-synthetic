@@ -152,7 +152,8 @@ Each script is documented in [`scripts/README.md`](scripts/README.md): purpose, 
 | One row per toxicity (summary / filtered / raw sheets) | `…/synthetic_toxicity_table.xlsx` and `.csv.gz` | |
 | Toxicities removed by the filters, per report | `…/synthetic_removed_toxicities.tsv` | |
 | Metrics on the real test set (metrics only, no text) | `models/synthetic/*/*/results.json`, `models/synthetic/results_real_test.xlsx`, `models/synthetic/error_analysis_summary.xlsx` | |
-| Metrics of the additional experiments (metrics only, no text) | `models/synthetic_cv5/`, `models/synthetic_cv5_te_repair/`, `models/synthetic_seed_check/`, `models/synthetic_diag_te/` (`results.json`), `models/results_additional_experiments.xlsx` | |
+| Metrics of the additional experiments (metrics only, no text) | `models/synthetic_cv5/`, `models/synthetic_cv5_te_repair/`, `models/synthetic_seed_check/`, `models/synthetic_diag_te/` (`results.json`), `models/results_additional_experiments.xlsx`, `models/synthetic_cv5/error_analysis_summary.xlsx` | |
+| Aggregate counts of the real corpus and of the silver for the generation plan (counts only) | `models/plan_table_stats.xlsx` | |
 | Daro's notebooks, **with all outputs removed** | `notebooks/` | |
 | Scripts of this work, numbered by step | `scripts/` (see [`scripts/README.md`](scripts/README.md)) | |
 
@@ -172,8 +173,11 @@ python -c "import gzip,shutil; shutil.copyfileobj(gzip.open('inference_analysis_
 | Weights of the models trained on synthetic data (`models/synthetic/*/*/model/`, `models/synthetic_*/**/model/`) | ≈ 1 GB per model |
 | Silver annotations of the TE-repair variant (`inference_analysis_results/synthetic_reports_te_repair/`) | variant not retained, regenerable with step 8 |
 | Inference outputs on the real reports (`all_toxicity_events.jsonl`, INCEpTION export, EDA) | patient data |
+| Per-item predictions of the error analysis (`models/synthetic/error_analysis/`, `models/synthetic_cv5/error_analysis/`) | contain real text |
 
 The `.gitignore` blocks all these paths so they cannot be added by mistake.
+
+**Working outside the clinic.** Every result, count and table of this work is in the repository, so it can be consulted anywhere. Three kinds of work still need the clinic: (1) any new evaluation on the real test set (real test files, and the trained weights, which are only stored there); (2) any new silver annotation (Daro's models); (3) the real-data columns of step 12 and the error analysis (step 6). Training on the silver annotations (steps 4 and 7) works anywhere with a GPU, but the evaluation is then skipped.
 
 **Notebook cleaning:** all cell outputs were removed, since they contained excerpts of the real corpus. The only real sentence found in the code (notebook 4, cell 9) was replaced by a neutral one: the doctor's name, the date and the weight were removed, and the entity offsets are unchanged. The original paths (`C:\Users\sim\...`) were left as they are and must be adapted to rerun these notebooks.
 
@@ -510,6 +514,70 @@ Counts of the silver annotations used as training data, compared with Daro's rea
 - **tox→time remains under-represented**: the `_te` variants raise it from 8–10% to 10–12%, still far from the real 18.8%.
 - **grade→location only approaches its real share in `cas_tol_v4`** (1.1% vs 1.3%), without any gain on the test set (see [below](#gradelocation)).
 
+### Error analysis of the step-7 models (step 6 with `--cv5`)
+
+Share of the gold entities of the real test set found exactly, found with wrong boundaries (partial, same label) or missed. "Unseen" = share of the missed entities whose text never occurs with the same label in the configuration's silver annotations. Full counts (all entity types, spurious entities, label confusions, boundary errors, negation cues, relation confusions) are in [`models/synthetic_cv5/error_analysis_summary.xlsx`](models/synthetic_cv5/error_analysis_summary.xlsx).
+
+| Exact / partial / missed (unseen among missed) | Location (109) | Descriptor (58) | Temporal expression (60) |
+|---|---|---|---|
+| ***Real (Daro)*** | *78.9% / 14.7% / 6.4%* | *69.0% / 1.7% / 25.9%* | *88.3% / 5.0% / 6.7%* |
+| v3 t0.5 | 48.6% / 31.2% / 20.2% (100%) | 27.6% / 1.7% / 69.0% (82%) | 66.7% / 3.3% / 30.0% (28%) |
+| cas_tol | 67.9% / 19.3% / 12.8% (86%) | 27.6% / 5.2% / 63.8% (86%) | 30.0% / 58.3% / 11.7% (57%) |
+| cas_tol_v3 | 76.1% / 18.3% / 5.5% (83%) | 39.7% / 6.9% / 51.7% (90%) | 88.3% / 1.7% / 10.0% (50%) |
+| cas_tol_v4 | 74.3% / 17.4% / 8.3% (89%) | 50.0% / 6.9% / 39.7% (96%) | 36.7% / 51.7% / 11.7% (57%) |
+| cas_tol_te | 73.4% / 18.3% / 8.3% (89%) | 27.6% / 5.2% / 65.5% (79%) | 85.0% / 8.3% / 6.7% (50%) |
+| cas_tol_v3_te | 70.6% / 17.4% / 11.9% (92%) | 32.8% / 6.9% / 58.6% (82%) | 88.3% / 5.0% / 6.7% (50%) |
+| cas_tol_v4_te | 64.2% / 22.9% / 12.8% (93%) | 32.8% / 5.2% / 58.6% (79%) | 91.7% / 5.0% / 3.3% (100%) |
+
+- **The temporal-expression failure of `cas_tol_v4` is the same fragment pattern as `cas_tol`:** 31 of the 60 test expressions are found with wrong boundaries, 27 of them cut on both sides (the model tags only part of *en fin de traitement*). The `_te` variants remove it (3 to 5 partial matches).
+- **Descriptors are mainly missed, not mis-bounded**, and most missed descriptors never occur in the silver: the gap is a vocabulary gap.
+- **`v3 t0.5` locations:** 31% are found with wrong boundaries. Its silver locations are shorter than the real ones (1.1 words on average vs 1.9 in the real test set), e.g. *sillon* instead of *sillon sous-mammaire*.
+
+### Generation-plan statistics (step 12)
+
+Number of reports containing each tolerance case, in Daro's real corpus (relation files, 745 reports), in the real test set, and in the silver annotations of each step-7 configuration (1,400 reports each). LD = a toxicity with both a location and a descriptor; GS = grades per site (grade→location relation); ASSOC = associated toxicities (tox→tox); TE = tox→time relation. All in [`models/plan_table_stats.xlsx`](models/plan_table_stats.xlsx) (with percentages).
+
+| Section | Item | Real (745) | Real test (150) | v3 t0.5 | cas_tol | cas_tol_v3 | cas_tol_v4 | cas_tol_te | cas_tol_v3_te | cas_tol_v4_te |
+|---|---|---|---|---|---|---|---|---|---|---|
+| combinations | none, without TE | 333 | 66 | 772 | 698 | 560 | 550 | 619 | 514 | 514 |
+|  | none, with TE | 215 | 39 | 337 | 386 | 276 | 307 | 472 | 371 | 357 |
+|  | LD only, without TE | 42 | 9 | 154 | 109 | 215 | 202 | 91 | 185 | 139 |
+|  | LD only, with TE | 33 | 10 | 117 | 138 | 174 | 149 | 150 | 172 | 199 |
+|  | ASSOC only, without TE | 60 | 13 | 6 | 22 | 82 | 65 | 26 | 59 | 70 |
+|  | ASSOC only, with TE | 30 | 6 | 4 | 19 | 43 | 34 | 14 | 54 | 44 |
+|  | GS only, without TE | 12 | 3 | 3 | 7 | 2 | 24 | 3 | 1 | 10 |
+|  | GS only, with TE | 3 | 0 | 1 | 3 | 1 | 13 | 1 | 1 | 7 |
+|  | LD + ASSOC, without TE | 5 | 1 | 4 | 6 | 22 | 27 | 11 | 13 | 27 |
+|  | LD + ASSOC, with TE | 8 | 3 | 0 | 11 | 23 | 17 | 10 | 28 | 23 |
+|  | LD + GS, without TE | 1 | 0 | 2 | 0 | 0 | 5 | 1 | 1 | 1 |
+|  | LD + GS, with TE | 1 | 0 | 0 | 1 | 1 | 6 | 1 | 1 | 5 |
+|  | GS + ASSOC, without TE | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+|  | GS + ASSOC, with TE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+|  | LD + GS + ASSOC, without TE | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+|  | LD + GS + ASSOC, with TE | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| temporal expressions | report with >= 1 TE | 290 | 58 | 459 | 558 | 518 | 526 | 649 | 627 | 635 |
+|  | moment | 286 | 58 | - | - | - | - | - | - | - |
+|  | duration | 10 | 0 | - | - | - | - | - | - | - |
+|  | shared reference (TE linked to >= 2 toxicities) | 128 | 31 | 12 | 7 | 10 | 6 | 17 | 15 | 18 |
+| descriptors | report with >= 1 descriptor | 218 | 43 | 1,270 | 1,034 | 1,106 | 1,062 | 992 | 1,082 | 1,062 |
+|  | descriptor without location (no LD case) | 127 | 20 | 993 | 769 | 670 | 655 | 727 | 682 | 668 |
+|  | form: adverb | 54 | 13 | - | - | - | - | - | - | - |
+|  | form: intensity / evolution | 46 | 8 | - | - | - | - | - | - | - |
+|  | form: adjective | 147 | 30 | - | - | - | - | - | - | - |
+|  | form: negation | 7 | 2 | - | - | - | - | - | - | - |
+| grades | report with a graded toxicity | 720 | 144 | 1,319 | 1,334 | 1,335 | 1,347 | 1,322 | 1,301 | 1,319 |
+|  | grades per site (>= 1 grade -> location) | 19 | 3 | 6 | 11 | 5 | 49 | 7 | 4 | 27 |
+| grades per site: form (manual) | two sites | 4 | 0 | - | - | - | - | - | - | - |
+|  | compact | 12 | 2 | - | - | - | - | - | - | - |
+|  | three sites | 3 | 1 | - | - | - | - | - | - | - |
+|  | of which 'general grade + exception' | 15 | - | - | - | - | - | - | - | - |
+
+*"Moment / duration" and the descriptor forms are only given for the real data: the word lists used to classify them were built from the real vocabulary and do not transfer to the silver. The form of the 19 real reports with grades per site was classified by reading the sentences; 15 of them write a general grade with an exception for one site.*
+
+- **Shared temporal references are almost absent from the silver:** 6 to 18 reports per configuration vs 128 of the 745 real reports (17%), even though the `_te` variants plan one in 178 reports. Daro's relation model rarely links one temporal expression to several toxicities in the generated texts.
+- **Descriptors without a location are far more frequent in the silver** (47–71% of the reports vs 17% in the real corpus).
+- **Grades per site:** only `cas_tol_v4` (49 reports, 3.5%) and `v4_te` (27) get close to the real share (19 of 745, 2.6%).
+
 ### Seed sensitivity (step 9)
 
 The final NER model was retrained with 5 seeds (42 to 46), with the same data and number of epochs. Seed 42 reproduces the step-7 model exactly.
@@ -600,12 +668,13 @@ All scripts are run **from the repository root**. Each one is documented in [`sc
 | 3 | `python scripts/3_evaluate_daro_reference.py` | re-evaluate Daro's models (reference row) | yes |
 | 4 | `python scripts/4_train_and_evaluate.py --config <config\|all>` | train on one configuration, evaluate on the real test set | no for training, yes for evaluation |
 | 5 | `python scripts/5_build_results_table.py` | rebuild `results_real_test.xlsx` | no |
-| 6 | `python scripts/6_error_analysis_real_test.py` | error analysis on the real test set | yes |
+| 6 | `python scripts/6_error_analysis_real_test.py [--cv5]` | error analysis on the real test set (step-4 models, or step-7 models with `--cv5`) | yes |
 | 7 | `python scripts/7_train_daro_protocol.py --config <config>` | train with Daro's 5-fold epoch selection, evaluate on the real test set | no for training, yes for evaluation |
 | 8 | `python scripts/8_te_repair_variant.py --config <config>` | variant: silver annotation with the TE repair, then step 7 | yes (Daro's models) |
 | 9 | `python scripts/9_seed_check_ner.py` | final NER model with 5 seeds | no for training, yes for evaluation |
 | 10 | `python scripts/10_diag_te_fragments.py` | TE diagnostic: ablation and control | no for training, yes for evaluation |
 | 11 | `python scripts/11_build_additional_tables.py` | rebuild `results_additional_experiments.xlsx` | no |
+| 12 | `python scripts/12_plan_table_stats.py` | generation-plan statistics, real corpus vs silver (`plan_table_stats.xlsx`) | yes for the real columns, no for the silver ones |
 
 **Without the real data** (this repository alone), the step-1 annotations are already provided. You can train (step 4); the evaluation on the real test set is then skipped with a message:
 
@@ -652,6 +721,7 @@ then run steps 1 to 6 in order, and steps 7 to 11 for the additional experiments
 │   ├── 9_seed_check_ner.py                 # step 9: seed sensitivity of the final NER model
 │   ├── 10_diag_te_fragments.py             # step 10: TE diagnostic (ablation + control)
 │   ├── 11_build_additional_tables.py       # step 11: table of steps 7-10
+│   ├── 12_plan_table_stats.py              # step 12: generation-plan statistics, real vs silver
 │   ├── _notebook5.py                       # shared: loads the code of notebook 5
 │   └── _training.py                        # shared: example construction, training, metrics
 ├── notebooks/                              # Daro's notebooks (outputs removed)
@@ -667,13 +737,15 @@ then run steps 1 to 6 in order, and steps 7 to 11 for the additional experiments
 ├── inference_analysis_results/
 │   └── synthetic_reports/                  # silver annotations (.jsonl.gz), tables
 └── models/
-    ├── results_additional_experiments.xlsx # steps 7-10: Daro's protocol, seeds, TE diagnostic
+    ├── results_additional_experiments.xlsx # steps 7-11: Daro's protocol, seeds, TE diagnostic, silver counts
+    ├── plan_table_stats.xlsx               # step 12: tolerance cases, real corpus vs silver
     ├── synthetic/
     │   ├── results_real_test.xlsx          # summary table + detail sheets (step 4)
     │   ├── error_analysis_summary.xlsx     # error analysis, counts only
     │   ├── reference_real/<task>/results.json      # Daro's models, re-evaluated
     │   └── <configuration>/<task>/results.json     # metrics, selected epoch, history
     ├── synthetic_cv5/<configuration>/<task>/results.json            # step 7: folds, final epochs, metrics
+    ├── synthetic_cv5/error_analysis_summary.xlsx                    # step 6 --cv5: error analysis, counts only
     ├── synthetic_cv5_te_repair/<configuration>/<task>/results.json  # step 8
     ├── synthetic_seed_check/<configuration>/seed<N>/results.json    # step 9
     └── synthetic_diag_te/                                           # step 10

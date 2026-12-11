@@ -22,6 +22,8 @@ data-splitting-baseline/
 assertion_*.jsonl
 relation_*.jsonl
 models/synthetic/error_analysis/
+models/synthetic_cv5/error_analysis/
+models/synthetic_*/error_analysis/
 
 # ---------------------------------------------------------------------------
 # Model weights and training artefacts (too large for git)
