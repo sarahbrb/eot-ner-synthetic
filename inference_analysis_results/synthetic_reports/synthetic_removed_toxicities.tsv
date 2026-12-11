@@ -6226,3 +6226,2095 @@ sparcling_cas_tol_v3/seer/204	Toxicités
 sparcling_cas_tol_v3/seer/645	Toxicités
 sparcling_cas_tol_v3/seer/233	rétention hydrique
 sparcling_cas_tol_v3/seer/358	Toxicités
+sparcling_cas_tol_v4/metabric/452	symptômes
+sparcling_cas_tol_v4/metabric/604	symptômes
+sparcling_cas_tol_v4/metabric/44	chimiothérapie, métastases
+sparcling_cas_tol_v4/metabric/77	dermatite
+sparcling_cas_tol_v4/metabric/35	symptômes
+sparcling_cas_tol_v4/metabric/158	toxicités
+sparcling_cas_tol_v4/metabric/624	Toxicités
+sparcling_cas_tol_v4/metabric/279	symptômes
+sparcling_cas_tol_v4/metabric/142	symptômes
+sparcling_cas_tol_v4/metabric/684	tumorectomie, immobilisation
+sparcling_cas_tol_v4/metabric/110	tumorectomie
+sparcling_cas_tol_v4/metabric/631	symptômes
+sparcling_cas_tol_v4/metabric/75	symptômes
+sparcling_cas_tol_v4/metabric/181	symptômes
+sparcling_cas_tol_v4/metabric/107	symptômes
+sparcling_cas_tol_v4/metabric/535	symptômes
+sparcling_cas_tol_v4/metabric/4	symptômes
+sparcling_cas_tol_v4/metabric/205	chimiothérapie
+sparcling_cas_tol_v4/metabric/149	Hémorragie
+sparcling_cas_tol_v4/metabric/138	Toxicités
+sparcling_cas_tol_v4/metabric/419	symptômes, toxicités
+sparcling_cas_tol_v4/metabric/13	symptômes
+sparcling_cas_tol_v4/metabric/133	symptômes
+sparcling_cas_tol_v4/metabric/497	Toxicités, Absente
+sparcling_cas_tol_v4/metabric/381	Toxicités, Dermatite
+sparcling_cas_tol_v4/metabric/469	symptômes
+sparcling_cas_tol_v4/metabric/29	Toxicités
+sparcling_cas_tol_v4/metabric/147	dermatite
+sparcling_cas_tol_v4/metabric/602	symptômes
+sparcling_cas_tol_v4/metabric/302	Hémorragie
+sparcling_cas_tol_v4/metabric/227	Pleurésie, Toxicités, Chimiothérapie
+sparcling_cas_tol_v4/metabric/266	symptômes
+sparcling_cas_tol_v4/metabric/471	Dermatite
+sparcling_cas_tol_v4/metabric/53	symptômes
+sparcling_cas_tol_v4/metabric/335	dermatite
+sparcling_cas_tol_v4/metabric/675	symptômes
+sparcling_cas_tol_v4/metabric/187	symptômes
+sparcling_cas_tol_v4/metabric/541	récidive, chimiothérapie
+sparcling_cas_tol_v4/metabric/578	HER
+sparcling_cas_tol_v4/metabric/508	symptômes
+sparcling_cas_tol_v4/metabric/143	symptômes
+sparcling_cas_tol_v4/metabric/550	Toxicités
+sparcling_cas_tol_v4/metabric/387	Toxicités, Absente
+sparcling_cas_tol_v4/metabric/208	symptômes
+sparcling_cas_tol_v4/metabric/616	symptômes
+sparcling_cas_tol_v4/metabric/425	dermatite
+sparcling_cas_tol_v4/metabric/606	symptômes
+sparcling_cas_tol_v4/metabric/153	chimiothérapie
+sparcling_cas_tol_v4/metabric/520	ulcérations
+sparcling_cas_tol_v4/metabric/643	dermatite
+sparcling_cas_tol_v4/metabric/299	asymptomatique
+sparcling_cas_tol_v4/metabric/431	récidive, atteinte, dermatite
+sparcling_cas_tol_v4/metabric/204	symptômes
+sparcling_cas_tol_v4/metabric/549	Toxicités
+sparcling_cas_tol_v4/metabric/145	tumeur, ganglions
+sparcling_cas_tol_v4/metabric/88	Toxicités, Eczéma, Absente
+sparcling_cas_tol_v4/metabric/235	symptômes
+sparcling_cas_tol_v4/metabric/482	Toxicités
+sparcling_cas_tol_v4/metabric/163	symptômes
+sparcling_cas_tol_v4/metabric/46	métastases
+sparcling_cas_tol_v4/metabric/23	Chimiothérapie
+sparcling_cas_tol_v4/metabric/511	symptômes
+sparcling_cas_tol_v4/metabric/639	symptômes
+sparcling_cas_tol_v4/metabric/154	Toxicités
+sparcling_cas_tol_v4/metabric/600	symptômes
+sparcling_cas_tol_v4/metabric/322	dermatite, pneumonite
+sparcling_cas_tol_v4/metabric/603	symptômes
+sparcling_cas_tol_v4/metabric/92	HER, chimiothérapie, hormonothérapie, symptômes
+sparcling_cas_tol_v4/metabric/464	pTNM, dermatite
+sparcling_cas_tol_v4/metabric/653	symptômes, tumore
+sparcling_cas_tol_v4/metabric/476	dermatite
+sparcling_cas_tol_v4/metabric/679	tumeur
+sparcling_cas_tol_v4/metabric/325	pneumonite, lymphangite
+sparcling_cas_tol_v4/metabric/595	atteinte
+sparcling_cas_tol_v4/metabric/108	symptômes
+sparcling_cas_tol_v4/metabric/441	symptômes, dermatite
+sparcling_cas_tol_v4/metabric/162	dermatite
+sparcling_cas_tol_v4/metabric/297	dermatite, pneumonite
+sparcling_cas_tol_v4/metabric/590	bulles
+sparcling_cas_tol_v4/metabric/348	Toxicités
+sparcling_cas_tol_v4/metabric/404	atteinte, Eclipse, asymptomatique
+sparcling_cas_tol_v4/metabric/122	HER, tumeur
+sparcling_cas_tol_v4/metabric/254	Toxicités, Chimiothérapie
+sparcling_cas_tol_v4/metabric/214	dermatite, pneumonite, cardiotoxicity
+sparcling_cas_tol_v4/metabric/231	dermatite
+sparcling_cas_tol_v4/metabric/111	dermatite, Chimiothérapie
+sparcling_cas_tol_v4/metabric/530	symptômes
+sparcling_cas_tol_v4/metabric/132	Dermatite
+sparcling_cas_tol_v4/metabric/300	chimiothérapie, humidité
+sparcling_cas_tol_v4/metabric/586	ILC, symptômes
+sparcling_cas_tol_v4/metabric/487	ménopause, tumorectomie, atteinte
+sparcling_cas_tol_v4/metabric/259	Toxicités
+sparcling_cas_tol_v4/metabric/437	Toxicités
+sparcling_cas_tol_v4/metabric/641	Toxicités, cardiotoxicité
+sparcling_cas_tol_v4/metabric/416	tumorectomie, atteinte
+sparcling_cas_tol_v4/metabric/594	Toxicités, Eczéma
+sparcling_cas_tol_v4/metabric/20	symptômes
+sparcling_cas_tol_v4/metabric/27	symptômes, dermatite
+sparcling_cas_tol_v4/metabric/241	symptômes
+sparcling_cas_tol_v4/metabric/91	dermatite, HER
+sparcling_cas_tol_v4/metabric/575	extension, atteinte
+sparcling_cas_tol_v4/metabric/193	symptômes
+sparcling_cas_tol_v4/metabric/278	dermatite
+sparcling_cas_tol_v4/metabric/388	symptômes, Toxicités
+sparcling_cas_tol_v4/metabric/605	HER, atteinte, dermatite, récidive
+sparcling_cas_tol_v4/metabric/203	Toxicités
+sparcling_cas_tol_v4/metabric/456	symptômes
+sparcling_cas_tol_v4/metabric/689	symptômes, Cutanée, Absente
+sparcling_cas_tol_v4/metabric/14	Antalgiques
+sparcling_cas_tol_v4/metabric/310	Toxicités, Dermatite
+sparcling_cas_tol_v4/metabric/306	séquelles
+sparcling_cas_tol_v4/metabric/628	symptômes
+sparcling_cas_tol_v4/metabric/398	dermatite, RH
+sparcling_cas_tol_v4/metabric/206	Chimiothérapie
+sparcling_cas_tol_v4/metabric/275	Toxicités
+sparcling_cas_tol_v4/metabric/281	symptômes
+sparcling_cas_tol_v4/metabric/672	symptômes, métastase
+sparcling_cas_tol_v4/metabric/19	Dermatite
+sparcling_cas_tol_v4/metabric/374	HER, tumorectomie, récidive
+sparcling_cas_tol_v4/metabric/681	symptômes, dermatite
+sparcling_cas_tol_v4/metabric/49	dermatite
+sparcling_cas_tol_v4/metabric/652	dermatite, pneumonite
+sparcling_cas_tol_v4/metabric/194	dermatite, nécrose
+sparcling_cas_tol_v4/metabric/661	Chimiothérapie
+sparcling_cas_tol_v4/metabric/691	dermatite
+sparcling_cas_tol_v4/metabric/677	hypofractionnement
+sparcling_cas_tol_v4/metabric/243	hypertension, métastases, atteinte, tumorectomie
+sparcling_cas_tol_v4/metabric/430	HER, tumorectomie
+sparcling_cas_tol_v4/metabric/177	Toxicités, dermatite
+sparcling_cas_tol_v4/metabric/242	dermatite
+sparcling_cas_tol_v4/metabric/617	Toxicités
+sparcling_cas_tol_v4/metabric/182	asymptomatique, Dermatite, Toxicités, pneumonite
+sparcling_cas_tol_v4/metabric/276	récidive, chimiothérapie
+sparcling_cas_tol_v4/metabric/503	dermatite
+sparcling_cas_tol_v4/metabric/280	Toxicités
+sparcling_cas_tol_v4/metabric/558	Toxicités
+sparcling_cas_tol_v4/metabric/197	symptômes
+sparcling_cas_tol_v4/metabric/619	lymphangite
+sparcling_cas_tol_v4/metabric/295	symptômes
+sparcling_cas_tol_v4/metabric/238	immobilisation
+sparcling_cas_tol_v4/metabric/260	Diagnostic, métastases, chimiothérapie, symptômes
+sparcling_cas_tol_v4/metabric/345	Toxicités, Hémato
+sparcling_cas_tol_v4/metabric/351	récidive, dermatite
+sparcling_cas_tol_v4/metabric/525	ganglions, chimiothérapie, symptômes
+sparcling_cas_tol_v4/metabric/383	dermatite
+sparcling_cas_tol_v4/metabric/32	Toxicités
+sparcling_cas_tol_v4/metabric/324	dermatite
+sparcling_cas_tol_v4/metabric/317	toxicités
+sparcling_cas_tol_v4/metabric/654	Toxicités
+sparcling_cas_tol_v4/metabric/8	métastases, antalgique
+sparcling_cas_tol_v4/metabric/85	mucosite
+sparcling_cas_tol_v4/metabric/104	mucosite, Toxicités, Dermatite
+sparcling_cas_tol_v4/metabric/256	pneumonite
+sparcling_cas_tol_v4/metabric/290	cardiotoxicité
+sparcling_cas_tol_v4/metabric/477	Toxicités
+sparcling_cas_tol_v4/metabric/683	symptômes
+sparcling_cas_tol_v4/metabric/314	Toxicités
+sparcling_cas_tol_v4/metabric/60	chimiothérapie
+sparcling_cas_tol_v4/metabric/554	symptômes, complication
+sparcling_cas_tol_v4/metabric/662	pneumonite, mucosite, cytopénie, infection
+sparcling_cas_tol_v4/metabric/699	Toxicités
+sparcling_cas_tol_v4/metabric/665	symptômes
+sparcling_cas_tol_v4/metabric/130	épithélie
+sparcling_cas_tol_v4/metabric/621	Toxicités
+sparcling_cas_tol_v4/metabric/591	symptômes, Toxicités
+sparcling_cas_tol_v4/metabric/80	symptômes
+sparcling_cas_tol_v4/metabric/518	HER, tumorectomie, Diagnostic, métastatique, symptômes
+sparcling_cas_tol_v4/metabric/34	dermatite
+sparcling_cas_tol_v4/metabric/39	eczéma
+sparcling_cas_tol_v4/metabric/338	dermatite
+sparcling_cas_tol_v4/metabric/253	Toxicités
+sparcling_cas_tol_v4/metabric/674	Toxicités, Dermatite
+sparcling_cas_tol_v4/metabric/220	Toxicités
+sparcling_cas_tol_v4/metabric/434	HER, Diagnostic, métastatique, hypofractionnement
+sparcling_cas_tol_v4/metabric/151	Toxicités
+sparcling_cas_tol_v4/metabric/309	Toxicités, Eczéma
+sparcling_cas_tol_v4/metabric/270	Toxicités
+sparcling_cas_tol_v4/metabric/526	Toxicités
+sparcling_cas_tol_v4/metabric/287	Toxicités
+sparcling_cas_tol_v4/metabric/267	dermatite
+sparcling_cas_tol_v4/metabric/264	séquelles
+sparcling_cas_tol_v4/metabric/407	chimiothérapie, récidive
+sparcling_cas_tol_v4/metabric/332	Toxicités
+sparcling_cas_tol_v4/metabric/569	Toxicités
+sparcling_cas_tol_v4/metabric/413	dermatite
+sparcling_cas_tol_v4/metabric/657	Toxicités
+sparcling_cas_tol_v4/metabric/134	mucosite, neuropathie
+sparcling_cas_tol_v4/metabric/250	Toxicités
+sparcling_cas_tol_v4/metabric/146	Toxicités
+sparcling_cas_tol_v4/metabric/453	HER, chimiothérapie
+sparcling_cas_tol_v4/metabric/56	dermatite
+sparcling_cas_tol_v4/metabric/630	dermatite
+sparcling_cas_tol_v4/metabric/339	dermatite
+sparcling_cas_tol_v4/metabric/379	Toxicités
+sparcling_cas_tol_v4/metabric/265	Toxicités, Hémato
+sparcling_cas_tol_v4/metabric/239	symptômes
+sparcling_cas_tol_v4/metabric/646	bulles
+sparcling_cas_tol_v4/metabric/164	Toxicités, Dermatite, lymphangite
+sparcling_cas_tol_v4/metabric/509	symptômes
+sparcling_cas_tol_v4/metabric/582	Diagnostic, HER, métastasis, hypofractionnement
+sparcling_cas_tol_v4/metabric/651	mucosite, Toxicités
+sparcling_cas_tol_v4/metabric/626	dermatite
+sparcling_cas_tol_v4/metabric/21	Toxicités
+sparcling_cas_tol_v4/metabric/396	Toxicités
+sparcling_cas_tol_v4/metabric/161	pneumonite
+sparcling_cas_tol_v4/metabric/200	Toxicités
+sparcling_cas_tol_v4/metabric/24	Toxicités
+sparcling_cas_tol_v4/metabric/25	Toxicités
+sparcling_cas_tol_v4/metabric/100	Toxicités
+sparcling_cas_tol_v4/metabric/463	Chimiothérapie
+sparcling_cas_tol_v4/metabric/286	dermatite
+sparcling_cas_tol_v4/metabric/426	Toxicités
+sparcling_cas_tol_v4/metabric/450	Toxicités, Chimiothérapie
+sparcling_cas_tol_v4/metabric/635	ILC, métastasis
+sparcling_cas_tol_v4/metabric/51	symptômes, atteinte
+sparcling_cas_tol_v4/metabric/373	HER
+sparcling_cas_tol_v4/metabric/165	tumorectomie, récidive, Carcinome
+sparcling_cas_tol_v4/metabric/135	Toxicités
+sparcling_cas_tol_v4/metabric/499	chimiothérapie, hormonothérapie
+sparcling_cas_tol_v4/metabric/620	Toxicités
+sparcling_cas_tol_v4/metabric/510	Hypertension
+sparcling_cas_tol_v4/metabric/676	Diagnostic, métastases, symptômes, pneumonite
+sparcling_cas_tol_v4/metabric/613	HTA, complication, Toxicités
+sparcling_cas_tol_v4/metabric/483	mucosite, Toxicités
+sparcling_cas_tol_v4/metabric/494	Toxicités
+sparcling_cas_tol_v4/metabric/579	hypertension, chimiothérapie
+sparcling_cas_tol_v4/metabric/83	Toxicités
+sparcling_cas_tol_v4/metabric/313	Toxicités, Eczéma
+sparcling_cas_tol_v4/metabric/580	tumorectomie, atteinte
+sparcling_cas_tol_v4/metabric/67	Toxicités
+sparcling_cas_tol_v4/metabric/12	Toxicités
+sparcling_cas_tol_v4/metabric/140	dermatite, récidive
+sparcling_cas_tol_v4/metabric/365	Dermatite
+sparcling_cas_tol_v4/metabric/98	symptômes, complication, Toxicités
+sparcling_cas_tol_v4/metabric/52	mucosite, Toxicités, Hémato
+sparcling_cas_tol_v4/metabric/596	Diagnostic, chimiothérapie, symptômes
+sparcling_cas_tol_v4/metabric/15	Dermatite
+sparcling_cas_tol_v4/metabric/106	Toxicités
+sparcling_cas_tol_v4/metabric/211	mucosite, diarrhée, Toxicités
+sparcling_cas_tol_v4/metabric/658	Toxicités
+sparcling_cas_tol_v4/metabric/557	Toxicités
+sparcling_cas_tol_v4/metabric/385	Toxicités
+sparcling_cas_tol_v4/metabric/359	Toxicités
+sparcling_cas_tol_v4/metabric/257	Toxicités, dermatite
+sparcling_cas_tol_v4/metabric/353	Toxicités
+sparcling_cas_tol_v4/metabric/316	Toxicités
+sparcling_cas_tol_v4/metabric/192	pneumonite, Toxicités, rosacée
+sparcling_cas_tol_v4/metabric/362	Toxicités
+sparcling_cas_tol_v4/metabric/687	Toxicités
+sparcling_cas_tol_v4/metabric/262	symptômes
+sparcling_cas_tol_v4/metabric/346	Toxicités
+sparcling_cas_tol_v4/metabric/399	Toxicités
+sparcling_cas_tol_v4/metabric/232	Toxicités, lymphangite
+sparcling_cas_tol_v4/metabric/175	Toxicités, Épithélie
+sparcling_cas_tol_v4/seer/599	tumorectomie, récidive, symptômes
+sparcling_cas_tol_v4/seer/513	HER, récidive
+sparcling_cas_tol_v4/seer/127	symptômes
+sparcling_cas_tol_v4/seer/472	symptômes
+sparcling_cas_tol_v4/seer/666	symptômes
+sparcling_cas_tol_v4/seer/421	symptômes
+sparcling_cas_tol_v4/seer/557	dermatite
+sparcling_cas_tol_v4/seer/392	métastase
+sparcling_cas_tol_v4/seer/642	récidive
+sparcling_cas_tol_v4/seer/222	complication
+sparcling_cas_tol_v4/seer/490	métastase
+sparcling_cas_tol_v4/seer/240	symptômes
+sparcling_cas_tol_v4/seer/246	Hémato
+sparcling_cas_tol_v4/seer/466	Dermatite
+sparcling_cas_tol_v4/seer/208	récidive, dermatite
+sparcling_cas_tol_v4/seer/339	Toxicités
+sparcling_cas_tol_v4/seer/20	Toxicités, Dermatite
+sparcling_cas_tol_v4/seer/390	hiperpigmentation
+sparcling_cas_tol_v4/seer/134	nécrose
+sparcling_cas_tol_v4/seer/461	Dermatite
+sparcling_cas_tol_v4/seer/523	pneumonite
+sparcling_cas_tol_v4/seer/124	Chimiothérapie
+sparcling_cas_tol_v4/seer/273	lymphangite
+sparcling_cas_tol_v4/seer/429	Hématoéducation
+sparcling_cas_tol_v4/seer/448	symptômes, complication
+sparcling_cas_tol_v4/seer/455	pneumonite, myocardite
+sparcling_cas_tol_v4/seer/383	Toxicités
+sparcling_cas_tol_v4/seer/677	Toxicités
+sparcling_cas_tol_v4/seer/450	atteinte
+sparcling_cas_tol_v4/seer/681	dermatite
+sparcling_cas_tol_v4/seer/381	dermatite
+sparcling_cas_tol_v4/seer/587	complication
+sparcling_cas_tol_v4/seer/165	symptômes
+sparcling_cas_tol_v4/seer/257	symptômes
+sparcling_cas_tol_v4/seer/484	antalgiques
+sparcling_cas_tol_v4/seer/6	Lymphangite
+sparcling_cas_tol_v4/seer/627	Chimiothérapie
+sparcling_cas_tol_v4/seer/566	Toxicités, Pectoralité
+sparcling_cas_tol_v4/seer/476	symptômes
+sparcling_cas_tol_v4/seer/267	dermatite
+sparcling_cas_tol_v4/seer/359	dermatite, métastases
+sparcling_cas_tol_v4/seer/638	épithélie
+sparcling_cas_tol_v4/seer/440	asymptomatique
+sparcling_cas_tol_v4/seer/173	antalgique, tumorectomie
+sparcling_cas_tol_v4/seer/547	Hémorragie
+sparcling_cas_tol_v4/seer/556	atteinte
+sparcling_cas_tol_v4/seer/186	fracture
+sparcling_cas_tol_v4/seer/285	Lymphangite
+sparcling_cas_tol_v4/seer/605	symptômes
+sparcling_cas_tol_v4/seer/128	lymphangite
+sparcling_cas_tol_v4/seer/197	pneumonite, cardiotoxicité
+sparcling_cas_tol_v4/seer/236	Hémato
+sparcling_cas_tol_v4/seer/489	gonflement
+sparcling_cas_tol_v4/seer/16	tumorectomie, symptômes
+sparcling_cas_tol_v4/seer/354	métastases
+sparcling_cas_tol_v4/seer/441	Toxicités
+sparcling_cas_tol_v4/seer/35	dermatite, pneumonite
+sparcling_cas_tol_v4/seer/357	mucosite
+sparcling_cas_tol_v4/seer/107	symptômes
+sparcling_cas_tol_v4/seer/497	pneumonite
+sparcling_cas_tol_v4/seer/446	métastase
+sparcling_cas_tol_v4/seer/119	métastase, métastases, dermatite
+sparcling_cas_tol_v4/seer/167	Dermatite, chimiothérapie
+sparcling_cas_tol_v4/seer/162	atteinte
+sparcling_cas_tol_v4/seer/478	dermoprotection, symptômes
+sparcling_cas_tol_v4/seer/402	symptômes
+sparcling_cas_tol_v4/seer/598	tumorectomie, atteinte
+sparcling_cas_tol_v4/seer/646	symptômes
+sparcling_cas_tol_v4/seer/327	Toxicités, Chimiothérapie
+sparcling_cas_tol_v4/seer/692	asymptomatique
+sparcling_cas_tol_v4/seer/617	symptômes
+sparcling_cas_tol_v4/seer/314	symptômes
+sparcling_cas_tol_v4/seer/83	dermatite
+sparcling_cas_tol_v4/seer/38	tumorectomie, ganglions
+sparcling_cas_tol_v4/seer/549	Toxicités
+sparcling_cas_tol_v4/seer/674	Toxicités
+sparcling_cas_tol_v4/seer/517	Dermatite
+sparcling_cas_tol_v4/seer/170	atteinte
+sparcling_cas_tol_v4/seer/53	dermatite
+sparcling_cas_tol_v4/seer/331	Lymphangite
+sparcling_cas_tol_v4/seer/151	symptômes
+sparcling_cas_tol_v4/seer/112	atteinte
+sparcling_cas_tol_v4/seer/114	HER
+sparcling_cas_tol_v4/seer/192	Lymphangite
+sparcling_cas_tol_v4/seer/564	Toxicités, Mammographie
+sparcling_cas_tol_v4/seer/234	dermatite, métastases
+sparcling_cas_tol_v4/seer/320	Toxicités
+sparcling_cas_tol_v4/seer/94	atteinte
+sparcling_cas_tol_v4/seer/244	Toxicités, Fatigues
+sparcling_cas_tol_v4/seer/32	tumorectomie, dermatite
+sparcling_cas_tol_v4/seer/49	Toxicités
+sparcling_cas_tol_v4/seer/360	Toxicités
+sparcling_cas_tol_v4/seer/615	métastase
+sparcling_cas_tol_v4/seer/675	atteinte
+sparcling_cas_tol_v4/seer/302	Toxicités
+sparcling_cas_tol_v4/seer/673	tumorectomie, dermatite, lymphangite
+sparcling_cas_tol_v4/seer/68	erythematosclérose
+sparcling_cas_tol_v4/seer/690	dermatite
+sparcling_cas_tol_v4/seer/264	Toxicités
+sparcling_cas_tol_v4/seer/610	symptômes
+sparcling_cas_tol_v4/seer/380	Toxicités
+sparcling_cas_tol_v4/seer/621	Dermatite, Toxicités
+sparcling_cas_tol_v4/seer/51	mucosite, Toxicités
+sparcling_cas_tol_v4/seer/225	Toxicités
+sparcling_cas_tol_v4/seer/301	Dermatite
+sparcling_cas_tol_v4/seer/588	dermatite, Toxicités
+sparcling_cas_tol_v4/seer/125	récidive, tumorectomie, chimiothérapie
+sparcling_cas_tol_v4/seer/473	HER, Hyperémie
+sparcling_cas_tol_v4/seer/552	Toxicités
+sparcling_cas_tol_v4/seer/129	leucopénie, Eczéma
+sparcling_cas_tol_v4/seer/439	Toxicités, Chimiothérapie
+sparcling_cas_tol_v4/seer/525	atteinte, erythema
+sparcling_cas_tol_v4/seer/694	symptômes
+sparcling_cas_tol_v4/seer/433	récidive, tumorectomie, métastase
+sparcling_cas_tol_v4/seer/31	dermatose
+sparcling_cas_tol_v4/seer/80	métastases
+sparcling_cas_tol_v4/seer/149	Toxicités
+sparcling_cas_tol_v4/seer/295	dermatite
+sparcling_cas_tol_v4/seer/223	nécrose
+sparcling_cas_tol_v4/seer/106	symptômes
+sparcling_cas_tol_v4/seer/378	Toxicités
+sparcling_cas_tol_v4/seer/386	Toxicités
+sparcling_cas_tol_v4/seer/44	Toxicités
+sparcling_cas_tol_v4/seer/172	Toxicités
+sparcling_cas_tol_v4/seer/371	dermatose
+sparcling_cas_tol_v4/seer/209	hypertension, tumorectomie
+sparcling_cas_tol_v4/seer/388	métastase
+sparcling_cas_tol_v4/seer/178	dermatite
+sparcling_cas_tol_v4/seer/520	Diagnostic
+sparcling_cas_tol_v4/seer/608	toxicités
+sparcling_cas_tol_v4/seer/505	atteinte
+sparcling_cas_tol_v4/seer/425	chimiothérapie
+sparcling_cas_tol_v4/seer/227	Toxicités
+sparcling_cas_tol_v4/seer/416	tumorectomie
+sparcling_cas_tol_v4/seer/600	gonflement, Toxicités
+sparcling_cas_tol_v4/seer/226	Chirurgie, Étalement, pneumonite
+sparcling_cas_tol_v4/seer/698	pneumonite
+sparcling_cas_tol_v4/seer/543	métastases
+sparcling_cas_tol_v4/seer/334	mucosite
+sparcling_cas_tol_v4/seer/409	mucosite
+sparcling_cas_tol_v4/seer/502	ganglions, dermatite, pneumonite
+sparcling_cas_tol_v4/seer/596	dermatite
+sparcling_cas_tol_v4/seer/614	lymphangite
+sparcling_cas_tol_v4/seer/474	tumorectomie
+sparcling_cas_tol_v4/seer/15	pneumonite, mucosite
+sparcling_cas_tol_v4/seer/668	Toxicités
+sparcling_cas_tol_v4/seer/76	séquelle
+sparcling_cas_tol_v4/seer/216	Eczéma
+sparcling_cas_tol_v4/seer/510	dermatite, nécrose
+sparcling_cas_tol_v4/seer/532	Dermatite, Toxicités
+sparcling_cas_tol_v4/seer/632	dermatite, pneumonite, cardiotoxicité, Chimiothérapie
+sparcling_cas_tol_v4/seer/117	Toxicités, Dermatite
+sparcling_cas_tol_v4/seer/530	Toxicités
+sparcling_cas_tol_v4/seer/91	Toxicités
+sparcling_cas_tol_v4/seer/87	symptômes
+sparcling_cas_tol_v4/seer/607	pneumonite
+sparcling_cas_tol_v4/seer/200	Toxicités
+sparcling_cas_tol_v4/seer/504	Toxicités
+sparcling_cas_tol_v4/seer/256	pneumonite
+sparcling_cas_tol_v4/seer/279	Toxicités, épilation
+sparcling_cas_tol_v4/seer/54	hypertension, tumorectomie, symptômes
+sparcling_cas_tol_v4/seer/560	dermatite
+sparcling_cas_tol_v4/seer/344	Toxicités, Eczéma
+sparcling_cas_tol_v4/seer/160	Tumorectomie
+sparcling_cas_tol_v4/seer/465	hypertension
+sparcling_cas_tol_v4/seer/647	récidive, tumorectomie, pneumonite
+sparcling_cas_tol_v4/seer/310	ganglions
+sparcling_cas_tol_v4/seer/447	Toxicités
+sparcling_cas_tol_v4/seer/317	Toxicités
+sparcling_cas_tol_v4/seer/419	toxicités
+sparcling_cas_tol_v4/seer/155	dermatite
+sparcling_cas_tol_v4/seer/562	RH, Dermatite
+sparcling_cas_tol_v4/seer/492	Toxicités
+sparcling_cas_tol_v4/seer/618	dermatite
+sparcling_cas_tol_v4/seer/422	dermatite
+sparcling_cas_tol_v4/seer/651	symptômes
+sparcling_cas_tol_v4/seer/318	pneumonite
+sparcling_cas_tol_v4/seer/326	Dermatite, Chimiothérapie
+sparcling_cas_tol_v4/seer/679	Toxicités
+sparcling_cas_tol_v4/seer/153	dermatite
+sparcling_cas_tol_v4/seer/684	Toxicités, Dermatite
+sparcling_cas_tol_v4/seer/118	tumorectomie, atteinte
+sparcling_cas_tol_v4/seer/340	Toxicités
+sparcling_cas_tol_v4/seer/423	Toxicités
+sparcling_cas_tol_v4/seer/479	ulcérations, dermatite
+sparcling_cas_tol_v4/seer/678	dermatite
+sparcling_cas_tol_v4/seer/65	modification
+sparcling_cas_tol_v4/seer/458	Toxicités
+sparcling_cas_tol_v4/seer/545	Toxicités
+sparcling_cas_tol_v4/seer/297	complication
+sparcling_cas_tol_v4/seer/697	tumorectomie
+sparcling_cas_tol_v4/seer/640	Toxicités
+sparcling_cas_tol_v4/seer/570	Toxicités
+sparcling_cas_tol_v4/seer/428	alerte
+sparcling_cas_tol_v4/seer/635	Toxicités
+sparcling_cas_tol_v4/seer/66	atteinte, tumorectomie
+sparcling_cas_tol_v4/seer/396	métastases
+sparcling_cas_tol_v4/seer/637	Toxicités
+sparcling_cas_tol_v4/seer/95	pneumonite, Toxicités
+sparcling_cas_tol_v4/seer/188	dermatite
+sparcling_cas_tol_v4/seer/676	Toxicités
+sparcling_cas_tol_v4/seer/86	atteinte
+sparcling_cas_tol_v4/seer/384	Toxicités
+sparcling_cas_tol_v4/seer/294	dermatite
+sparcling_cas_tol_v4/seer/62	diarrhée, mucosite, Toxicités, Chimiothérapie
+sparcling_cas_tol_v4/seer/258	tumorectomie, atteinte, dermatite
+sparcling_cas_tol_v4/seer/338	pneumonite, Toxicités
+sparcling_cas_tol_v4/seer/265	carcinome
+sparcling_cas_tol_v4/seer/220	Toxicités
+sparcling_cas_tol_v4/seer/166	Toxicités, Dermatite
+sparcling_cas_tol_v4/seer/367	Toxicités
+sparcling_cas_tol_v4/seer/266	Toxicités
+sparcling_cas_tol_v4/seer/322	Dermatite
+sparcling_cas_tol_v4/seer/45	récidive
+sparcling_cas_tol_v4/seer/374	Toxicités
+sparcling_cas_tol_v4/seer/177	Toxicités, hydrique
+sparcling_cas_tol_v4/seer/631	Toxicités
+sparcling_cas_tol_v4/seer/471	pneumonite
+sparcling_cas_tol_v4/seer/199	Toxicités, dermatite
+sparcling_cas_tol_v4/seer/572	ganglions, tumorectomie
+sparcling_cas_tol_v4/seer/97	Toxicités
+sparcling_cas_tol_v4/seer/487	Toxicités
+sparcling_cas_tol_v4/seer/321	mucosite, diarrhée, pneumonite
+sparcling_cas_tol_v4/seer/494	dermatite
+sparcling_cas_tol_v4/seer/108	symptômes
+sparcling_cas_tol_v4/seer/671	Dermatite
+sparcling_cas_tol_v4/seer/40	Eczéma
+sparcling_cas_tol_v4/seer/277	Toxicités, Cutanées
+sparcling_cas_tol_v4/seer/260	dermatite
+sparcling_cas_tol_v4/seer/311	Toxicités
+sparcling_cas_tol_v4/seer/548	dermatite
+sparcling_cas_tol_v4/seer/436	alerte
+sparcling_cas_tol_v4/seer/488	Toxicités
+sparcling_cas_tol_v4/seer/462	Toxicités
+sparcling_cas_tol_v4/seer/546	Toxicités
+sparcling_cas_tol_v4/seer/24	dermatite
+sparcling_cas_tol_v4/seer/147	toxicités, pneumonite
+sparcling_cas_tol_v4/seer/8	Absente
+sparcling_cas_tol_v4/seer/645	Toxicités
+sparcling_cas_tol_v4/seer/399	Toxicités
+sparcling_cas_tol_v4/seer/210	complication
+sparcling_cas_tol_v4/seer/28	HER, tumeur
+sparcling_cas_tol_v4/seer/366	Toxicités
+sparcling_cas_tol_v4/seer/456	Toxicités
+sparcling_cas_tol_v4/seer/233	Toxicités, Dermatite
+sparcling_cas_tol_te/metabric/452	symptômes
+sparcling_cas_tol_te/metabric/224	symptômes
+sparcling_cas_tol_te/metabric/13	symptômes
+sparcling_cas_tol_te/metabric/62	symptômes
+sparcling_cas_tol_te/metabric/77	complication
+sparcling_cas_tol_te/metabric/546	dermatite
+sparcling_cas_tol_te/metabric/598	HER
+sparcling_cas_tol_te/metabric/109	symptômes
+sparcling_cas_tol_te/metabric/35	symptômes
+sparcling_cas_tol_te/metabric/185	symptômes
+sparcling_cas_tol_te/metabric/64	symptômes
+sparcling_cas_tol_te/metabric/63	symptômes
+sparcling_cas_tol_te/metabric/624	Toxicités
+sparcling_cas_tol_te/metabric/99	symptômes
+sparcling_cas_tol_te/metabric/334	symptômes, complication
+sparcling_cas_tol_te/metabric/69	Dermatite, pneumonite
+sparcling_cas_tol_te/metabric/352	dermatite
+sparcling_cas_tol_te/metabric/272	mucosite
+sparcling_cas_tol_te/metabric/142	symptômes
+sparcling_cas_tol_te/metabric/548	complication
+sparcling_cas_tol_te/metabric/41	pneumonite
+sparcling_cas_tol_te/metabric/367	symptômes
+sparcling_cas_tol_te/metabric/48	symptômes
+sparcling_cas_tol_te/metabric/72	infection
+sparcling_cas_tol_te/metabric/550	symptômes, Toxicités
+sparcling_cas_tol_te/metabric/323	symptômes
+sparcling_cas_tol_te/metabric/642	dermatite, pneumonite
+sparcling_cas_tol_te/metabric/330	dermatite
+sparcling_cas_tol_te/metabric/369	complication
+sparcling_cas_tol_te/metabric/466	symptômes
+sparcling_cas_tol_te/metabric/17	atteinte
+sparcling_cas_tol_te/metabric/205	tumorectomie, symptômes, toxicités
+sparcling_cas_tol_te/metabric/33	symptômes, complication
+sparcling_cas_tol_te/metabric/50	récidive, hypertension, hypofractionnement
+sparcling_cas_tol_te/metabric/522	symptômes
+sparcling_cas_tol_te/metabric/101	symptômes
+sparcling_cas_tol_te/metabric/382	Eczéma
+sparcling_cas_tol_te/metabric/42	symptômes
+sparcling_cas_tol_te/metabric/209	symptômes, toxicités
+sparcling_cas_tol_te/metabric/288	Hémorragie
+sparcling_cas_tol_te/metabric/578	hypofractionnement
+sparcling_cas_tol_te/metabric/366	Chimiothérapie
+sparcling_cas_tol_te/metabric/0	symptômes
+sparcling_cas_tol_te/metabric/644	symptômes
+sparcling_cas_tol_te/metabric/137	symptômes, complication
+sparcling_cas_tol_te/metabric/173	Eczéma
+sparcling_cas_tol_te/metabric/26	complication
+sparcling_cas_tol_te/metabric/133	symptômes
+sparcling_cas_tol_te/metabric/153	chimiothérapie
+sparcling_cas_tol_te/metabric/415	dermatite
+sparcling_cas_tol_te/metabric/647	symptômes
+sparcling_cas_tol_te/metabric/371	symptômes
+sparcling_cas_tol_te/metabric/616	symptômes
+sparcling_cas_tol_te/metabric/553	Eczéma
+sparcling_cas_tol_te/metabric/532	symptômes
+sparcling_cas_tol_te/metabric/147	symptômes, dermatite
+sparcling_cas_tol_te/metabric/514	HER
+sparcling_cas_tol_te/metabric/659	symptômes
+sparcling_cas_tol_te/metabric/684	tumorectomie, symptômes
+sparcling_cas_tol_te/metabric/53	Toxicités, Dermatite
+sparcling_cas_tol_te/metabric/648	Poitrine, tension, mucosite, diarrhée
+sparcling_cas_tol_te/metabric/649	atteinte, ganglion, hypofractionnement, complication
+sparcling_cas_tol_te/metabric/172	symptômes
+sparcling_cas_tol_te/metabric/416	ER, tumorectomie, hypofractionnement, symptômes
+sparcling_cas_tol_te/metabric/284	symptômes
+sparcling_cas_tol_te/metabric/110	HER, atteinte, complication
+sparcling_cas_tol_te/metabric/163	symptômes
+sparcling_cas_tol_te/metabric/227	Toxicités, Dermatite
+sparcling_cas_tol_te/metabric/303	Antalgiques
+sparcling_cas_tol_te/metabric/618	symptômes
+sparcling_cas_tol_te/metabric/73	Toxicités, Absente, lymphangite
+sparcling_cas_tol_te/metabric/436	complications, lymphangite
+sparcling_cas_tol_te/metabric/543	symptômes
+sparcling_cas_tol_te/metabric/149	Mammographie
+sparcling_cas_tol_te/metabric/484	symptômes
+sparcling_cas_tol_te/metabric/117	symptômes
+sparcling_cas_tol_te/metabric/138	Toxicités
+sparcling_cas_tol_te/metabric/511	symptômes
+sparcling_cas_tol_te/metabric/150	cytopénie
+sparcling_cas_tol_te/metabric/94	symptômes
+sparcling_cas_tol_te/metabric/320	chimiothérapie
+sparcling_cas_tol_te/metabric/517	Dermatite
+sparcling_cas_tol_te/metabric/443	pneumonite
+sparcling_cas_tol_te/metabric/397	symptômes, Dermatite
+sparcling_cas_tol_te/metabric/431	métastases
+sparcling_cas_tol_te/metabric/96	symptômes
+sparcling_cas_tol_te/metabric/214	complication, dermatite, cardiotoxicity
+sparcling_cas_tol_te/metabric/392	symptômes
+sparcling_cas_tol_te/metabric/381	Toxicités, séquelle
+sparcling_cas_tol_te/metabric/497	symptômes
+sparcling_cas_tol_te/metabric/689	Toxicités, Absente
+sparcling_cas_tol_te/metabric/108	pneumonite
+sparcling_cas_tol_te/metabric/357	symptômes
+sparcling_cas_tol_te/metabric/425	Dermatite
+sparcling_cas_tol_te/metabric/355	dermatite
+sparcling_cas_tol_te/metabric/437	Toxicités
+sparcling_cas_tol_te/metabric/254	symptômes, Toxicités
+sparcling_cas_tol_te/metabric/19	Dermatite
+sparcling_cas_tol_te/metabric/539	Eczéma
+sparcling_cas_tol_te/metabric/485	symptômes
+sparcling_cas_tol_te/metabric/92	tumore, HER, chimiothérapie, symptômes
+sparcling_cas_tol_te/metabric/111	pneumonite, Chimiothérapie
+sparcling_cas_tol_te/metabric/693	HER, ganglions
+sparcling_cas_tol_te/metabric/300	HER, tumorectomie, métastase, complication
+sparcling_cas_tol_te/metabric/31	symptômes
+sparcling_cas_tol_te/metabric/471	Toxicités
+sparcling_cas_tol_te/metabric/576	HER, métastasis, chimiothérapie, symptômes, lymphangite
+sparcling_cas_tol_te/metabric/122	épithélie
+sparcling_cas_tol_te/metabric/525	récidive
+sparcling_cas_tol_te/metabric/123	Toxicités
+sparcling_cas_tol_te/metabric/88	symptômes, Toxicités
+sparcling_cas_tol_te/metabric/314	lymphangite, névrite
+sparcling_cas_tol_te/metabric/422	dermatite
+sparcling_cas_tol_te/metabric/46	symptômes
+sparcling_cas_tol_te/metabric/312	pneumonite
+sparcling_cas_tol_te/metabric/691	pneumonite, cardiotoxicité
+sparcling_cas_tol_te/metabric/154	Toxicités
+sparcling_cas_tol_te/metabric/558	Toxicités
+sparcling_cas_tol_te/metabric/335	ganglion, dermatite
+sparcling_cas_tol_te/metabric/278	dermatite
+sparcling_cas_tol_te/metabric/322	ER, HER, toxinités
+sparcling_cas_tol_te/metabric/132	symptômes, Toxicités
+sparcling_cas_tol_te/metabric/189	complication
+sparcling_cas_tol_te/metabric/528	Toxicités
+sparcling_cas_tol_te/metabric/627	dermatite
+sparcling_cas_tol_te/metabric/414	Chimiothérapie
+sparcling_cas_tol_te/metabric/121	chimiothérapie
+sparcling_cas_tol_te/metabric/652	symptômes, rosacée, pneumonite
+sparcling_cas_tol_te/metabric/375	métastases, métastase
+sparcling_cas_tol_te/metabric/387	Dermatite
+sparcling_cas_tol_te/metabric/244	dermatite
+sparcling_cas_tol_te/metabric/274	symptômes
+sparcling_cas_tol_te/metabric/338	dermatite
+sparcling_cas_tol_te/metabric/325	complications
+sparcling_cas_tol_te/metabric/586	ILC, symptômes
+sparcling_cas_tol_te/metabric/407	ganglion
+sparcling_cas_tol_te/metabric/152	métastasis, symptômes, pneumonite
+sparcling_cas_tol_te/metabric/628	dermatose
+sparcling_cas_tol_te/metabric/168	Toxicités
+sparcling_cas_tol_te/metabric/66	complication
+sparcling_cas_tol_te/metabric/489	complications
+sparcling_cas_tol_te/metabric/259	Toxicités
+sparcling_cas_tol_te/metabric/270	Toxicités
+sparcling_cas_tol_te/metabric/545	Chimiothérapie
+sparcling_cas_tol_te/metabric/2	symptômes
+sparcling_cas_tol_te/metabric/549	Dermatite
+sparcling_cas_tol_te/metabric/594	Toxicités
+sparcling_cas_tol_te/metabric/617	asymptomatique, Toxicités
+sparcling_cas_tol_te/metabric/27	dermatite
+sparcling_cas_tol_te/metabric/623	Hémorragie
+sparcling_cas_tol_te/metabric/351	chimiothérapie
+sparcling_cas_tol_te/metabric/91	HER
+sparcling_cas_tol_te/metabric/413	HER, dermatite
+sparcling_cas_tol_te/metabric/104	Toxicités
+sparcling_cas_tol_te/metabric/388	érysème, Toxicités
+sparcling_cas_tol_te/metabric/197	Toxicités
+sparcling_cas_tol_te/metabric/23	Chimiothérapie
+sparcling_cas_tol_te/metabric/408	complication
+sparcling_cas_tol_te/metabric/540	tumeur, tumorectomie
+sparcling_cas_tol_te/metabric/672	symptômes, tension
+sparcling_cas_tol_te/metabric/317	cardiotoxicity
+sparcling_cas_tol_te/metabric/193	complication
+sparcling_cas_tol_te/metabric/289	symptômes
+sparcling_cas_tol_te/metabric/253	Toxicités
+sparcling_cas_tol_te/metabric/498	symptômes
+sparcling_cas_tol_te/metabric/86	complications
+sparcling_cas_tol_te/metabric/206	Hémorragie
+sparcling_cas_tol_te/metabric/374	tumeur
+sparcling_cas_tol_te/metabric/619	nécrose
+sparcling_cas_tol_te/metabric/194	toxicités, métastases
+sparcling_cas_tol_te/metabric/260	atteinte, métastases
+sparcling_cas_tol_te/metabric/151	complication, Toxicités
+sparcling_cas_tol_te/metabric/348	dermatite
+sparcling_cas_tol_te/metabric/661	Chimiothérapie
+sparcling_cas_tol_te/metabric/283	symptômes
+sparcling_cas_tol_te/metabric/267	symptômes
+sparcling_cas_tol_te/metabric/275	Toxicités
+sparcling_cas_tol_te/metabric/641	Toxicités, chimiothérapie
+sparcling_cas_tol_te/metabric/683	pN, complication
+sparcling_cas_tol_te/metabric/487	chimiothérapie
+sparcling_cas_tol_te/metabric/285	asymptomatique
+sparcling_cas_tol_te/metabric/645	chimiothérapie
+sparcling_cas_tol_te/metabric/458	dermatite
+sparcling_cas_tol_te/metabric/562	Eczéma
+sparcling_cas_tol_te/metabric/650	Chimiothérapie
+sparcling_cas_tol_te/metabric/295	HER
+sparcling_cas_tol_te/metabric/327	Chimiothérapie
+sparcling_cas_tol_te/metabric/273	symptômes
+sparcling_cas_tol_te/metabric/434	tumorectomie, atteinte, symptômes, rosacée, pneumonite
+sparcling_cas_tol_te/metabric/293	symptômes
+sparcling_cas_tol_te/metabric/290	dermatite
+sparcling_cas_tol_te/metabric/169	tumorectomie
+sparcling_cas_tol_te/metabric/309	Toxicités
+sparcling_cas_tol_te/metabric/621	Toxicités
+sparcling_cas_tol_te/metabric/83	Toxicités
+sparcling_cas_tol_te/metabric/203	Toxicités
+sparcling_cas_tol_te/metabric/570	Toxicités
+sparcling_cas_tol_te/metabric/238	Diagnostic, chimiothérapie
+sparcling_cas_tol_te/metabric/633	dermatite
+sparcling_cas_tol_te/metabric/674	Toxicités
+sparcling_cas_tol_te/metabric/60	hypofractionnement
+sparcling_cas_tol_te/metabric/310	Toxicités, Absente
+sparcling_cas_tol_te/metabric/220	Toxicités
+sparcling_cas_tol_te/metabric/287	adénopathie, HER
+sparcling_cas_tol_te/metabric/21	Toxicités, Hémato
+sparcling_cas_tol_te/metabric/264	atteinte
+sparcling_cas_tol_te/metabric/376	Toxicités
+sparcling_cas_tol_te/metabric/699	Toxicités, Eczéma
+sparcling_cas_tol_te/metabric/24	diarrhée, mucosite, pneumonite, Toxicités
+sparcling_cas_tol_te/metabric/654	Toxicités
+sparcling_cas_tol_te/metabric/250	Toxicités, Épithélie
+sparcling_cas_tol_te/metabric/56	métastases, HER, atteinte, dermatite
+sparcling_cas_tol_te/metabric/188	Toxicités
+sparcling_cas_tol_te/metabric/339	récidive, hypertension, pneumonite
+sparcling_cas_tol_te/metabric/483	Toxicités
+sparcling_cas_tol_te/metabric/280	neuropathie, Toxicités
+sparcling_cas_tol_te/metabric/276	chimiothérapie, symptômes, complication
+sparcling_cas_tol_te/metabric/146	Toxicités
+sparcling_cas_tol_te/metabric/518	métastases, tumorectomie
+sparcling_cas_tol_te/metabric/12	dermatite, Toxicités
+sparcling_cas_tol_te/metabric/468	Chimiothérapie
+sparcling_cas_tol_te/metabric/646	Toxicités
+sparcling_cas_tol_te/metabric/676	tumorectomie, Diagnostic, symptômes
+sparcling_cas_tol_te/metabric/140	métastases, dermatite
+sparcling_cas_tol_te/metabric/40	séquelle
+sparcling_cas_tol_te/metabric/342	Toxicités
+sparcling_cas_tol_te/metabric/200	symptômes, Toxicités
+sparcling_cas_tol_te/metabric/526	omise
+sparcling_cas_tol_te/metabric/360	Toxicités
+sparcling_cas_tol_te/metabric/657	Toxicités
+sparcling_cas_tol_te/metabric/265	Toxicités
+sparcling_cas_tol_te/metabric/286	Toxicités
+sparcling_cas_tol_te/metabric/569	Toxicités
+sparcling_cas_tol_te/metabric/396	Toxicités, Eczéma
+sparcling_cas_tol_te/metabric/596	atteinte, chimiothérapie, symptômes
+sparcling_cas_tol_te/metabric/635	ILC, HER, atteinte, dermatite
+sparcling_cas_tol_te/metabric/52	mucosite
+sparcling_cas_tol_te/metabric/251	pneumonite
+sparcling_cas_tol_te/metabric/118	dermatite
+sparcling_cas_tol_te/metabric/332	Toxicités
+sparcling_cas_tol_te/metabric/613	hypertension, adénopathie, Toxicités, séquelles, symptôme
+sparcling_cas_tol_te/metabric/298	épithéliolyse
+sparcling_cas_tol_te/metabric/494	mucosite, Toxicités, pneumonite
+sparcling_cas_tol_te/metabric/453	chimiothérapie, symptômes
+sparcling_cas_tol_te/metabric/135	Toxicités
+sparcling_cas_tol_te/metabric/424	dermatite
+sparcling_cas_tol_te/metabric/591	Toxicités, Absente
+sparcling_cas_tol_te/metabric/100	Toxicités
+sparcling_cas_tol_te/metabric/239	HER, métastases, dermatite
+sparcling_cas_tol_te/metabric/164	Toxicités, Dermatite
+sparcling_cas_tol_te/metabric/630	symptômes
+sparcling_cas_tol_te/metabric/651	Toxicités, Chimiothérapie
+sparcling_cas_tol_te/metabric/313	Toxicités
+sparcling_cas_tol_te/metabric/67	Toxicités, Dermatite, lymphangite
+sparcling_cas_tol_te/metabric/450	Toxicités, pneumonite
+sparcling_cas_tol_te/metabric/620	Toxicités
+sparcling_cas_tol_te/metabric/218	symptômes, toxicités
+sparcling_cas_tol_te/metabric/609	Absente
+sparcling_cas_tol_te/metabric/379	Toxicités
+sparcling_cas_tol_te/metabric/165	tumeur, atteinte, séquelle
+sparcling_cas_tol_te/metabric/579	hypertension, récidive
+sparcling_cas_tol_te/metabric/510	symptômes
+sparcling_cas_tol_te/metabric/180	Toxicités
+sparcling_cas_tol_te/metabric/426	Toxicités
+sparcling_cas_tol_te/metabric/582	hypofractionnement
+sparcling_cas_tol_te/metabric/571	dermatite, pneumonite
+sparcling_cas_tol_te/metabric/25	Toxicités
+sparcling_cas_tol_te/metabric/15	symptômes
+sparcling_cas_tol_te/metabric/513	dermatite
+sparcling_cas_tol_te/metabric/211	Toxicités
+sparcling_cas_tol_te/metabric/257	Toxicités
+sparcling_cas_tol_te/metabric/354	neuropathie
+sparcling_cas_tol_te/metabric/362	Toxicités
+sparcling_cas_tol_te/metabric/106	Toxicités
+sparcling_cas_tol_te/metabric/316	antihistaminiques, Toxicités
+sparcling_cas_tol_te/metabric/262	symptômes, chimiothérapie
+sparcling_cas_tol_te/metabric/658	lymphangite
+sparcling_cas_tol_te/metabric/353	Epithélie, Toxicités
+sparcling_cas_tol_te/metabric/687	Toxicités, rosacée, chimiothérapie
+sparcling_cas_tol_te/metabric/656	Toxicités
+sparcling_cas_tol_te/metabric/359	Toxicités
+sparcling_cas_tol_te/metabric/232	diarrhée, vomissement, mucosite, hématurie, Toxicités
+sparcling_cas_tol_te/metabric/346	Toxicités
+sparcling_cas_tol_te/metabric/399	Toxicités, Epilation
+sparcling_cas_tol_te/metabric/175	Toxicités
+sparcling_cas_tol_te/seer/642	récidive
+sparcling_cas_tol_te/seer/442	symptômes
+sparcling_cas_tol_te/seer/513	HT
+sparcling_cas_tol_te/seer/189	symptômes
+sparcling_cas_tol_te/seer/240	symptômes
+sparcling_cas_tol_te/seer/150	Hémorragie
+sparcling_cas_tol_te/seer/557	dermatite
+sparcling_cas_tol_te/seer/599	tumorectomie
+sparcling_cas_tol_te/seer/455	pneumonite, neuropathie
+sparcling_cas_tol_te/seer/464	symptômes
+sparcling_cas_tol_te/seer/381	complication
+sparcling_cas_tol_te/seer/667	métastases, atteinte, dermatite
+sparcling_cas_tol_te/seer/194	symptômes
+sparcling_cas_tol_te/seer/491	dermatite
+sparcling_cas_tol_te/seer/568	symptômes
+sparcling_cas_tol_te/seer/36	symptômes
+sparcling_cas_tol_te/seer/205	métastase
+sparcling_cas_tol_te/seer/96	séquelles
+sparcling_cas_tol_te/seer/361	dermatite, symptômes
+sparcling_cas_tol_te/seer/527	symptômes
+sparcling_cas_tol_te/seer/663	symptômes
+sparcling_cas_tol_te/seer/652	symptômes
+sparcling_cas_tol_te/seer/466	symptômes, Dermatite
+sparcling_cas_tol_te/seer/59	symptômes
+sparcling_cas_tol_te/seer/159	récidive
+sparcling_cas_tol_te/seer/275	Chimiothérapie
+sparcling_cas_tol_te/seer/10	tumorectomie
+sparcling_cas_tol_te/seer/165	symptômes
+sparcling_cas_tol_te/seer/661	complication
+sparcling_cas_tol_te/seer/152	complication
+sparcling_cas_tol_te/seer/463	leucopénie
+sparcling_cas_tol_te/seer/641	symptômes
+sparcling_cas_tol_te/seer/349	symptômes
+sparcling_cas_tol_te/seer/441	Toxicités, Absente
+sparcling_cas_tol_te/seer/198	complication
+sparcling_cas_tol_te/seer/71	symptômes
+sparcling_cas_tol_te/seer/167	Dermatite
+sparcling_cas_tol_te/seer/662	symptômes
+sparcling_cas_tol_te/seer/128	symptômes
+sparcling_cas_tol_te/seer/669	dermatite, hyperpigmentations
+sparcling_cas_tol_te/seer/385	symptômes
+sparcling_cas_tol_te/seer/46	symptômes
+sparcling_cas_tol_te/seer/480	symptômes
+sparcling_cas_tol_te/seer/444	symptômes
+sparcling_cas_tol_te/seer/173	symptômes
+sparcling_cas_tol_te/seer/514	complication
+sparcling_cas_tol_te/seer/569	dermatite
+sparcling_cas_tol_te/seer/383	Toxicités
+sparcling_cas_tol_te/seer/267	alerte
+sparcling_cas_tol_te/seer/681	pneumonite
+sparcling_cas_tol_te/seer/26	récurrence
+sparcling_cas_tol_te/seer/408	complication
+sparcling_cas_tol_te/seer/434	dermatite
+sparcling_cas_tol_te/seer/126	pneumonite, neuropathie
+sparcling_cas_tol_te/seer/540	symptômes
+sparcling_cas_tol_te/seer/255	dermatite, complication
+sparcling_cas_tol_te/seer/418	diarrhée
+sparcling_cas_tol_te/seer/78	complication
+sparcling_cas_tol_te/seer/339	Toxicités
+sparcling_cas_tol_te/seer/353	cardiotoxicité, dermatite
+sparcling_cas_tol_te/seer/61	symptômes
+sparcling_cas_tol_te/seer/646	dermatite, toxicités
+sparcling_cas_tol_te/seer/139	dermatite
+sparcling_cas_tol_te/seer/602	complication
+sparcling_cas_tol_te/seer/625	nécrose
+sparcling_cas_tol_te/seer/290	complication
+sparcling_cas_tol_te/seer/35	pneumonite
+sparcling_cas_tol_te/seer/0	symptômes
+sparcling_cas_tol_te/seer/402	symptômes, pneumonite
+sparcling_cas_tol_te/seer/476	récidive, métastases, symptômes
+sparcling_cas_tol_te/seer/134	symptômes
+sparcling_cas_tol_te/seer/316	dermatite
+sparcling_cas_tol_te/seer/375	symptômes
+sparcling_cas_tol_te/seer/659	symptômes
+sparcling_cas_tol_te/seer/470	Hémorragie
+sparcling_cas_tol_te/seer/23	Toxicités
+sparcling_cas_tol_te/seer/170	pneumonite, mucosite, neutropénie
+sparcling_cas_tol_te/seer/58	complication, dermatite
+sparcling_cas_tol_te/seer/70	symptômes
+sparcling_cas_tol_te/seer/530	Toxicités
+sparcling_cas_tol_te/seer/200	Toxicités, Dermatite
+sparcling_cas_tol_te/seer/448	symptômes
+sparcling_cas_tol_te/seer/303	chimiothérapie
+sparcling_cas_tol_te/seer/520	tumorectomie, hypofractionnement
+sparcling_cas_tol_te/seer/407	pneumonite, myocardite
+sparcling_cas_tol_te/seer/575	asymptomatique
+sparcling_cas_tol_te/seer/88	symptômes
+sparcling_cas_tol_te/seer/89	complication
+sparcling_cas_tol_te/seer/689	symptômes
+sparcling_cas_tol_te/seer/371	Toxicités, Dermatite
+sparcling_cas_tol_te/seer/469	mucosite
+sparcling_cas_tol_te/seer/314	rosacée
+sparcling_cas_tol_te/seer/354	métastase, complication
+sparcling_cas_tol_te/seer/588	Toxicités
+sparcling_cas_tol_te/seer/608	symptômes
+sparcling_cas_tol_te/seer/38	tumorectomie
+sparcling_cas_tol_te/seer/180	Toxicités, asymptomatique
+sparcling_cas_tol_te/seer/497	complication, dermatite, pneumonite
+sparcling_cas_tol_te/seer/334	Toxicités
+sparcling_cas_tol_te/seer/192	pneumonite
+sparcling_cas_tol_te/seer/119	rosacée, nécrose
+sparcling_cas_tol_te/seer/433	pN, HER, métastases
+sparcling_cas_tol_te/seer/94	complication
+sparcling_cas_tol_te/seer/81	Hémorragie
+sparcling_cas_tol_te/seer/580	symptômes
+sparcling_cas_tol_te/seer/168	symptômes
+sparcling_cas_tol_te/seer/309	Chimiothérapie
+sparcling_cas_tol_te/seer/482	complication
+sparcling_cas_tol_te/seer/630	pneumonite, mucosite
+sparcling_cas_tol_te/seer/114	récidive
+sparcling_cas_tol_te/seer/132	Leucopénie
+sparcling_cas_tol_te/seer/467	symptômes
+sparcling_cas_tol_te/seer/564	complications
+sparcling_cas_tol_te/seer/598	hypertension
+sparcling_cas_tol_te/seer/611	pneumonite
+sparcling_cas_tol_te/seer/327	Toxicités
+sparcling_cas_tol_te/seer/320	Dermatite
+sparcling_cas_tol_te/seer/157	symptômes
+sparcling_cas_tol_te/seer/137	symptômes, Chimiothérapie
+sparcling_cas_tol_te/seer/295	erythematosclérose
+sparcling_cas_tol_te/seer/87	complication
+sparcling_cas_tol_te/seer/552	larmes
+sparcling_cas_tol_te/seer/615	pneumonite, mucosite, neuropathie
+sparcling_cas_tol_te/seer/125	tumorectomie, invasion, métastases, asymptomatique
+sparcling_cas_tol_te/seer/237	dermatite
+sparcling_cas_tol_te/seer/359	dermatite, métastase
+sparcling_cas_tol_te/seer/185	dermatite, récidive
+sparcling_cas_tol_te/seer/380	complications, Toxicités
+sparcling_cas_tol_te/seer/386	Toxicités
+sparcling_cas_tol_te/seer/621	asymptomatique, RH
+sparcling_cas_tol_te/seer/674	Toxicités, Eczéma
+sparcling_cas_tol_te/seer/500	Lymphangite
+sparcling_cas_tol_te/seer/225	Toxicités
+sparcling_cas_tol_te/seer/544	tumorectomie, hypertension, métastases
+sparcling_cas_tol_te/seer/341	toxicités
+sparcling_cas_tol_te/seer/121	symptômes
+sparcling_cas_tol_te/seer/562	lymphangite
+sparcling_cas_tol_te/seer/670	complication
+sparcling_cas_tol_te/seer/234	dermatite
+sparcling_cas_tol_te/seer/378	Toxicités
+sparcling_cas_tol_te/seer/543	Toxicités, Chimiothérapie
+sparcling_cas_tol_te/seer/549	Toxicités
+sparcling_cas_tol_te/seer/244	Toxicités
+sparcling_cas_tol_te/seer/414	symptômes
+sparcling_cas_tol_te/seer/517	Dermatite
+sparcling_cas_tol_te/seer/333	dermatite
+sparcling_cas_tol_te/seer/525	métastases, récidive
+sparcling_cas_tol_te/seer/360	Toxicités
+sparcling_cas_tol_te/seer/416	nécrose, adénopathie
+sparcling_cas_tol_te/seer/243	Toxicités
+sparcling_cas_tol_te/seer/151	récidive, pneumonite
+sparcling_cas_tol_te/seer/118	tumorectomie, complication
+sparcling_cas_tol_te/seer/93	dermatite
+sparcling_cas_tol_te/seer/673	récidive, tumorectomie, dermatite
+sparcling_cas_tol_te/seer/409	crèmes
+sparcling_cas_tol_te/seer/427	complications
+sparcling_cas_tol_te/seer/600	Toxicités
+sparcling_cas_tol_te/seer/187	symptômes, Toxicités
+sparcling_cas_tol_te/seer/213	symptômes
+sparcling_cas_tol_te/seer/302	Toxicités
+sparcling_cas_tol_te/seer/474	hypertension, récidive
+sparcling_cas_tol_te/seer/209	hypertension, tumorectomie, symptômes
+sparcling_cas_tol_te/seer/160	dermatite
+sparcling_cas_tol_te/seer/439	Toxicités
+sparcling_cas_tol_te/seer/614	Toxicités
+sparcling_cas_tol_te/seer/647	tumorectomie, tumeur, hypofractionnement, symptômes
+sparcling_cas_tol_te/seer/668	Toxicités
+sparcling_cas_tol_te/seer/149	Toxicités
+sparcling_cas_tol_te/seer/370	dermatite, métastase
+sparcling_cas_tol_te/seer/73	Toxicités
+sparcling_cas_tol_te/seer/684	Toxicités
+sparcling_cas_tol_te/seer/9	symptômes
+sparcling_cas_tol_te/seer/226	dermatite
+sparcling_cas_tol_te/seer/317	Toxicités
+sparcling_cas_tol_te/seer/502	hypertension, atteinte, métastase
+sparcling_cas_tol_te/seer/596	dermatite
+sparcling_cas_tol_te/seer/423	Toxicités
+sparcling_cas_tol_te/seer/144	toxicités
+sparcling_cas_tol_te/seer/54	tumorectomie, hypertension
+sparcling_cas_tol_te/seer/172	Toxicités
+sparcling_cas_tol_te/seer/326	Toxicités, Chimiothérapie
+sparcling_cas_tol_te/seer/141	signe inflammatoire
+sparcling_cas_tol_te/seer/66	atteinte, tumorectomie, métastases
+sparcling_cas_tol_te/seer/335	tension
+sparcling_cas_tol_te/seer/117	Toxicités
+sparcling_cas_tol_te/seer/18	dermatite
+sparcling_cas_tol_te/seer/279	Toxicités, pneumonite
+sparcling_cas_tol_te/seer/269	épithélie
+sparcling_cas_tol_te/seer/447	Toxicités
+sparcling_cas_tol_te/seer/227	neurological, pneumonite, cardiotoxicity, Toxicités
+sparcling_cas_tol_te/seer/676	Toxicités
+sparcling_cas_tol_te/seer/231	Eczéma
+sparcling_cas_tol_te/seer/174	Toxicités
+sparcling_cas_tol_te/seer/143	dermatite
+sparcling_cas_tol_te/seer/679	Dermatite
+sparcling_cas_tol_te/seer/545	gonflement, Toxicités, Hémato
+sparcling_cas_tol_te/seer/532	Toxicités
+sparcling_cas_tol_te/seer/560	symptômes
+sparcling_cas_tol_te/seer/258	tumorectomie, métastases
+sparcling_cas_tol_te/seer/479	HER, hypertension, chimiothérapie, érythémateuse
+sparcling_cas_tol_te/seer/487	Toxicités
+sparcling_cas_tol_te/seer/618	pneumonite, cardiotoxicity
+sparcling_cas_tol_te/seer/422	alerte
+sparcling_cas_tol_te/seer/294	métastase
+sparcling_cas_tol_te/seer/103	pneumonite, cardiotoxicity
+sparcling_cas_tol_te/seer/220	Toxicités
+sparcling_cas_tol_te/seer/396	Toxicités
+sparcling_cas_tol_te/seer/635	Toxicités
+sparcling_cas_tol_te/seer/504	pneumonite, neuropathie, Toxicités
+sparcling_cas_tol_te/seer/678	Dermatite
+sparcling_cas_tol_te/seer/260	symptômes, métastase
+sparcling_cas_tol_te/seer/153	dermatite
+sparcling_cas_tol_te/seer/207	Toxicités, ER
+sparcling_cas_tol_te/seer/393	Toxicités, Hémato-cutanée
+sparcling_cas_tol_te/seer/229	atteinte, complication, métastase
+sparcling_cas_tol_te/seer/101	complication, crèmes
+sparcling_cas_tol_te/seer/223	symptômes, Toxicités
+sparcling_cas_tol_te/seer/511	complications
+sparcling_cas_tol_te/seer/265	Toxicités
+sparcling_cas_tol_te/seer/352	lymphangite
+sparcling_cas_tol_te/seer/640	Toxicités
+sparcling_cas_tol_te/seer/268	symptômes
+sparcling_cas_tol_te/seer/374	Toxicités, Eczéma
+sparcling_cas_tol_te/seer/256	symptômes, complication, Eczéma
+sparcling_cas_tol_te/seer/321	Toxicités
+sparcling_cas_tol_te/seer/155	hypertension, tumorectomie, atteinte, CMV
+sparcling_cas_tol_te/seer/344	Toxicités, Eczéma
+sparcling_cas_tol_te/seer/266	Toxicités
+sparcling_cas_tol_te/seer/310	toxinités, métastases
+sparcling_cas_tol_te/seer/570	Toxicités
+sparcling_cas_tol_te/seer/62	symptômes, Toxicités, Eczéma
+sparcling_cas_tol_te/seer/338	Toxicités
+sparcling_cas_tol_te/seer/632	erythematosquameuse, pneumonite, cardiotoxicity
+sparcling_cas_tol_te/seer/97	Toxicités, Eczéma
+sparcling_cas_tol_te/seer/340	Toxicités
+sparcling_cas_tol_te/seer/597	Toxicités, Dermatite
+sparcling_cas_tol_te/seer/277	Toxicités
+sparcling_cas_tol_te/seer/8	hypertension, allergie, cancer, ER, ganglions, métastase, atteinte, pneumonite, cardiotoxicité
+sparcling_cas_tol_te/seer/177	Toxicités
+sparcling_cas_tol_te/seer/199	Toxicités, Dermatite
+sparcling_cas_tol_te/seer/95	Toxicités
+sparcling_cas_tol_te/seer/206	atteinte, dermatite
+sparcling_cas_tol_te/seer/436	adénopathie
+sparcling_cas_tol_te/seer/637	Toxicités
+sparcling_cas_tol_te/seer/28	tumorectomie, HER, chimiothérapie
+sparcling_cas_tol_te/seer/492	Toxicités
+sparcling_cas_tol_te/seer/471	Chimiothérapie
+sparcling_cas_tol_te/seer/449	Toxicités
+sparcling_cas_tol_te/seer/366	Toxicités
+sparcling_cas_tol_te/seer/516	pneumonite
+sparcling_cas_tol_te/seer/488	Toxicités
+sparcling_cas_tol_te/seer/631	Toxicités
+sparcling_cas_tol_te/seer/24	dermatite, pneumonite
+sparcling_cas_tol_te/seer/572	dermatite, récidive
+sparcling_cas_tol_te/seer/65	Toxicités
+sparcling_cas_tol_te/seer/166	Toxicités, Dermatite, pneumonite
+sparcling_cas_tol_te/seer/456	Toxicités
+sparcling_cas_tol_te/seer/322	pneumonite, Dermatite
+sparcling_cas_tol_te/seer/384	Toxicités
+sparcling_cas_tol_te/seer/367	Toxicités
+sparcling_cas_tol_te/seer/204	annulées, Toxicités
+sparcling_cas_tol_te/seer/45	hypertension, hypofractionnement
+sparcling_cas_tol_te/seer/72	Toxicités, Épithélie
+sparcling_cas_tol_te/seer/108	Toxicités, Eczéma
+sparcling_cas_tol_te/seer/546	Toxicités
+sparcling_cas_tol_te/seer/210	dermatite
+sparcling_cas_tol_te/seer/42	Toxicités
+sparcling_cas_tol_te/seer/548	métastases
+sparcling_cas_tol_te/seer/508	mucosite, Toxicités, Cicatrisation
+sparcling_cas_tol_te/seer/462	Toxicités, Eczéma
+sparcling_cas_tol_te/seer/645	Toxicités
+sparcling_cas_tol_te/seer/233	Toxicités
+sparcling_cas_tol_te/seer/358	Toxicités
+sparcling_cas_tol_v3_te/metabric/452	symptômes
+sparcling_cas_tol_v3_te/metabric/294	symptômes
+sparcling_cas_tol_v3_te/metabric/490	symptômes
+sparcling_cas_tol_v3_te/metabric/13	symptômes
+sparcling_cas_tol_v3_te/metabric/598	récidive
+sparcling_cas_tol_v3_te/metabric/35	symptômes
+sparcling_cas_tol_v3_te/metabric/624	symptômes, Toxicités
+sparcling_cas_tol_v3_te/metabric/601	symptômes
+sparcling_cas_tol_v3_te/metabric/229	Hémorragie
+sparcling_cas_tol_v3_te/metabric/352	dermatite
+sparcling_cas_tol_v3_te/metabric/308	symptômes
+sparcling_cas_tol_v3_te/metabric/535	symptômes
+sparcling_cas_tol_v3_te/metabric/291	symptômes
+sparcling_cas_tol_v3_te/metabric/572	métastase, atteinte
+sparcling_cas_tol_v3_te/metabric/282	toxicités
+sparcling_cas_tol_v3_te/metabric/41	atteinte, chimiothérapie
+sparcling_cas_tol_v3_te/metabric/75	symptômes
+sparcling_cas_tol_v3_te/metabric/330	HER
+sparcling_cas_tol_v3_te/metabric/466	symptômes
+sparcling_cas_tol_v3_te/metabric/536	Hémorragie
+sparcling_cas_tol_v3_te/metabric/107	symptômes
+sparcling_cas_tol_v3_te/metabric/205	tumorectomie, symptômes
+sparcling_cas_tol_v3_te/metabric/209	symptômes
+sparcling_cas_tol_v3_te/metabric/366	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/137	hiperpigmentation
+sparcling_cas_tol_v3_te/metabric/415	métastases
+sparcling_cas_tol_v3_te/metabric/3	symptômes
+sparcling_cas_tol_v3_te/metabric/675	symptômes
+sparcling_cas_tol_v3_te/metabric/508	dermatite
+sparcling_cas_tol_v3_te/metabric/53	symptômes, Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/649	tumorectomie, chimiothérapie
+sparcling_cas_tol_v3_te/metabric/6	Hémorragie
+sparcling_cas_tol_v3_te/metabric/29	Toxicités
+sparcling_cas_tol_v3_te/metabric/110	HER, tumorectomie, atteinte
+sparcling_cas_tol_v3_te/metabric/227	Toxicités, Dermatite, chimiothérapie
+sparcling_cas_tol_v3_te/metabric/682	lymphangite
+sparcling_cas_tol_v3_te/metabric/73	symptômes, Eczéma
+sparcling_cas_tol_v3_te/metabric/307	symptômes
+sparcling_cas_tol_v3_te/metabric/115	dermatite
+sparcling_cas_tol_v3_te/metabric/369	récidive
+sparcling_cas_tol_v3_te/metabric/612	lymphangite
+sparcling_cas_tol_v3_te/metabric/117	tumorectomie
+sparcling_cas_tol_v3_te/metabric/138	Toxicités
+sparcling_cas_tol_v3_te/metabric/94	symptômes
+sparcling_cas_tol_v3_te/metabric/143	symptômes
+sparcling_cas_tol_v3_te/metabric/550	symptômes, Dermatite
+sparcling_cas_tol_v3_te/metabric/208	symptômes
+sparcling_cas_tol_v3_te/metabric/381	Toxicités
+sparcling_cas_tol_v3_te/metabric/497	symptômes, Toxicités
+sparcling_cas_tol_v3_te/metabric/689	Toxicités
+sparcling_cas_tol_v3_te/metabric/425	diarrhée, mucosite, hématurie, Toxicités
+sparcling_cas_tol_v3_te/metabric/642	dermatite
+sparcling_cas_tol_v3_te/metabric/33	symptômes
+sparcling_cas_tol_v3_te/metabric/153	dermatite
+sparcling_cas_tol_v3_te/metabric/472	symptômes
+sparcling_cas_tol_v3_te/metabric/219	dermatite
+sparcling_cas_tol_v3_te/metabric/92	chimiothérapie, symptômes
+sparcling_cas_tol_v3_te/metabric/371	symptômes
+sparcling_cas_tol_v3_te/metabric/471	Toxicités
+sparcling_cas_tol_v3_te/metabric/305	symptômes
+sparcling_cas_tol_v3_te/metabric/347	symptômes, toxicités
+sparcling_cas_tol_v3_te/metabric/320	chimiothérapie
+sparcling_cas_tol_v3_te/metabric/585	chimiothérapie
+sparcling_cas_tol_v3_te/metabric/46	symptômes
+sparcling_cas_tol_v3_te/metabric/511	symptômes
+sparcling_cas_tol_v3_te/metabric/154	Toxicités
+sparcling_cas_tol_v3_te/metabric/335	dermatite
+sparcling_cas_tol_v3_te/metabric/403	mucosite
+sparcling_cas_tol_v3_te/metabric/464	dermatite
+sparcling_cas_tol_v3_te/metabric/166	symptômes
+sparcling_cas_tol_v3_te/metabric/228	symptômes
+sparcling_cas_tol_v3_te/metabric/476	dermatite
+sparcling_cas_tol_v3_te/metabric/502	symptômes
+sparcling_cas_tol_v3_te/metabric/632	symptômes
+sparcling_cas_tol_v3_te/metabric/387	symptômes, Toxicités
+sparcling_cas_tol_v3_te/metabric/162	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/55	symptômes, rosacée
+sparcling_cas_tol_v3_te/metabric/122	récidive
+sparcling_cas_tol_v3_te/metabric/254	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/587	dermatite
+sparcling_cas_tol_v3_te/metabric/501	crèmes
+sparcling_cas_tol_v3_te/metabric/214	dermatite
+sparcling_cas_tol_v3_te/metabric/485	dermatite
+sparcling_cas_tol_v3_te/metabric/406	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/111	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/152	métastase
+sparcling_cas_tol_v3_te/metabric/530	épithélie
+sparcling_cas_tol_v3_te/metabric/300	chimiothérapie, erythematosité
+sparcling_cas_tol_v3_te/metabric/597	dermatite
+sparcling_cas_tol_v3_te/metabric/417	symptômes
+sparcling_cas_tol_v3_te/metabric/437	Toxicités
+sparcling_cas_tol_v3_te/metabric/123	mucosite
+sparcling_cas_tol_v3_te/metabric/431	dermatite
+sparcling_cas_tol_v3_te/metabric/447	dermatite
+sparcling_cas_tol_v3_te/metabric/549	Dermatite, pneumonite
+sparcling_cas_tol_v3_te/metabric/314	Toxicités
+sparcling_cas_tol_v3_te/metabric/594	symptômes, Toxicités, séquelles
+sparcling_cas_tol_v3_te/metabric/226	Étalement
+sparcling_cas_tol_v3_te/metabric/93	dermatite
+sparcling_cas_tol_v3_te/metabric/91	symptômes, dermatite
+sparcling_cas_tol_v3_te/metabric/235	symptômes
+sparcling_cas_tol_v3_te/metabric/328	humide
+sparcling_cas_tol_v3_te/metabric/662	tumorectomie
+sparcling_cas_tol_v3_te/metabric/31	symptômes
+sparcling_cas_tol_v3_te/metabric/386	symptômes
+sparcling_cas_tol_v3_te/metabric/575	métastases
+sparcling_cas_tol_v3_te/metabric/341	symptômes
+sparcling_cas_tol_v3_te/metabric/531	symptômes
+sparcling_cas_tol_v3_te/metabric/576	atteinte
+sparcling_cas_tol_v3_te/metabric/23	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/14	dermatite
+sparcling_cas_tol_v3_te/metabric/422	symptômes
+sparcling_cas_tol_v3_te/metabric/375	extension
+sparcling_cas_tol_v3_te/metabric/338	dermatite
+sparcling_cas_tol_v3_te/metabric/457	symptômes
+sparcling_cas_tol_v3_te/metabric/19	Hémato
+sparcling_cas_tol_v3_te/metabric/324	nécrose, adénopathie
+sparcling_cas_tol_v3_te/metabric/345	Toxicités
+sparcling_cas_tol_v3_te/metabric/2	symptômes
+sparcling_cas_tol_v3_te/metabric/22	pneumonite, cardiotoxicity
+sparcling_cas_tol_v3_te/metabric/157	Hémorragie
+sparcling_cas_tol_v3_te/metabric/260	métastases, ganglion, hypofractionnement
+sparcling_cas_tol_v3_te/metabric/351	chimiothérapie
+sparcling_cas_tol_v3_te/metabric/151	Eczéma
+sparcling_cas_tol_v3_te/metabric/231	dermatite
+sparcling_cas_tol_v3_te/metabric/132	symptômes, Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/348	dermatite
+sparcling_cas_tol_v3_te/metabric/404	dermatite
+sparcling_cas_tol_v3_te/metabric/177	dermatite, pneumonite
+sparcling_cas_tol_v3_te/metabric/267	Dermatite
+sparcling_cas_tol_v3_te/metabric/586	ER
+sparcling_cas_tol_v3_te/metabric/617	cardiotoxicité, Toxicités
+sparcling_cas_tol_v3_te/metabric/462	symptômes
+sparcling_cas_tol_v3_te/metabric/641	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/182	dermatite
+sparcling_cas_tol_v3_te/metabric/361	dermatite
+sparcling_cas_tol_v3_te/metabric/487	hypertension, métastases, tumorectomie, atteinte
+sparcling_cas_tol_v3_te/metabric/398	dermatite
+sparcling_cas_tol_v3_te/metabric/558	dermatite
+sparcling_cas_tol_v3_te/metabric/573	symptômes
+sparcling_cas_tol_v3_te/metabric/295	symptômes
+sparcling_cas_tol_v3_te/metabric/121	chimiothérapie
+sparcling_cas_tol_v3_te/metabric/383	pneumonite
+sparcling_cas_tol_v3_te/metabric/32	Toxicités, Hémato
+sparcling_cas_tol_v3_te/metabric/621	métastases
+sparcling_cas_tol_v3_te/metabric/340	métastases
+sparcling_cas_tol_v3_te/metabric/318	symptômes, dermatite
+sparcling_cas_tol_v3_te/metabric/540	symptômes
+sparcling_cas_tol_v3_te/metabric/317	hypertension, tumorectomie, ER
+sparcling_cas_tol_v3_te/metabric/388	Toxicités
+sparcling_cas_tol_v3_te/metabric/16	symptômes
+sparcling_cas_tol_v3_te/metabric/30	métastases
+sparcling_cas_tol_v3_te/metabric/104	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/486	dermatite, métastase
+sparcling_cas_tol_v3_te/metabric/677	atteinte
+sparcling_cas_tol_v3_te/metabric/498	symptômes
+sparcling_cas_tol_v3_te/metabric/256	alerte
+sparcling_cas_tol_v3_te/metabric/206	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/310	dermatite, Toxicités
+sparcling_cas_tol_v3_te/metabric/168	Toxicités
+sparcling_cas_tol_v3_te/metabric/275	Toxicités
+sparcling_cas_tol_v3_te/metabric/672	métastases
+sparcling_cas_tol_v3_te/metabric/237	dermatite
+sparcling_cas_tol_v3_te/metabric/336	infection
+sparcling_cas_tol_v3_te/metabric/356	dermatite
+sparcling_cas_tol_v3_te/metabric/661	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/430	HER, tumorectomie, symptômes
+sparcling_cas_tol_v3_te/metabric/285	Toxicités
+sparcling_cas_tol_v3_te/metabric/194	dermatite, métastases
+sparcling_cas_tol_v3_te/metabric/130	épithélie
+sparcling_cas_tol_v3_te/metabric/329	Mammographie
+sparcling_cas_tol_v3_te/metabric/169	chimiothérapie
+sparcling_cas_tol_v3_te/metabric/650	dermatite
+sparcling_cas_tol_v3_te/metabric/503	symptômes, dermatite
+sparcling_cas_tol_v3_te/metabric/188	dermatite, Toxicités
+sparcling_cas_tol_v3_te/metabric/534	dermatite
+sparcling_cas_tol_v3_te/metabric/327	mucosite, Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/280	Toxicités
+sparcling_cas_tol_v3_te/metabric/238	Tumeur, HER
+sparcling_cas_tol_v3_te/metabric/674	Toxicités, lymphangite
+sparcling_cas_tol_v3_te/metabric/220	Toxicités
+sparcling_cas_tol_v3_te/metabric/434	toxicités, métastase
+sparcling_cas_tol_v3_te/metabric/309	Toxicités
+sparcling_cas_tol_v3_te/metabric/45	dermatite
+sparcling_cas_tol_v3_te/metabric/57	Toxicités
+sparcling_cas_tol_v3_te/metabric/526	Eczéma
+sparcling_cas_tol_v3_te/metabric/85	symptômes, dermatite
+sparcling_cas_tol_v3_te/metabric/287	RH
+sparcling_cas_tol_v3_te/metabric/360	symptômes, Dermatite
+sparcling_cas_tol_v3_te/metabric/304	dermatite
+sparcling_cas_tol_v3_te/metabric/654	Toxicités
+sparcling_cas_tol_v3_te/metabric/264	Toxicités
+sparcling_cas_tol_v3_te/metabric/290	toxicités
+sparcling_cas_tol_v3_te/metabric/250	Toxicités
+sparcling_cas_tol_v3_te/metabric/146	Toxicités
+sparcling_cas_tol_v3_te/metabric/56	dermatite
+sparcling_cas_tol_v3_te/metabric/468	Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/676	dermatite
+sparcling_cas_tol_v3_te/metabric/118	symptômes, pneumonite
+sparcling_cas_tol_v3_te/metabric/339	dermatite, complication
+sparcling_cas_tol_v3_te/metabric/483	Toxicités
+sparcling_cas_tol_v3_te/metabric/699	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/263	atteinte, signe inflammatoire
+sparcling_cas_tol_v3_te/metabric/83	Toxicités
+sparcling_cas_tol_v3_te/metabric/200	diarrhée, mucosite, Toxicités, atteinte
+sparcling_cas_tol_v3_te/metabric/613	Toxicités, Eczéma
+sparcling_cas_tol_v3_te/metabric/646	Toxicités
+sparcling_cas_tol_v3_te/metabric/40	Toxicités
+sparcling_cas_tol_v3_te/metabric/591	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/161	rosacée
+sparcling_cas_tol_v3_te/metabric/141	asymptomatique, Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/342	Toxicités, Radangite
+sparcling_cas_tol_v3_te/metabric/651	Toxicités, Ablutions
+sparcling_cas_tol_v3_te/metabric/12	Toxicités
+sparcling_cas_tol_v3_te/metabric/140	dermatite
+sparcling_cas_tol_v3_te/metabric/98	Eczéma
+sparcling_cas_tol_v3_te/metabric/286	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/569	Toxicités, séquelles
+sparcling_cas_tol_v3_te/metabric/396	Toxicités, crèmes
+sparcling_cas_tol_v3_te/metabric/332	Toxicités
+sparcling_cas_tol_v3_te/metabric/379	Toxicités
+sparcling_cas_tol_v3_te/metabric/635	erythema
+sparcling_cas_tol_v3_te/metabric/657	Toxicités
+sparcling_cas_tol_v3_te/metabric/135	Toxicités, RH
+sparcling_cas_tol_v3_te/metabric/373	pneumonite, mucosite, Toxicités
+sparcling_cas_tol_v3_te/metabric/626	Ectasie
+sparcling_cas_tol_v3_te/metabric/596	chimiothérapie, épithélie
+sparcling_cas_tol_v3_te/metabric/298	pneumonite
+sparcling_cas_tol_v3_te/metabric/630	dermatite
+sparcling_cas_tol_v3_te/metabric/582	hypertension, atteinte, tumorectomie, hypofractionnement, symptômes
+sparcling_cas_tol_v3_te/metabric/424	dermatite
+sparcling_cas_tol_v3_te/metabric/239	Diagnostic, métastases, atteinte
+sparcling_cas_tol_v3_te/metabric/655	cardiotoxicity
+sparcling_cas_tol_v3_te/metabric/164	Dermatite
+sparcling_cas_tol_v3_te/metabric/450	Dermatite, Chimiothérapie
+sparcling_cas_tol_v3_te/metabric/509	dermatite
+sparcling_cas_tol_v3_te/metabric/494	Toxicités
+sparcling_cas_tol_v3_te/metabric/165	hypertension, tumorectomie
+sparcling_cas_tol_v3_te/metabric/697	Toxicités
+sparcling_cas_tol_v3_te/metabric/385	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/metabric/54	diarrhée, mucosite, pneumonite
+sparcling_cas_tol_v3_te/metabric/67	Toxicités
+sparcling_cas_tol_v3_te/metabric/620	chimiothérapie, Hypertension, Diabète, Étalement
+sparcling_cas_tol_v3_te/metabric/510	cardiotoxicity
+sparcling_cas_tol_v3_te/metabric/180	Toxicités
+sparcling_cas_tol_v3_te/metabric/579	hypertension, atteinte, erythema, Laroche
+sparcling_cas_tol_v3_te/metabric/25	Toxicités
+sparcling_cas_tol_v3_te/metabric/313	Toxicités
+sparcling_cas_tol_v3_te/metabric/571	dermatite
+sparcling_cas_tol_v3_te/metabric/513	dermatite
+sparcling_cas_tol_v3_te/metabric/426	Toxicités
+sparcling_cas_tol_v3_te/metabric/218	Dermatite
+sparcling_cas_tol_v3_te/metabric/363	symptômes
+sparcling_cas_tol_v3_te/metabric/15	dermatite, pneumonite, cardiotoxicity
+sparcling_cas_tol_v3_te/metabric/211	Toxicités
+sparcling_cas_tol_v3_te/metabric/257	Toxicités
+sparcling_cas_tol_v3_te/metabric/365	dermatite, fissuration
+sparcling_cas_tol_v3_te/metabric/316	Toxicités, épithélie
+sparcling_cas_tol_v3_te/metabric/192	Toxicités
+sparcling_cas_tol_v3_te/metabric/580	récidive
+sparcling_cas_tol_v3_te/metabric/557	Toxicités
+sparcling_cas_tol_v3_te/metabric/106	Toxicités
+sparcling_cas_tol_v3_te/metabric/225	Toxicités
+sparcling_cas_tol_v3_te/metabric/658	Toxicités
+sparcling_cas_tol_v3_te/metabric/346	Toxicités
+sparcling_cas_tol_v3_te/metabric/656	Toxicités
+sparcling_cas_tol_v3_te/metabric/359	Toxicités
+sparcling_cas_tol_v3_te/metabric/353	antihistaminiques, Toxicités
+sparcling_cas_tol_v3_te/metabric/687	Toxicités
+sparcling_cas_tol_v3_te/metabric/399	Toxicités
+sparcling_cas_tol_v3_te/metabric/175	Toxicités, Epithélie
+sparcling_cas_tol_v3_te/seer/513	récidive, hypofractionnement, symptômes
+sparcling_cas_tol_v3_te/seer/493	complication
+sparcling_cas_tol_v3_te/seer/557	dermatite
+sparcling_cas_tol_v3_te/seer/599	tumorectomie
+sparcling_cas_tol_v3_te/seer/161	symptômes
+sparcling_cas_tol_v3_te/seer/642	récidive
+sparcling_cas_tol_v3_te/seer/222	récidive
+sparcling_cas_tol_v3_te/seer/241	hormono-sensibilité
+sparcling_cas_tol_v3_te/seer/205	métastase
+sparcling_cas_tol_v3_te/seer/527	tumorectomie
+sparcling_cas_tol_v3_te/seer/663	symptômes
+sparcling_cas_tol_v3_te/seer/466	Dermatite
+sparcling_cas_tol_v3_te/seer/412	symptômes
+sparcling_cas_tol_v3_te/seer/424	métastase
+sparcling_cas_tol_v3_te/seer/275	symptômes, Chimiothérapie
+sparcling_cas_tol_v3_te/seer/542	échographie
+sparcling_cas_tol_v3_te/seer/392	dermatite
+sparcling_cas_tol_v3_te/seer/90	symptômes
+sparcling_cas_tol_v3_te/seer/124	Chimiothérapie
+sparcling_cas_tol_v3_te/seer/273	lymphangite
+sparcling_cas_tol_v3_te/seer/71	tumorectomie, chimiothérapie, pneumonite
+sparcling_cas_tol_v3_te/seer/667	tumorectomie, dermatite
+sparcling_cas_tol_v3_te/seer/669	pneumonite
+sparcling_cas_tol_v3_te/seer/159	symptômes
+sparcling_cas_tol_v3_te/seer/454	tumorectomie
+sparcling_cas_tol_v3_te/seer/383	Toxicités
+sparcling_cas_tol_v3_te/seer/677	Toxicités
+sparcling_cas_tol_v3_te/seer/208	récidive
+sparcling_cas_tol_v3_te/seer/491	récidive, atteinte
+sparcling_cas_tol_v3_te/seer/573	bulles, ulcérations
+sparcling_cas_tol_v3_te/seer/78	symptômes
+sparcling_cas_tol_v3_te/seer/339	pneumonite
+sparcling_cas_tol_v3_te/seer/654	symptômes
+sparcling_cas_tol_v3_te/seer/59	symptômes
+sparcling_cas_tol_v3_te/seer/534	dermatite
+sparcling_cas_tol_v3_te/seer/627	asymptomatique, Toxicités, Chimiothérapie
+sparcling_cas_tol_v3_te/seer/435	complication
+sparcling_cas_tol_v3_te/seer/566	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/595	pneumonite
+sparcling_cas_tol_v3_te/seer/96	pN, métastase, tumorectomie
+sparcling_cas_tol_v3_te/seer/395	gonflement
+sparcling_cas_tol_v3_te/seer/215	Lymphangite
+sparcling_cas_tol_v3_te/seer/404	dermatite, tumorectomie
+sparcling_cas_tol_v3_te/seer/190	dermatite
+sparcling_cas_tol_v3_te/seer/58	Chimiothérapie, dermatite
+sparcling_cas_tol_v3_te/seer/325	Mammographie
+sparcling_cas_tol_v3_te/seer/448	symptômes
+sparcling_cas_tol_v3_te/seer/173	tumorectomie
+sparcling_cas_tol_v3_te/seer/514	symptômes
+sparcling_cas_tol_v3_te/seer/540	symptômes
+sparcling_cas_tol_v3_te/seer/88	épilation
+sparcling_cas_tol_v3_te/seer/685	symptômes
+sparcling_cas_tol_v3_te/seer/693	symptômes
+sparcling_cas_tol_v3_te/seer/128	lymphangite
+sparcling_cas_tol_v3_te/seer/451	mucosite
+sparcling_cas_tol_v3_te/seer/574	symptômes
+sparcling_cas_tol_v3_te/seer/408	symptômes, complication
+sparcling_cas_tol_v3_te/seer/686	dermatite
+sparcling_cas_tol_v3_te/seer/46	lymphangite
+sparcling_cas_tol_v3_te/seer/434	symptômes
+sparcling_cas_tol_v3_te/seer/489	gonflement
+sparcling_cas_tol_v3_te/seer/441	Toxicités, Absent, Absente
+sparcling_cas_tol_v3_te/seer/280	nécrose
+sparcling_cas_tol_v3_te/seer/588	Toxicités
+sparcling_cas_tol_v3_te/seer/612	symptômes
+sparcling_cas_tol_v3_te/seer/119	récidive
+sparcling_cas_tol_v3_te/seer/167	Dermatite
+sparcling_cas_tol_v3_te/seer/533	Energie
+sparcling_cas_tol_v3_te/seer/659	symptômes, Toxicités
+sparcling_cas_tol_v3_te/seer/405	pneumonite
+sparcling_cas_tol_v3_te/seer/402	rosacée
+sparcling_cas_tol_v3_te/seer/569	Dermatite
+sparcling_cas_tol_v3_te/seer/598	symptômes
+sparcling_cas_tol_v3_te/seer/646	dermatite, toxicités
+sparcling_cas_tol_v3_te/seer/316	dermatite
+sparcling_cas_tol_v3_te/seer/345	asymptomatique
+sparcling_cas_tol_v3_te/seer/475	dermatite, symptômes
+sparcling_cas_tol_v3_te/seer/22	Pires
+sparcling_cas_tol_v3_te/seer/314	dermatite
+sparcling_cas_tol_v3_te/seer/303	toxicités
+sparcling_cas_tol_v3_te/seer/586	complication
+sparcling_cas_tol_v3_te/seer/407	dermatite, pneumonite
+sparcling_cas_tol_v3_te/seer/359	Toxicités
+sparcling_cas_tol_v3_te/seer/139	dermatite
+sparcling_cas_tol_v3_te/seer/38	tumorectomie, toxicités, pneumonite
+sparcling_cas_tol_v3_te/seer/371	symptômes
+sparcling_cas_tol_v3_te/seer/178	atteinte
+sparcling_cas_tol_v3_te/seer/278	Toxicités
+sparcling_cas_tol_v3_te/seer/674	Toxicités
+sparcling_cas_tol_v3_te/seer/110	symptômes
+sparcling_cas_tol_v3_te/seer/544	atteinte
+sparcling_cas_tol_v3_te/seer/608	ulcérations, dermatite, cardiotoxicity
+sparcling_cas_tol_v3_te/seer/680	erythematosquameuse
+sparcling_cas_tol_v3_te/seer/375	Dermatite
+sparcling_cas_tol_v3_te/seer/629	dermatite
+sparcling_cas_tol_v3_te/seer/236	Toxicités, Pectoralité
+sparcling_cas_tol_v3_te/seer/334	Toxicités
+sparcling_cas_tol_v3_te/seer/372	asymptomatique
+sparcling_cas_tol_v3_te/seer/114	tumorectomie
+sparcling_cas_tol_v3_te/seer/192	symptômes
+sparcling_cas_tol_v3_te/seer/564	Taxane
+sparcling_cas_tol_v3_te/seer/234	dermatite
+sparcling_cas_tol_v3_te/seer/357	lymphangite
+sparcling_cas_tol_v3_te/seer/320	Toxicités
+sparcling_cas_tol_v3_te/seer/398	atteinte
+sparcling_cas_tol_v3_te/seer/543	symptômes, Toxicités, Absente, symptôme, métastase
+sparcling_cas_tol_v3_te/seer/683	dermatite
+sparcling_cas_tol_v3_te/seer/94	dermatite
+sparcling_cas_tol_v3_te/seer/244	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/32	récidive, tumorectomie, dermatite
+sparcling_cas_tol_v3_te/seer/691	lymphangite
+sparcling_cas_tol_v3_te/seer/360	Toxicités
+sparcling_cas_tol_v3_te/seer/364	symptômes
+sparcling_cas_tol_v3_te/seer/551	lymphangite
+sparcling_cas_tol_v3_te/seer/630	atteinte
+sparcling_cas_tol_v3_te/seer/467	symptômes
+sparcling_cas_tol_v3_te/seer/571	dermatite
+sparcling_cas_tol_v3_te/seer/180	Toxicités
+sparcling_cas_tol_v3_te/seer/577	symptômes
+sparcling_cas_tol_v3_te/seer/25	asymptomatique
+sparcling_cas_tol_v3_te/seer/473	Chimiothérapie
+sparcling_cas_tol_v3_te/seer/675	tumorectomie
+sparcling_cas_tol_v3_te/seer/696	séquelle
+sparcling_cas_tol_v3_te/seer/530	Toxicités
+sparcling_cas_tol_v3_te/seer/87	symptômes, complication, surexpression
+sparcling_cas_tol_v3_te/seer/427	dermatite
+sparcling_cas_tol_v3_te/seer/552	symptômes
+sparcling_cas_tol_v3_te/seer/433	tumorectomie
+sparcling_cas_tol_v3_te/seer/237	dermatite
+sparcling_cas_tol_v3_te/seer/380	Toxicités, séquelles
+sparcling_cas_tol_v3_te/seer/386	Toxicités
+sparcling_cas_tol_v3_te/seer/524	dermatite, Toxicités
+sparcling_cas_tol_v3_te/seer/419	tumorectomie, ganglions, hypertension, histologie, dermatite, récidive
+sparcling_cas_tol_v3_te/seer/225	pneumonite, Toxicités
+sparcling_cas_tol_v3_te/seer/251	pneumonite
+sparcling_cas_tol_v3_te/seer/350	tumorectomie
+sparcling_cas_tol_v3_te/seer/555	gonflement
+sparcling_cas_tol_v3_te/seer/132	diarrhée, mucosite
+sparcling_cas_tol_v3_te/seer/125	tumorectomie
+sparcling_cas_tol_v3_te/seer/121	symptômes
+sparcling_cas_tol_v3_te/seer/185	récidive, hypertension
+sparcling_cas_tol_v3_te/seer/439	Toxicités
+sparcling_cas_tol_v3_te/seer/232	symptômes
+sparcling_cas_tol_v3_te/seer/549	dermatite
+sparcling_cas_tol_v3_te/seer/517	lymphangite
+sparcling_cas_tol_v3_te/seer/80	dermatite
+sparcling_cas_tol_v3_te/seer/112	dermatite
+sparcling_cas_tol_v3_te/seer/118	tumorectomie
+sparcling_cas_tol_v3_te/seer/140	dermatite
+sparcling_cas_tol_v3_te/seer/98	pneumonite
+sparcling_cas_tol_v3_te/seer/502	Diagnostic, atteinte
+sparcling_cas_tol_v3_te/seer/346	dermatite, atteinte
+sparcling_cas_tol_v3_te/seer/276	lymphangite
+sparcling_cas_tol_v3_te/seer/172	Toxicités, Eczéma
+sparcling_cas_tol_v3_te/seer/413	pneumonite
+sparcling_cas_tol_v3_te/seer/518	Lymphangite
+sparcling_cas_tol_v3_te/seer/187	Toxicités
+sparcling_cas_tol_v3_te/seer/388	métastase
+sparcling_cas_tol_v3_te/seer/302	Toxicités
+sparcling_cas_tol_v3_te/seer/673	dermatite
+sparcling_cas_tol_v3_te/seer/91	lymphangite, dermatite, Toxicités, nécrose
+sparcling_cas_tol_v3_te/seer/135	séquelles
+sparcling_cas_tol_v3_te/seer/425	toxicités
+sparcling_cas_tol_v3_te/seer/227	Toxicités, Chimiothérapie
+sparcling_cas_tol_v3_te/seer/51	Toxicités
+sparcling_cas_tol_v3_te/seer/614	symptômes
+sparcling_cas_tol_v3_te/seer/474	métastase
+sparcling_cas_tol_v3_te/seer/647	atteinte
+sparcling_cas_tol_v3_te/seer/304	épithélie
+sparcling_cas_tol_v3_te/seer/525	métastatique, séquelle
+sparcling_cas_tol_v3_te/seer/326	Toxicités, lymphangite, névrite
+sparcling_cas_tol_v3_te/seer/672	métastase
+sparcling_cas_tol_v3_te/seer/149	Toxicités
+sparcling_cas_tol_v3_te/seer/504	Toxicités
+sparcling_cas_tol_v3_te/seer/12	Toxicités, Eczéma
+sparcling_cas_tol_v3_te/seer/144	tumorectomie, tumeur, symptômes
+sparcling_cas_tol_v3_te/seer/279	Toxicités
+sparcling_cas_tol_v3_te/seer/101	symptômes, nécrose
+sparcling_cas_tol_v3_te/seer/141	symptômes
+sparcling_cas_tol_v3_te/seer/223	pneumonite
+sparcling_cas_tol_v3_te/seer/160	Diagnostic, métastase, humidité
+sparcling_cas_tol_v3_te/seer/209	hypertension, tumorectomie, toxicités
+sparcling_cas_tol_v3_te/seer/174	métastases, taxane, Étalement, Hémato, Epithélie
+sparcling_cas_tol_v3_te/seer/596	tumorectomie
+sparcling_cas_tol_v3_te/seer/699	Absente
+sparcling_cas_tol_v3_te/seer/447	Toxicités
+sparcling_cas_tol_v3_te/seer/317	dermatite
+sparcling_cas_tol_v3_te/seer/487	Toxicités
+sparcling_cas_tol_v3_te/seer/618	dermatite
+sparcling_cas_tol_v3_te/seer/231	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/651	symptômes
+sparcling_cas_tol_v3_te/seer/103	mucosite
+sparcling_cas_tol_v3_te/seer/396	extension, Poursuite
+sparcling_cas_tol_v3_te/seer/370	dermatite, Chimiothérapie
+sparcling_cas_tol_v3_te/seer/479	récidive, tumorectomie, Diagnostic, atteinte
+sparcling_cas_tol_v3_te/seer/678	complication
+sparcling_cas_tol_v3_te/seer/76	dermatite
+sparcling_cas_tol_v3_te/seer/676	Toxicités
+sparcling_cas_tol_v3_te/seer/207	Toxicités
+sparcling_cas_tol_v3_te/seer/229	HER, récidive, tumorectomie
+sparcling_cas_tol_v3_te/seer/521	Lymphangite
+sparcling_cas_tol_v3_te/seer/632	Toxicités
+sparcling_cas_tol_v3_te/seer/117	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/143	dermatite
+sparcling_cas_tol_v3_te/seer/510	complication
+sparcling_cas_tol_v3_te/seer/545	Toxicités
+sparcling_cas_tol_v3_te/seer/260	signe infectieux, métastase
+sparcling_cas_tol_v3_te/seer/258	tabagisme, tumorectomie, dermatite, nécrose, adénopathie
+sparcling_cas_tol_v3_te/seer/393	Toxicités
+sparcling_cas_tol_v3_te/seer/294	métastase
+sparcling_cas_tol_v3_te/seer/220	Toxicités
+sparcling_cas_tol_v3_te/seer/265	symptômes, Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/640	Toxicités
+sparcling_cas_tol_v3_te/seer/344	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/635	Toxicités
+sparcling_cas_tol_v3_te/seer/256	dermatite
+sparcling_cas_tol_v3_te/seer/637	Toxicités
+sparcling_cas_tol_v3_te/seer/310	tumorectomie, dermatite
+sparcling_cas_tol_v3_te/seer/155	dermatite
+sparcling_cas_tol_v3_te/seer/531	symptômes, Dermatite, pneumonite
+sparcling_cas_tol_v3_te/seer/492	Toxicités
+sparcling_cas_tol_v3_te/seer/153	Dermatite
+sparcling_cas_tol_v3_te/seer/338	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/340	Toxicités
+sparcling_cas_tol_v3_te/seer/266	Toxicités
+sparcling_cas_tol_v3_te/seer/65	Eczéma, Toxicités
+sparcling_cas_tol_v3_te/seer/268	dermatite, pneumonite, cardiotoxicité, métastase
+sparcling_cas_tol_v3_te/seer/374	Toxicités
+sparcling_cas_tol_v3_te/seer/177	Toxicités
+sparcling_cas_tol_v3_te/seer/458	Epithélie
+sparcling_cas_tol_v3_te/seer/86	atteinte
+sparcling_cas_tol_v3_te/seer/199	Toxicités
+sparcling_cas_tol_v3_te/seer/384	Toxicités
+sparcling_cas_tol_v3_te/seer/97	dermatite
+sparcling_cas_tol_v3_te/seer/570	Toxicités
+sparcling_cas_tol_v3_te/seer/28	tumorectomie
+sparcling_cas_tol_v3_te/seer/671	complication, dermatite
+sparcling_cas_tol_v3_te/seer/516	Toxicités
+sparcling_cas_tol_v3_te/seer/95	Toxicités, Eczéma, pneumonite
+sparcling_cas_tol_v3_te/seer/206	ganglions, atteinte, dermatite, lymphangite, pneumonite, récidive
+sparcling_cas_tol_v3_te/seer/366	Toxicités
+sparcling_cas_tol_v3_te/seer/24	dermatite
+sparcling_cas_tol_v3_te/seer/572	Diagnostic, HER, lymphangite
+sparcling_cas_tol_v3_te/seer/367	Toxicités
+sparcling_cas_tol_v3_te/seer/166	Toxicités, lymphangite, pneumonite
+sparcling_cas_tol_v3_te/seer/488	Toxicités
+sparcling_cas_tol_v3_te/seer/631	Toxicités, pneumonite
+sparcling_cas_tol_v3_te/seer/322	Toxicités, Dermatite
+sparcling_cas_tol_v3_te/seer/546	Toxicités
+sparcling_cas_tol_v3_te/seer/399	Toxicités, Eczéma
+sparcling_cas_tol_v3_te/seer/456	Mucosite, Toxicités
+sparcling_cas_tol_v3_te/seer/72	dermatite
+sparcling_cas_tol_v3_te/seer/147	symptômes, cardiotoxicity
+sparcling_cas_tol_v3_te/seer/108	pneumonite, Toxicités, dermatite
+sparcling_cas_tol_v3_te/seer/204	Toxicités
+sparcling_cas_tol_v3_te/seer/42	Toxicités
+sparcling_cas_tol_v3_te/seer/311	Toxicités
+sparcling_cas_tol_v3_te/seer/508	pneumonite, Toxicités
+sparcling_cas_tol_v3_te/seer/462	pneumonite, Toxicités
+sparcling_cas_tol_v3_te/seer/233	Toxicités
+sparcling_cas_tol_v3_te/seer/645	Toxicités
+sparcling_cas_tol_v3_te/seer/358	épithélie
+sparcling_cas_tol_v4_te/metabric/452	symptômes
+sparcling_cas_tol_v4_te/metabric/18	symptômes
+sparcling_cas_tol_v4_te/metabric/598	HER
+sparcling_cas_tol_v4_te/metabric/352	symptômes
+sparcling_cas_tol_v4_te/metabric/667	symptômes
+sparcling_cas_tol_v4_te/metabric/308	hypofractionnement, symptômes
+sparcling_cas_tol_v4_te/metabric/142	symptômes
+sparcling_cas_tol_v4_te/metabric/41	atteinte, ganglion, toxicités
+sparcling_cas_tol_v4_te/metabric/48	symptômes
+sparcling_cas_tol_v4_te/metabric/584	Hémorragie
+sparcling_cas_tol_v4_te/metabric/205	tumorectomie, symptômes
+sparcling_cas_tol_v4_te/metabric/133	symptômes
+sparcling_cas_tol_v4_te/metabric/415	métastase
+sparcling_cas_tol_v4_te/metabric/568	Hémorragie
+sparcling_cas_tol_v4_te/metabric/279	dermatite, pneumonite
+sparcling_cas_tol_v4_te/metabric/649	chimiothérapie
+sparcling_cas_tol_v4_te/metabric/29	Toxicités
+sparcling_cas_tol_v4_te/metabric/546	dermatite
+sparcling_cas_tol_v4_te/metabric/110	tumorectomie, chimiothérapie
+sparcling_cas_tol_v4_te/metabric/64	symptômes
+sparcling_cas_tol_v4_te/metabric/227	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/631	symptômes
+sparcling_cas_tol_v4_te/metabric/17	HER, symptômes
+sparcling_cas_tol_v4_te/metabric/229	larmes
+sparcling_cas_tol_v4_te/metabric/82	Toxicités, Hémocutanéité
+sparcling_cas_tol_v4_te/metabric/149	Hémorragie
+sparcling_cas_tol_v4_te/metabric/117	métastasis, tumorectomie, symptômes, rosacée
+sparcling_cas_tol_v4_te/metabric/138	Toxicités
+sparcling_cas_tol_v4_te/metabric/94	symptômes, ER
+sparcling_cas_tol_v4_te/metabric/207	dermatite
+sparcling_cas_tol_v4_te/metabric/567	symptômes
+sparcling_cas_tol_v4_te/metabric/284	symptômes
+sparcling_cas_tol_v4_te/metabric/381	Toxicités
+sparcling_cas_tol_v4_te/metabric/644	symptômes
+sparcling_cas_tol_v4_te/metabric/514	symptômes
+sparcling_cas_tol_v4_te/metabric/389	symptômes
+sparcling_cas_tol_v4_te/metabric/153	chimiothérapie
+sparcling_cas_tol_v4_te/metabric/643	dermatite
+sparcling_cas_tol_v4_te/metabric/42	symptômes
+sparcling_cas_tol_v4_te/metabric/209	dermatite
+sparcling_cas_tol_v4_te/metabric/145	Tumeur, récidive, Diagnostic, cicatrices
+sparcling_cas_tol_v4_te/metabric/443	pneumonite, myocardite
+sparcling_cas_tol_v4_te/metabric/474	dermatite
+sparcling_cas_tol_v4_te/metabric/88	Toxicités
+sparcling_cas_tol_v4_te/metabric/137	dermatite
+sparcling_cas_tol_v4_te/metabric/46	atteinte, HER, dermatite
+sparcling_cas_tol_v4_te/metabric/511	symptômes
+sparcling_cas_tol_v4_te/metabric/599	symptômes
+sparcling_cas_tol_v4_te/metabric/335	HER, dermatite
+sparcling_cas_tol_v4_te/metabric/322	Diagnostic, dermatite
+sparcling_cas_tol_v4_te/metabric/541	récidive
+sparcling_cas_tol_v4_te/metabric/484	symptômes
+sparcling_cas_tol_v4_te/metabric/53	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/347	symptômes, nécrose
+sparcling_cas_tol_v4_te/metabric/476	symptômes
+sparcling_cas_tol_v4_te/metabric/675	symptômes
+sparcling_cas_tol_v4_te/metabric/698	ulcérations
+sparcling_cas_tol_v4_te/metabric/108	symptômes
+sparcling_cas_tol_v4_te/metabric/174	symptômes
+sparcling_cas_tol_v4_te/metabric/387	Toxicités
+sparcling_cas_tol_v4_te/metabric/693	HER, chimiothérapie, symptômes
+sparcling_cas_tol_v4_te/metabric/230	CTCAE
+sparcling_cas_tol_v4_te/metabric/297	dermatite
+sparcling_cas_tol_v4_te/metabric/590	symptômes
+sparcling_cas_tol_v4_te/metabric/254	Toxicités, Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/84	épilation
+sparcling_cas_tol_v4_te/metabric/214	dermatite, pneumonite
+sparcling_cas_tol_v4_te/metabric/485	lymphangite
+sparcling_cas_tol_v4_te/metabric/73	Toxicités
+sparcling_cas_tol_v4_te/metabric/111	Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/152	métastases
+sparcling_cas_tol_v4_te/metabric/300	tumorectomie
+sparcling_cas_tol_v4_te/metabric/669	Hémorragie
+sparcling_cas_tol_v4_te/metabric/437	Toxicités
+sparcling_cas_tol_v4_te/metabric/416	tumorectomie
+sparcling_cas_tol_v4_te/metabric/431	dermatite
+sparcling_cas_tol_v4_te/metabric/447	dermatite
+sparcling_cas_tol_v4_te/metabric/549	chimiothérapie
+sparcling_cas_tol_v4_te/metabric/594	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/27	toxicités
+sparcling_cas_tol_v4_te/metabric/196	lymphangite
+sparcling_cas_tol_v4_te/metabric/89	dermatite
+sparcling_cas_tol_v4_te/metabric/241	antalgique
+sparcling_cas_tol_v4_te/metabric/91	dermatite, pneumonite, métastases
+sparcling_cas_tol_v4_te/metabric/31	symptômes
+sparcling_cas_tol_v4_te/metabric/575	métastases, symptômes, chimiothérapie, symptôme
+sparcling_cas_tol_v4_te/metabric/517	HER, Planification, dermatite, extension
+sparcling_cas_tol_v4_te/metabric/482	Toxicités
+sparcling_cas_tol_v4_te/metabric/496	dermatose
+sparcling_cas_tol_v4_te/metabric/605	phosphataemia
+sparcling_cas_tol_v4_te/metabric/23	Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/689	Toxicités
+sparcling_cas_tol_v4_te/metabric/401	symptômes
+sparcling_cas_tol_v4_te/metabric/14	bulles
+sparcling_cas_tol_v4_te/metabric/245	atteinte
+sparcling_cas_tol_v4_te/metabric/392	dermatite
+sparcling_cas_tol_v4_te/metabric/422	dermatite
+sparcling_cas_tol_v4_te/metabric/9	symptômes
+sparcling_cas_tol_v4_te/metabric/528	Toxicités
+sparcling_cas_tol_v4_te/metabric/595	HER, radiothérapie
+sparcling_cas_tol_v4_te/metabric/652	dermatite
+sparcling_cas_tol_v4_te/metabric/441	dermatite
+sparcling_cas_tol_v4_te/metabric/691	dermatite
+sparcling_cas_tol_v4_te/metabric/663	dermatite
+sparcling_cas_tol_v4_te/metabric/231	symptômes, dermatite
+sparcling_cas_tol_v4_te/metabric/132	Dermatite
+sparcling_cas_tol_v4_te/metabric/348	Dermatite
+sparcling_cas_tol_v4_te/metabric/404	HER, symptômes
+sparcling_cas_tol_v4_te/metabric/177	nécrose
+sparcling_cas_tol_v4_te/metabric/242	ER
+sparcling_cas_tol_v4_te/metabric/380	Hémorragie
+sparcling_cas_tol_v4_te/metabric/617	Toxicités, lymphangite, phlébite
+sparcling_cas_tol_v4_te/metabric/182	Toxicités
+sparcling_cas_tol_v4_te/metabric/487	hypertension, tumorectomie, atteinte, chimiothérapie, symptômes, toxicités
+sparcling_cas_tol_v4_te/metabric/558	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/197	Dermatite
+sparcling_cas_tol_v4_te/metabric/295	symptômes
+sparcling_cas_tol_v4_te/metabric/260	métastases, atteinte, chimiothérapie, symptômes
+sparcling_cas_tol_v4_te/metabric/351	HER, chimiothérapie
+sparcling_cas_tol_v4_te/metabric/32	Toxicités
+sparcling_cas_tol_v4_te/metabric/203	Toxicités
+sparcling_cas_tol_v4_te/metabric/249	Epilation
+sparcling_cas_tol_v4_te/metabric/456	dermatite
+sparcling_cas_tol_v4_te/metabric/317	HER, humidité
+sparcling_cas_tol_v4_te/metabric/388	Toxicités
+sparcling_cas_tol_v4_te/metabric/8	pneumonite
+sparcling_cas_tol_v4_te/metabric/104	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/486	dermatite
+sparcling_cas_tol_v4_te/metabric/256	symptômes, atteinte, dermatite
+sparcling_cas_tol_v4_te/metabric/283	tension
+sparcling_cas_tol_v4_te/metabric/310	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/71	pneumonite
+sparcling_cas_tol_v4_te/metabric/168	Toxicités
+sparcling_cas_tol_v4_te/metabric/275	Toxicités
+sparcling_cas_tol_v4_te/metabric/374	toxicités
+sparcling_cas_tol_v4_te/metabric/683	symptômes
+sparcling_cas_tol_v4_te/metabric/672	métastase
+sparcling_cas_tol_v4_te/metabric/314	Toxicités
+sparcling_cas_tol_v4_te/metabric/226	Hémocutanéité
+sparcling_cas_tol_v4_te/metabric/356	dermatite
+sparcling_cas_tol_v4_te/metabric/661	Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/93	HER, dermatite
+sparcling_cas_tol_v4_te/metabric/540	tumorectomie
+sparcling_cas_tol_v4_te/metabric/662	hypertension, pneumonite, cardiotoxicité
+sparcling_cas_tol_v4_te/metabric/16	dermatite
+sparcling_cas_tol_v4_te/metabric/430	symptômes
+sparcling_cas_tol_v4_te/metabric/695	épilation, mucosite, diarrhée, toxicités
+sparcling_cas_tol_v4_te/metabric/285	cardiomyopathie, Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/243	dermatite
+sparcling_cas_tol_v4_te/metabric/446	Toxicités
+sparcling_cas_tol_v4_te/metabric/130	complication
+sparcling_cas_tol_v4_te/metabric/188	Toxicités
+sparcling_cas_tol_v4_te/metabric/327	Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/280	Toxicités
+sparcling_cas_tol_v4_te/metabric/97	dermatite
+sparcling_cas_tol_v4_te/metabric/289	dermatite
+sparcling_cas_tol_v4_te/metabric/338	émollients
+sparcling_cas_tol_v4_te/metabric/619	symptômes
+sparcling_cas_tol_v4_te/metabric/238	hypertension, tumorectomie, chimiothérapie
+sparcling_cas_tol_v4_te/metabric/345	Toxicités
+sparcling_cas_tol_v4_te/metabric/674	Toxicités, pneumonite, névralgie, lymphangite
+sparcling_cas_tol_v4_te/metabric/220	Toxicités
+sparcling_cas_tol_v4_te/metabric/525	chimiothérapie, dermatite
+sparcling_cas_tol_v4_te/metabric/324	dermatite
+sparcling_cas_tol_v4_te/metabric/76	dermatite
+sparcling_cas_tol_v4_te/metabric/151	Toxicités
+sparcling_cas_tol_v4_te/metabric/309	Toxicités
+sparcling_cas_tol_v4_te/metabric/270	Toxicités
+sparcling_cas_tol_v4_te/metabric/526	Toxicités
+sparcling_cas_tol_v4_te/metabric/267	Dermatite
+sparcling_cas_tol_v4_te/metabric/114	métastatique
+sparcling_cas_tol_v4_te/metabric/654	dermatite, Toxicités
+sparcling_cas_tol_v4_te/metabric/264	pneumonite, cardiotoxicity
+sparcling_cas_tol_v4_te/metabric/407	erythematosité
+sparcling_cas_tol_v4_te/metabric/296	gonflement
+sparcling_cas_tol_v4_te/metabric/250	Toxicités, séquelle
+sparcling_cas_tol_v4_te/metabric/146	Toxicités
+sparcling_cas_tol_v4_te/metabric/293	eczéma
+sparcling_cas_tol_v4_te/metabric/56	Diagnostic, métastases
+sparcling_cas_tol_v4_te/metabric/621	Toxicités
+sparcling_cas_tol_v4_te/metabric/339	Carcinome, dermatite, pneumonite
+sparcling_cas_tol_v4_te/metabric/699	Toxicités
+sparcling_cas_tol_v4_te/metabric/263	métastases
+sparcling_cas_tol_v4_te/metabric/665	dermatite, pneumonite, cardiotoxicité
+sparcling_cas_tol_v4_te/metabric/265	Toxicités
+sparcling_cas_tol_v4_te/metabric/411	Toxicités
+sparcling_cas_tol_v4_te/metabric/360	Dermatite, chimiothérapie
+sparcling_cas_tol_v4_te/metabric/518	CTCAE
+sparcling_cas_tol_v4_te/metabric/646	Toxicités, Epithélie, chimiothérapie
+sparcling_cas_tol_v4_te/metabric/591	dermatite
+sparcling_cas_tol_v4_te/metabric/651	Toxicités
+sparcling_cas_tol_v4_te/metabric/118	Dermatite
+sparcling_cas_tol_v4_te/metabric/169	chimiothérapie, dermatite
+sparcling_cas_tol_v4_te/metabric/569	Toxicités, séquelle
+sparcling_cas_tol_v4_te/metabric/396	Toxicités
+sparcling_cas_tol_v4_te/metabric/161	Toxicités, dermatite
+sparcling_cas_tol_v4_te/metabric/200	Toxicités
+sparcling_cas_tol_v4_te/metabric/24	Toxicités
+sparcling_cas_tol_v4_te/metabric/332	Toxicités
+sparcling_cas_tol_v4_te/metabric/657	Toxicités
+sparcling_cas_tol_v4_te/metabric/100	Toxicités
+sparcling_cas_tol_v4_te/metabric/217	métastase
+sparcling_cas_tol_v4_te/metabric/298	métastase
+sparcling_cas_tol_v4_te/metabric/630	dermatite, métastase, symptôme
+sparcling_cas_tol_v4_te/metabric/286	dermatite
+sparcling_cas_tol_v4_te/metabric/239	Diagnostic, hypofractionnement, pneumonite, récidive
+sparcling_cas_tol_v4_te/metabric/164	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/450	Toxicités
+sparcling_cas_tol_v4_te/metabric/509	infection
+sparcling_cas_tol_v4_te/metabric/373	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/metabric/165	HER, atteinte, tumorectomie
+sparcling_cas_tol_v4_te/metabric/135	Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/582	atteinte, chimiothérapie, symptômes
+sparcling_cas_tol_v4_te/metabric/640	epithélie
+sparcling_cas_tol_v4_te/metabric/499	chimiothérapie, hormonothérapie
+sparcling_cas_tol_v4_te/metabric/54	dermatite, crèmes
+sparcling_cas_tol_v4_te/metabric/510	Hypertension, tumorectomie, HER, Carcinome, fissuration
+sparcling_cas_tol_v4_te/metabric/676	tumorectomie, Diagnostic, métastases, atteinte, symptômes
+sparcling_cas_tol_v4_te/metabric/424	dermatite, symptômes
+sparcling_cas_tol_v4_te/metabric/613	Toxicités, Eczéma
+sparcling_cas_tol_v4_te/metabric/483	Toxicités
+sparcling_cas_tol_v4_te/metabric/494	épilation, Toxicités
+sparcling_cas_tol_v4_te/metabric/25	Toxicités
+sparcling_cas_tol_v4_te/metabric/83	Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/313	Toxicités, symptôme
+sparcling_cas_tol_v4_te/metabric/571	dermatite, lymphangite
+sparcling_cas_tol_v4_te/metabric/67	symptômes, Toxicités
+sparcling_cas_tol_v4_te/metabric/12	toxicités
+sparcling_cas_tol_v4_te/metabric/463	Chimiothérapie
+sparcling_cas_tol_v4_te/metabric/426	Toxicités
+sparcling_cas_tol_v4_te/metabric/609	Toxicités
+sparcling_cas_tol_v4_te/metabric/140	HER, récidive, dermatite
+sparcling_cas_tol_v4_te/metabric/635	métastases
+sparcling_cas_tol_v4_te/metabric/98	dermatite
+sparcling_cas_tol_v4_te/metabric/51	erythema
+sparcling_cas_tol_v4_te/metabric/513	dermatite
+sparcling_cas_tol_v4_te/metabric/218	atteinte
+sparcling_cas_tol_v4_te/metabric/596	HER, dermatite
+sparcling_cas_tol_v4_te/metabric/211	Toxicités
+sparcling_cas_tol_v4_te/metabric/580	hypertension
+sparcling_cas_tol_v4_te/metabric/557	Toxicités, écrème
+sparcling_cas_tol_v4_te/metabric/385	Toxicités
+sparcling_cas_tol_v4_te/metabric/365	Dermatite
+sparcling_cas_tol_v4_te/metabric/362	Toxicités
+sparcling_cas_tol_v4_te/metabric/658	Toxicités, dermatite
+sparcling_cas_tol_v4_te/metabric/656	Toxicités, crèmes
+sparcling_cas_tol_v4_te/metabric/359	Toxicités
+sparcling_cas_tol_v4_te/metabric/687	Toxicités
+sparcling_cas_tol_v4_te/metabric/192	Toxicités
+sparcling_cas_tol_v4_te/metabric/316	Toxicités
+sparcling_cas_tol_v4_te/metabric/346	mucosite, Toxicités
+sparcling_cas_tol_v4_te/metabric/232	dermatite
+sparcling_cas_tol_v4_te/metabric/399	diarrhée, mucosite, Toxicités
+sparcling_cas_tol_v4_te/metabric/175	Toxicités
+sparcling_cas_tol_v4_te/seer/513	HT, HER, récidive
+sparcling_cas_tol_v4_te/seer/599	récidive
+sparcling_cas_tol_v4_te/seer/29	symptômes
+sparcling_cas_tol_v4_te/seer/472	symptômes
+sparcling_cas_tol_v4_te/seer/240	symptômes
+sparcling_cas_tol_v4_te/seer/563	pneumonite
+sparcling_cas_tol_v4_te/seer/527	tumorectomie, symptômes
+sparcling_cas_tol_v4_te/seer/466	Dermatite
+sparcling_cas_tol_v4_te/seer/424	métastase
+sparcling_cas_tol_v4_te/seer/592	symptômes
+sparcling_cas_tol_v4_te/seer/275	symptômes, Chimiothérapie
+sparcling_cas_tol_v4_te/seer/205	symptômes
+sparcling_cas_tol_v4_te/seer/392	tumorectomie
+sparcling_cas_tol_v4_te/seer/641	toxicités
+sparcling_cas_tol_v4_te/seer/124	Chimiothérapie
+sparcling_cas_tol_v4_te/seer/273	récidive, dermatite
+sparcling_cas_tol_v4_te/seer/71	dermatite, pneumonite
+sparcling_cas_tol_v4_te/seer/667	métastases, symptomatiquement
+sparcling_cas_tol_v4_te/seer/383	Toxicités
+sparcling_cas_tol_v4_te/seer/450	dermatite
+sparcling_cas_tol_v4_te/seer/381	métastase, alerte
+sparcling_cas_tol_v4_te/seer/208	récidive
+sparcling_cas_tol_v4_te/seer/78	symptômes
+sparcling_cas_tol_v4_te/seer/339	dermatite
+sparcling_cas_tol_v4_te/seer/627	Chimiothérapie
+sparcling_cas_tol_v4_te/seer/435	symptômes
+sparcling_cas_tol_v4_te/seer/566	Eczéma
+sparcling_cas_tol_v4_te/seer/96	tumorectomie
+sparcling_cas_tol_v4_te/seer/196	tumorectomie
+sparcling_cas_tol_v4_te/seer/134	dermatite
+sparcling_cas_tol_v4_te/seer/189	symptômes
+sparcling_cas_tol_v4_te/seer/639	symptômes
+sparcling_cas_tol_v4_te/seer/313	pneumonite
+sparcling_cas_tol_v4_te/seer/58	Chimiothérapie, dermatite
+sparcling_cas_tol_v4_te/seer/480	tabagisme, tumorectomie
+sparcling_cas_tol_v4_te/seer/448	symptômes
+sparcling_cas_tol_v4_te/seer/173	symptômes
+sparcling_cas_tol_v4_te/seer/547	Hémorragie
+sparcling_cas_tol_v4_te/seer/556	dermatite
+sparcling_cas_tol_v4_te/seer/415	ulcérations, lymphangite, pneumonite, myocardite
+sparcling_cas_tol_v4_te/seer/10	hypertension, cancer
+sparcling_cas_tol_v4_te/seer/489	Lymphangite
+sparcling_cas_tol_v4_te/seer/16	symptômes
+sparcling_cas_tol_v4_te/seer/354	récidive, HER, dermatite, métastases
+sparcling_cas_tol_v4_te/seer/441	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/seer/35	dermatite
+sparcling_cas_tol_v4_te/seer/368	Chimiothérapie
+sparcling_cas_tol_v4_te/seer/167	Dermatite
+sparcling_cas_tol_v4_te/seer/659	Toxicités
+sparcling_cas_tol_v4_te/seer/405	Lymphangite
+sparcling_cas_tol_v4_te/seer/6	toxicités
+sparcling_cas_tol_v4_te/seer/484	symptômes
+sparcling_cas_tol_v4_te/seer/598	pneumonite
+sparcling_cas_tol_v4_te/seer/646	toxicités, dermatite
+sparcling_cas_tol_v4_te/seer/316	dermatite
+sparcling_cas_tol_v4_te/seer/327	Toxicités
+sparcling_cas_tol_v4_te/seer/470	Hémorragie
+sparcling_cas_tol_v4_te/seer/602	atteinte
+sparcling_cas_tol_v4_te/seer/617	symptômes
+sparcling_cas_tol_v4_te/seer/314	dermatite
+sparcling_cas_tol_v4_te/seer/657	atteinte
+sparcling_cas_tol_v4_te/seer/359	dermatite
+sparcling_cas_tol_v4_te/seer/604	symptômes
+sparcling_cas_tol_v4_te/seer/38	Diagnostic, tumorectomie
+sparcling_cas_tol_v4_te/seer/634	mucosite
+sparcling_cas_tol_v4_te/seer/674	Toxicités
+sparcling_cas_tol_v4_te/seer/110	symptômes
+sparcling_cas_tol_v4_te/seer/680	erythematosquameuse
+sparcling_cas_tol_v4_te/seer/375	arthralgie
+sparcling_cas_tol_v4_te/seer/236	Toxicités, Pectoralité
+sparcling_cas_tol_v4_te/seer/372	Lymphangite
+sparcling_cas_tol_v4_te/seer/114	tumorectomie
+sparcling_cas_tol_v4_te/seer/564	Dermatite, pneumonite
+sparcling_cas_tol_v4_te/seer/606	erythematosclérose
+sparcling_cas_tol_v4_te/seer/94	métastase, adénopathie
+sparcling_cas_tol_v4_te/seer/391	complication
+sparcling_cas_tol_v4_te/seer/432	mucosite
+sparcling_cas_tol_v4_te/seer/244	Toxicités
+sparcling_cas_tol_v4_te/seer/360	symptômes, Toxicités
+sparcling_cas_tol_v4_te/seer/364	symptômes, lymphangite
+sparcling_cas_tol_v4_te/seer/689	dermatite
+sparcling_cas_tol_v4_te/seer/107	dermatite
+sparcling_cas_tol_v4_te/seer/615	métastase
+sparcling_cas_tol_v4_te/seer/675	épithélie
+sparcling_cas_tol_v4_te/seer/23	Toxicités
+sparcling_cas_tol_v4_te/seer/341	dermatite
+sparcling_cas_tol_v4_te/seer/19	Hémorragie
+sparcling_cas_tol_v4_te/seer/690	tumorectomie, récidive, aires
+sparcling_cas_tol_v4_te/seer/380	Toxicités
+sparcling_cas_tol_v4_te/seer/524	symptômes
+sparcling_cas_tol_v4_te/seer/621	signe inflammatoire
+sparcling_cas_tol_v4_te/seer/46	symptômes
+sparcling_cas_tol_v4_te/seer/225	Toxicités
+sparcling_cas_tol_v4_te/seer/301	symptômes, Chimiothérapie
+sparcling_cas_tol_v4_te/seer/251	dermatite
+sparcling_cas_tol_v4_te/seer/588	Toxicités
+sparcling_cas_tol_v4_te/seer/125	HER, récidive, tumorectomie
+sparcling_cas_tol_v4_te/seer/552	symptômes
+sparcling_cas_tol_v4_te/seer/439	Toxicités, Hémato
+sparcling_cas_tol_v4_te/seer/93	dermatite
+sparcling_cas_tol_v4_te/seer/549	dermatite
+sparcling_cas_tol_v4_te/seer/517	dermatite
+sparcling_cas_tol_v4_te/seer/151	HER, tumorectomie
+sparcling_cas_tol_v4_te/seer/295	symptômes
+sparcling_cas_tol_v4_te/seer/195	complication
+sparcling_cas_tol_v4_te/seer/529	Eczéma
+sparcling_cas_tol_v4_te/seer/350	symptômes
+sparcling_cas_tol_v4_te/seer/49	symptômes
+sparcling_cas_tol_v4_te/seer/346	dermatite
+sparcling_cas_tol_v4_te/seer/44	Toxicités
+sparcling_cas_tol_v4_te/seer/172	dermatite
+sparcling_cas_tol_v4_te/seer/371	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/seer/52	Toxicités
+sparcling_cas_tol_v4_te/seer/413	dermatite
+sparcling_cas_tol_v4_te/seer/139	dermatite
+sparcling_cas_tol_v4_te/seer/85	dermatite, tumorectomie
+sparcling_cas_tol_v4_te/seer/520	hypertension, dermatite
+sparcling_cas_tol_v4_te/seer/608	dermatite, Toxicités
+sparcling_cas_tol_v4_te/seer/673	dermatite
+sparcling_cas_tol_v4_te/seer/425	rosacée
+sparcling_cas_tol_v4_te/seer/227	Toxicités
+sparcling_cas_tol_v4_te/seer/600	Toxicités
+sparcling_cas_tol_v4_te/seer/698	tumorectomie
+sparcling_cas_tol_v4_te/seer/543	dermatite
+sparcling_cas_tol_v4_te/seer/653	pneumonite
+sparcling_cas_tol_v4_te/seer/334	Toxicités
+sparcling_cas_tol_v4_te/seer/502	hypertension
+sparcling_cas_tol_v4_te/seer/474	tumorectomie, toxicités
+sparcling_cas_tol_v4_te/seer/15	Mucosite
+sparcling_cas_tol_v4_te/seer/668	Toxicités, pneumonite
+sparcling_cas_tol_v4_te/seer/571	dermatite
+sparcling_cas_tol_v4_te/seer/532	Toxicités
+sparcling_cas_tol_v4_te/seer/696	pneumonite
+sparcling_cas_tol_v4_te/seer/525	tumorectomie, dermatite, récidive
+sparcling_cas_tol_v4_te/seer/64	Toxicités
+sparcling_cas_tol_v4_te/seer/628	dermatite
+sparcling_cas_tol_v4_te/seer/218	dermatite
+sparcling_cas_tol_v4_te/seer/31	dermatite
+sparcling_cas_tol_v4_te/seer/91	dermatite, séquelles
+sparcling_cas_tol_v4_te/seer/3	HER
+sparcling_cas_tol_v4_te/seer/200	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/seer/149	Toxicités
+sparcling_cas_tol_v4_te/seer/335	toxicités
+sparcling_cas_tol_v4_te/seer/73	Toxicités
+sparcling_cas_tol_v4_te/seer/504	pneumonite, Toxicités
+sparcling_cas_tol_v4_te/seer/12	Eczéma
+sparcling_cas_tol_v4_te/seer/144	tumorectomie, hypofractionnement, pneumonite
+sparcling_cas_tol_v4_te/seer/279	Toxicités
+sparcling_cas_tol_v4_te/seer/9	dermatite
+sparcling_cas_tol_v4_te/seer/54	ulcérations, dermatite
+sparcling_cas_tol_v4_te/seer/106	métastase, pneumonite
+sparcling_cas_tol_v4_te/seer/307	dermatite
+sparcling_cas_tol_v4_te/seer/101	Toxicités
+sparcling_cas_tol_v4_te/seer/223	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/seer/160	symptômes
+sparcling_cas_tol_v4_te/seer/499	Toxicités
+sparcling_cas_tol_v4_te/seer/18	symptômes
+sparcling_cas_tol_v4_te/seer/447	Toxicités
+sparcling_cas_tol_v4_te/seer/419	hypertension
+sparcling_cas_tol_v4_te/seer/670	dermatite
+sparcling_cas_tol_v4_te/seer/232	dermatite
+sparcling_cas_tol_v4_te/seer/618	dermatite, métastase
+sparcling_cas_tol_v4_te/seer/231	hypertension, dermatite
+sparcling_cas_tol_v4_te/seer/651	atteinte
+sparcling_cas_tol_v4_te/seer/684	Toxicités, Dermatite
+sparcling_cas_tol_v4_te/seer/118	symptômes
+sparcling_cas_tol_v4_te/seer/423	Toxicités
+sparcling_cas_tol_v4_te/seer/479	récidive, Diagnostic, métastasis, tumorectomie
+sparcling_cas_tol_v4_te/seer/678	dermatite, pneumonite, cardiotoxicity
+sparcling_cas_tol_v4_te/seer/226	dermatite
+sparcling_cas_tol_v4_te/seer/596	hypertension, dermatite, symptômes
+sparcling_cas_tol_v4_te/seer/632	symptômes, dermatite, pneumonite
+sparcling_cas_tol_v4_te/seer/117	Toxicités
+sparcling_cas_tol_v4_te/seer/510	dermatite
+sparcling_cas_tol_v4_te/seer/545	Toxicités
+sparcling_cas_tol_v4_te/seer/164	dermatite
+sparcling_cas_tol_v4_te/seer/528	séquelle
+sparcling_cas_tol_v4_te/seer/393	Toxicités
+sparcling_cas_tol_v4_te/seer/640	asymptomatique, Toxicités
+sparcling_cas_tol_v4_te/seer/344	Toxicités, Absente
+sparcling_cas_tol_v4_te/seer/635	Toxicités
+sparcling_cas_tol_v4_te/seer/256	symptômes
+sparcling_cas_tol_v4_te/seer/637	Toxicités, Eczéma
+sparcling_cas_tol_v4_te/seer/310	tumorectomie, ganglions, atteinte
+sparcling_cas_tol_v4_te/seer/676	Toxicités
+sparcling_cas_tol_v4_te/seer/155	dermatite
+sparcling_cas_tol_v4_te/seer/531	dermatite
+sparcling_cas_tol_v4_te/seer/492	Toxicités
+sparcling_cas_tol_v4_te/seer/294	dermatite
+sparcling_cas_tol_v4_te/seer/326	Toxicités, Chimiothérapie
+sparcling_cas_tol_v4_te/seer/153	dermatite
+sparcling_cas_tol_v4_te/seer/338	Toxicités, lymphangite
+sparcling_cas_tol_v4_te/seer/437	dermatite
+sparcling_cas_tol_v4_te/seer/265	dermatite, Toxicités
+sparcling_cas_tol_v4_te/seer/340	Toxicités, pneumonite
+sparcling_cas_tol_v4_te/seer/266	Toxicités
+sparcling_cas_tol_v4_te/seer/65	Toxicités, modification
+sparcling_cas_tol_v4_te/seer/374	Toxicités, Eczéma
+sparcling_cas_tol_v4_te/seer/177	diarrhée, mucosite, cytopénies, Toxicités
+sparcling_cas_tol_v4_te/seer/330	Toxicités
+sparcling_cas_tol_v4_te/seer/458	Toxicités
+sparcling_cas_tol_v4_te/seer/471	mucosite
+sparcling_cas_tol_v4_te/seer/174	Épithélie
+sparcling_cas_tol_v4_te/seer/199	Toxicités
+sparcling_cas_tol_v4_te/seer/97	dermatite, Toxicités
+sparcling_cas_tol_v4_te/seer/487	Toxicités
+sparcling_cas_tol_v4_te/seer/428	dermatite
+sparcling_cas_tol_v4_te/seer/494	rosacée
+sparcling_cas_tol_v4_te/seer/66	tumorectomie, Diagnostic, métastases, hypofractionnement
+sparcling_cas_tol_v4_te/seer/40	pneumonite
+sparcling_cas_tol_v4_te/seer/426	toxicités, dermatite
+sparcling_cas_tol_v4_te/seer/95	Toxicités
+sparcling_cas_tol_v4_te/seer/292	Chimiothérapie, Terminé
+sparcling_cas_tol_v4_te/seer/550	dermatite
+sparcling_cas_tol_v4_te/seer/86	dermatite, atteinte
+sparcling_cas_tol_v4_te/seer/449	Toxicités
+sparcling_cas_tol_v4_te/seer/182	Eczéma
+sparcling_cas_tol_v4_te/seer/188	ulcérations
+sparcling_cas_tol_v4_te/seer/207	Lymphangite, Toxicités, tumor
+sparcling_cas_tol_v4_te/seer/62	dermatite
+sparcling_cas_tol_v4_te/seer/384	Toxicités
+sparcling_cas_tol_v4_te/seer/260	complication, dermatite
+sparcling_cas_tol_v4_te/seer/589	Toxicités
+sparcling_cas_tol_v4_te/seer/220	Toxicités
+sparcling_cas_tol_v4_te/seer/367	Toxicités
+sparcling_cas_tol_v4_te/seer/166	Dermatite
+sparcling_cas_tol_v4_te/seer/206	dermatite, métastases
+sparcling_cas_tol_v4_te/seer/488	Toxicités
+sparcling_cas_tol_v4_te/seer/631	Toxicités
+sparcling_cas_tol_v4_te/seer/546	Toxicités
+sparcling_cas_tol_v4_te/seer/572	atteinte, pneumonite
+sparcling_cas_tol_v4_te/seer/24	dermatite
+sparcling_cas_tol_v4_te/seer/72	Toxicités
+sparcling_cas_tol_v4_te/seer/34	mucosite, diarrhée
+sparcling_cas_tol_v4_te/seer/108	Toxicités
+sparcling_cas_tol_v4_te/seer/597	dermatite
+sparcling_cas_tol_v4_te/seer/436	Dermatite, lymphangite
+sparcling_cas_tol_v4_te/seer/42	Toxicités
+sparcling_cas_tol_v4_te/seer/516	diarrhée, mucosite, Toxicités
+sparcling_cas_tol_v4_te/seer/462	Toxicités, séquelle
+sparcling_cas_tol_v4_te/seer/366	Toxicités
+sparcling_cas_tol_v4_te/seer/508	Toxicités
+sparcling_cas_tol_v4_te/seer/645	Toxicités
+sparcling_cas_tol_v4_te/seer/399	Toxicités, Eczéma
+sparcling_cas_tol_v4_te/seer/210	dermatite
+sparcling_cas_tol_v4_te/seer/456	mucosite, Toxicités
+sparcling_cas_tol_v4_te/seer/233	Toxicités
+sparcling_cas_tol_v4_te/seer/358	Toxicités

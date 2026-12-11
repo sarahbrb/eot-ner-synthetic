@@ -57,7 +57,8 @@ GRAPH_WARNINGS = OUTPUT_DIR / "synthetic_annotations_graph_warnings.txt"
 
 # Only these generation families are annotated.
 FAMILIES = ("01_comparaison_modeles", "04_fewshot", "05_sparcling_integre_v3",
-            "sparcling_cas_tol", "sparcling_cas_tol_v3")
+            "sparcling_cas_tol", "sparcling_cas_tol_v3", "sparcling_cas_tol_v4",
+            "sparcling_cas_tol_te", "sparcling_cas_tol_v3_te", "sparcling_cas_tol_v4_te")
 REMOVED_TSV = OUTPUT_DIR / "synthetic_removed_toxicities.tsv"
 EXCEL_PATH = OUTPUT_DIR / "synthetic_toxicity_table.xlsx"
 RAW_CSV = OUTPUT_DIR / "synthetic_toxicity_table_raw.csv"

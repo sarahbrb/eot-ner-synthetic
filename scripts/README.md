@@ -28,7 +28,7 @@ python scripts/<script>.py
 | Shared module | Content |
 |---|---|
 | [`_notebook5.py`](_notebook5.py) | Loads the code of Daro's notebook 5, `notebooks/5.inference_pdf_docx_reports_to_toxicity_events.ipynb` (named `5.inference_toxicity_event_extraction_portable.ipynb` in his folder at the clinic): models, tokenisation, filters, without copying them. Used by steps 1, 2 and 4 |
-| [`_training.py`](_training.py) | All the training and evaluation logic: the 11 configurations, example construction, training, metrics, results table. Used by steps 3 to 11 |
+| [`_training.py`](_training.py) | All the training and evaluation logic: the 15 configurations, example construction, training, metrics, results table. Used by steps 3 to 11 |
 
 **Without the real data** (this repository alone), you can run steps 4, 7, 9 and 10 (training only, evaluation is skipped) and steps 5 and 11. The step-1 annotations are already provided.
 
@@ -102,7 +102,7 @@ For each task:
   - `models/synthetic/<configuration>/<task>/model/`: the weights (about 1 GB, not versioned);
   - `results.json`: metrics, selected epoch, validation history, runtimes.
 - **Resuming:** a task that is already done (`results.json` present) is skipped.
-- **Configurations:** `medgemma_5shot_0.3`, `medgemma_5shot_0.5`, `fewshot_5parmi12`, `fewshot_5parmi12_noms`, `fewshot_5parmi12_noms_forme`, `fewshot_6parmi12`, `fewshot_7parmi12`, `sparcling_v3_t0.3`, `sparcling_v3_t0.5`, `sparcling_cas_tol`, `sparcling_cas_tol_v3`.
+- **Configurations:** `medgemma_5shot_0.3`, `medgemma_5shot_0.5`, `fewshot_5parmi12`, `fewshot_5parmi12_noms`, `fewshot_5parmi12_noms_forme`, `fewshot_6parmi12`, `fewshot_7parmi12`, `sparcling_v3_t0.3`, `sparcling_v3_t0.5`, `sparcling_cas_tol`, `sparcling_cas_tol_v3` (also accepted: `sparcling_cas_tol_v4`, `sparcling_cas_tol_te`, `sparcling_cas_tol_v3_te`, `sparcling_cas_tol_v4_te`, which were only trained with step 7).
 
 > Do not run step 1 during a step-4 run: both use the same annotation file, and the training could read a file that is being written.
 
@@ -146,6 +146,7 @@ For each task:
 - **Input:** the unmodified silver annotations of step 1.
 - **Outputs:** `models/synthetic_cv5/<configuration>/<task>/results.json` (best epoch and validation history of each fold, final epochs, metrics) and `model/` (weights, not versioned).
 - **Resuming:** a task that is already done is skipped.
+- **Configurations trained with this step:** `sparcling_v3_t0.5`, `sparcling_cas_tol`, `sparcling_cas_tol_v3`, `sparcling_cas_tol_v4`, `sparcling_cas_tol_te`, `sparcling_cas_tol_v3_te`, `sparcling_cas_tol_v4_te`.
 
 ### 8. `8_te_repair_variant.py`: TE-repair variant (not retained)
 
@@ -188,18 +189,24 @@ Reads the `results.json` files of steps 3 and 7 to 10 and writes `models/results
 | `daro_protocol_rel` | precision, recall, F1 and support per relation |
 | `seed_check` | NER F1 per seed, mean and standard deviation |
 | `te_ablation` | NER F1 of the two diagnostic arms |
+| `silver_counts` | silver entities and relations of each step-7 configuration (counts and % of the total), read from the graph file |
 
 ## Reproducing everything from scratch (with the real data)
 
 ```bash
-python scripts/1_annotate_synthetic_reports.py        # ≈ 4 h 15 for 15,400 reports
+python scripts/1_annotate_synthetic_reports.py        # ≈ 5 h 45 for 21,000 reports
 python scripts/2_reconstruct_real_ner_test.py
 python scripts/3_evaluate_daro_reference.py
-python scripts/4_train_and_evaluate.py --config all   # ≈ 5 h
+python scripts/4_train_and_evaluate.py --config all   # ≈ 20-60 min per configuration
 python scripts/5_build_results_table.py               # already done at the end of steps 3 and 4
 python scripts/6_error_analysis_real_test.py          # ≈ 10 min
 python scripts/7_train_daro_protocol.py --config sparcling_cas_tol      # ≈ 3 h
 python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v3   # ≈ 3 h
+python scripts/7_train_daro_protocol.py --config sparcling_v3_t0.5      # ≈ 3 h
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v4   # ≈ 3 h
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_te   # ≈ 3 h 15
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v3_te
+python scripts/7_train_daro_protocol.py --config sparcling_cas_tol_v4_te
 python scripts/8_te_repair_variant.py --config sparcling_cas_tol_v3     # ≈ 3 h 15 (optional)
 python scripts/9_seed_check_ner.py                    # ≈ 50 min
 python scripts/10_diag_te_fragments.py                # ≈ 30 min

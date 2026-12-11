@@ -1,0 +1,223 @@
+{
+  "config": "sparcling_cas_tol_v4",
+  "task": "assertion",
+  "protocol": "5-fold CV, median best epoch (Daro)",
+  "base_model": "quinten-datalab/AliBERT-7GB",
+  "n_docs": 1400,
+  "n_examples": 6310,
+  "final_epochs": 3,
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 5009,
+      "n_val": 1301,
+      "best_epoch": 2,
+      "best_val_score": 0.9976239005289149,
+      "history": [
+        {
+          "epoch": 1,
+          "macro_f1": 0.9952744179288802
+        },
+        {
+          "epoch": 2,
+          "macro_f1": 0.9976239005289149
+        },
+        {
+          "epoch": 3,
+          "macro_f1": 0.9859790925746308
+        },
+        {
+          "epoch": 4,
+          "macro_f1": 0.9952744179288802
+        },
+        {
+          "epoch": 5,
+          "macro_f1": 0.9906012050107642
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "n_train": 5024,
+      "n_val": 1286,
+      "best_epoch": 7,
+      "best_val_score": 0.9987895730091723,
+      "history": [
+        {
+          "epoch": 1,
+          "macro_f1": 0.9682264285616241
+        },
+        {
+          "epoch": 2,
+          "macro_f1": 0.9833177667081776
+        },
+        {
+          "epoch": 3,
+          "macro_f1": 0.9903859452387627
+        },
+        {
+          "epoch": 4,
+          "macro_f1": 0.9963791884989962
+        },
+        {
+          "epoch": 5,
+          "macro_f1": 0.9975826431522634
+        },
+        {
+          "epoch": 6,
+          "macro_f1": 0.9975826431522634
+        },
+        {
+          "epoch": 7,
+          "macro_f1": 0.9987895730091723
+        },
+        {
+          "epoch": 8,
+          "macro_f1": 0.9915270110642063
+        },
+        {
+          "epoch": 9,
+          "macro_f1": 0.9975826431522634
+        },
+        {
+          "epoch": 10,
+          "macro_f1": 0.9915270110642063
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "n_train": 5066,
+      "n_val": 1244,
+      "best_epoch": 3,
+      "best_val_score": 0.9927269325662702,
+      "history": [
+        {
+          "epoch": 1,
+          "macro_f1": 0.9789439517626526
+        },
+        {
+          "epoch": 2,
+          "macro_f1": 0.9855751391465677
+        },
+        {
+          "epoch": 3,
+          "macro_f1": 0.9927269325662702
+        },
+        {
+          "epoch": 4,
+          "macro_f1": 0.9927269325662702
+        },
+        {
+          "epoch": 5,
+          "macro_f1": 0.9926647483371858
+        },
+        {
+          "epoch": 6,
+          "macro_f1": 0.9901632085020242
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "n_train": 5061,
+      "n_val": 1249,
+      "best_epoch": 8,
+      "best_val_score": 0.9987286250726537,
+      "history": [
+        {
+          "epoch": 1,
+          "macro_f1": 0.9858833079029432
+        },
+        {
+          "epoch": 2,
+          "macro_f1": 0.9848602390360979
+        },
+        {
+          "epoch": 3,
+          "macro_f1": 0.9924069255647692
+        },
+        {
+          "epoch": 4,
+          "macro_f1": 0.9948907378772631
+        },
+        {
+          "epoch": 5,
+          "macro_f1": 0.9936821232921753
+        },
+        {
+          "epoch": 6,
+          "macro_f1": 0.9949379503765128
+        },
+        {
+          "epoch": 7,
+          "macro_f1": 0.9974611757053419
+        },
+        {
+          "epoch": 8,
+          "macro_f1": 0.9987286250726537
+        },
+        {
+          "epoch": 9,
+          "macro_f1": 0.9961858752179609
+        },
+        {
+          "epoch": 10,
+          "macro_f1": 0.9974611757053419
+        },
+        {
+          "epoch": 11,
+          "macro_f1": 0.9974611757053419
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "n_train": 5080,
+      "n_val": 1230,
+      "best_epoch": 2,
+      "best_val_score": 0.9987467637466262,
+      "history": [
+        {
+          "epoch": 1,
+          "macro_f1": 0.993696258037271
+        },
+        {
+          "epoch": 2,
+          "macro_f1": 0.9987467637466262
+        },
+        {
+          "epoch": 3,
+          "macro_f1": 0.986453893679585
+        },
+        {
+          "epoch": 4,
+          "macro_f1": 0.9974897959183673
+        },
+        {
+          "epoch": 5,
+          "macro_f1": 0.9974897959183673
+        }
+      ]
+    }
+  ],
+  "minutes_cv": 22.53843483924866,
+  "minutes_final": 2.116054896513621,
+  "test_metrics": {
+    "accuracy": 0.995260663507109,
+    "precision": 1.0,
+    "recall": 0.9947089947089947,
+    "f1": 0.9973474801061007,
+    "macro_precision": 0.9782608695652174,
+    "macro_recall": 0.9973544973544973,
+    "macro_f1": 0.9875626289419392,
+    "negated_precision": 0.9565217391304348,
+    "negated_recall": 1.0,
+    "negated_f1": 0.9777777777777777,
+    "negated_support": 44,
+    "affirmed_precision": 1.0,
+    "affirmed_recall": 0.9947089947089947,
+    "affirmed_f1": 0.9973474801061007,
+    "affirmed_support": 378
+  }
+}

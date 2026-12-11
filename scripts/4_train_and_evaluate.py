@@ -22,7 +22,8 @@ can be restarted after an interruption.
 Configurations: medgemma_5shot_0.3, medgemma_5shot_0.5, fewshot_5parmi12,
 fewshot_5parmi12_noms, fewshot_5parmi12_noms_forme, fewshot_6parmi12,
 fewshot_7parmi12, sparcling_v3_t0.3, sparcling_v3_t0.5, sparcling_cas_tol,
-sparcling_cas_tol_v3
+sparcling_cas_tol_v3 (sparcling_cas_tol_v4, _te, _v3_te and _v4_te are also
+accepted, but were only trained with step 7)
 
 Usage (from the repository root, ner-env environment):
     python scripts/4_train_and_evaluate.py --config fewshot_6parmi12
